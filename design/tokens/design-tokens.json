@@ -1,0 +1,148 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "HIDAYAT V1.0 Design Tokens — TAKLIF (PROPOSAL), tasdiqlash kutilmoqda. Variant A asosida.",
+  "$meta": {
+    "project": "HIDAYAT",
+    "version": "1.0.0-proposal",
+    "status": "AWAITING_APPROVAL",
+    "date": "2026-12-14",
+    "note": "Barcha rang qiymatlari WCAG 2.2 bo'yicha hisoblab tekshirilgan. Kontrast nisbatlari izohlarda."
+  },
+  "color": {
+    "primary": {
+      "50":  { "value": "#E8F5EF", "type": "color" },
+      "100": { "value": "#C7E8D9", "type": "color" },
+      "200": { "value": "#9BD6BE", "type": "color" },
+      "400": { "value": "#3FB88B", "type": "color", "comment": "dark theme secondary" },
+      "500": { "value": "#148A66", "type": "color", "comment": "4.32:1 on white — FAQAT katta matn/UI" },
+      "600": { "value": "#12765A", "type": "color", "comment": "hover" },
+      "700": { "value": "#0F6B4F", "type": "color", "comment": "ASOSIY — 6.49:1 oq matn bilan, AA" },
+      "800": { "value": "#0B5540", "type": "color", "comment": "8.80:1 on white — AAA" },
+      "900": { "value": "#073B2D", "type": "color" }
+    },
+    "gold": {
+      "500": { "value": "#C9A227", "type": "color", "comment": "dekorativ" },
+      "600": { "value": "#A8820F", "type": "color", "comment": "3.58:1 — faqat katta matn" },
+      "700": { "value": "#8A6A12", "type": "color", "comment": "5.06:1 — AA" },
+      "light": { "value": "#E3B94A", "type": "color", "comment": "dark theme, 10.01:1 — AAA" }
+    },
+    "ink": {
+      "900": { "value": "#0E1A14", "type": "color", "comment": "17.85:1 — AAA" },
+      "700": { "value": "#2C3B33", "type": "color", "comment": "11.79:1 — AAA" },
+      "500": { "value": "#5B6B62", "type": "color", "comment": "5.64:1 — AA" },
+      "400": { "value": "#7C8B82", "type": "color", "comment": "3.58:1 — faqat katta matn" }
+    },
+    "border": {
+      "functional": { "value": "#6E7F76", "type": "color", "comment": "4.23:1 — SC 1.4.11 ✅ input chegarasi" },
+      "decorative": { "value": "#E2E8E4", "type": "color", "comment": "1.24:1 — ma'lumot tashimaydi, ruxsat etilgan" }
+    },
+    "surface": {
+      "default": { "value": "#FFFFFF", "type": "color" },
+      "alt":     { "value": "#F7F9F7", "type": "color" },
+      "sunken":  { "value": "#EFF3F0", "type": "color" }
+    },
+    "dark": {
+      "surface":      { "value": "#0B1511", "type": "color" },
+      "surface-elev": { "value": "#15241D", "type": "color" },
+      "ink-900":      { "value": "#E8F0EB", "type": "color", "comment": "16.02:1 — AAA" },
+      "ink-500":      { "value": "#A9BDB2", "type": "color", "comment": "9.39:1 — AAA" },
+      "ink-400":      { "value": "#7F948A", "type": "color", "comment": "5.76:1 — AA" },
+      "primary":      { "value": "#4FC79A", "type": "color", "comment": "8.82:1 — AAA" },
+      "on-primary":   { "value": "#06120D", "type": "color", "comment": "9.06:1 — AAA" },
+      "border-fn":    { "value": "#6A887B", "type": "color", "comment": "4.80:1 — SC 1.4.11 ✅" },
+      "focus":        { "value": "#7FE3B8", "type": "color", "comment": "12.02:1 — AAA" }
+    },
+    "semantic": {
+      "success":       { "value": "#0F7A4F", "type": "color", "comment": "5.36:1 — AA" },
+      "warning":       { "value": "#8A5A00", "type": "color", "comment": "5.93:1 — AA" },
+      "error":         { "value": "#A01B14", "type": "color", "comment": "7.89:1 — AAA" },
+      "success-dark":  { "value": "#5BD39C", "type": "color", "comment": "9.95:1 — AAA" },
+      "warning-dark":  { "value": "#F5C04E", "type": "color", "comment": "11.09:1 — AAA" },
+      "error-dark":    { "value": "#FF8A80", "type": "color", "comment": "8.14:1 — AAA" }
+    },
+    "reading": {
+      "sepia-bg":   { "value": "#F6F1E4", "type": "color" },
+      "sepia-ink":  { "value": "#10211A", "type": "color", "comment": "14.84:1 — AAA" },
+      "sepia-gold": { "value": "#7A5E10", "type": "color", "comment": "5.42:1 — AA" },
+      "night-bg":   { "value": "#0B1511", "type": "color" },
+      "night-ink":  { "value": "#E9E2CF", "type": "color", "comment": "14.38:1 — AAA" }
+    }
+  },
+  "typography": {
+    "family": {
+      "latin":        { "value": "Inter", "type": "fontFamily", "comment": "TAKLIF — variantlar: Manrope, Plus Jakarta Sans" },
+      "arabic-quran": { "value": "Amiri Quran", "type": "fontFamily", "comment": "TAKLIF — variantlar: KFGQPC Uthmanic HAFS, Scheherazade New" },
+      "arabic-dua":   { "value": "Amiri", "type": "fontFamily" },
+      "arabic-ui":    { "value": "Noto Naskh Arabic", "type": "fontFamily" }
+    },
+    "scale": {
+      "display":  { "fontSize": 40, "lineHeight": 46, "fontWeight": 700, "letterSpacing": "-0.02em" },
+      "h1":       { "fontSize": 28, "lineHeight": 35, "fontWeight": 700, "letterSpacing": "-0.01em" },
+      "h2":       { "fontSize": 22, "lineHeight": 29, "fontWeight": 600, "letterSpacing": "-0.01em" },
+      "h3":       { "fontSize": 18, "lineHeight": 24, "fontWeight": 600, "letterSpacing": "0" },
+      "body-lg":  { "fontSize": 17, "lineHeight": 27, "fontWeight": 400, "letterSpacing": "0" },
+      "body":     { "fontSize": 16, "lineHeight": 24, "fontWeight": 400, "letterSpacing": "0" },
+      "body-sm":  { "fontSize": 14, "lineHeight": 21, "fontWeight": 400, "letterSpacing": "0" },
+      "caption":  { "fontSize": 13, "lineHeight": 18, "fontWeight": 500, "letterSpacing": "0.01em" },
+      "overline": { "fontSize": 12, "lineHeight": 16, "fontWeight": 600, "letterSpacing": "0.08em" }
+    },
+    "arabic": {
+      "$rule": "letterSpacing HAR DOIM 0 — arab yozuvida bog'lanish buziladi (WCAG SC 1.4.12 rasmiy istisnosi)",
+      "ar-ayah-sm": { "fontSize": 26, "lineHeight": 55, "ratio": 2.1, "letterSpacing": "0" },
+      "ar-ayah":    { "fontSize": 30, "lineHeight": 63, "ratio": 2.1, "letterSpacing": "0" },
+      "ar-ayah-lg": { "fontSize": 34, "lineHeight": 71, "ratio": 2.1, "letterSpacing": "0" },
+      "ar-ayah-xl": { "fontSize": 40, "lineHeight": 84, "ratio": 2.1, "letterSpacing": "0" },
+      "ar-name":    { "fontSize": 38, "lineHeight": 68, "ratio": 1.8, "letterSpacing": "0" },
+      "ar-dua":     { "fontSize": 26, "lineHeight": 52, "ratio": 2.0, "letterSpacing": "0" },
+      "ar-inline":  { "fontSize": 22, "lineHeight": 42, "ratio": 1.9, "letterSpacing": "0" },
+      "ar-label":   { "fontSize": 18, "lineHeight": 32, "ratio": 1.8, "letterSpacing": "0" }
+    }
+  },
+  "spacing": {
+    "1":  { "value": 4,  "type": "dimension" },
+    "2":  { "value": 8,  "type": "dimension" },
+    "3":  { "value": 12, "type": "dimension" },
+    "4":  { "value": 16, "type": "dimension", "comment": "standart padding" },
+    "5":  { "value": 20, "type": "dimension" },
+    "6":  { "value": 24, "type": "dimension" },
+    "8":  { "value": 32, "type": "dimension" },
+    "10": { "value": 40, "type": "dimension" },
+    "12": { "value": 48, "type": "dimension" }
+  },
+  "radius": {
+    "xs":   { "value": 6,   "type": "dimension" },
+    "sm":   { "value": 10,  "type": "dimension" },
+    "md":   { "value": 14,  "type": "dimension", "comment": "standart tugma" },
+    "lg":   { "value": 20,  "type": "dimension", "comment": "standart karta" },
+    "xl":   { "value": 28,  "type": "dimension", "comment": "sheet, dialog" },
+    "full": { "value": 999, "type": "dimension" }
+  },
+  "elevation": {
+    "$note": "Soya rangi yashil tonli (#0B2E22), neytral qora emas. Dark theme'da soya o'rniga chegara.",
+    "e0": { "value": "none" },
+    "e1": { "value": "0 1px 2px rgba(11,46,34,.06), 0 2px 8px rgba(11,46,34,.04)" },
+    "e2": { "value": "0 2px 4px rgba(11,46,34,.07), 0 8px 20px rgba(11,46,34,.06)" },
+    "e3": { "value": "0 -2px 12px rgba(11,46,34,.05)" },
+    "e4": { "value": "0 8px 16px rgba(11,46,34,.10), 0 24px 48px rgba(11,46,34,.10)" }
+  },
+  "motion": {
+    "$rule": "Faqat transform va opacity animatsiya qilinadi. prefers-reduced-motion: faqat opacity 120ms.",
+    "instant": { "duration": 100, "easing": "ease-out" },
+    "fast":    { "duration": 180, "easing": "cubic-bezier(.2,0,0,1)" },
+    "base":    { "duration": 240, "easing": "cubic-bezier(.2,0,0,1)" },
+    "slow":    { "duration": 320, "easing": "cubic-bezier(.2,0,0,1)" }
+  },
+  "layout": {
+    "touchTargetMin": { "value": 48, "type": "dimension", "comment": "Flutter 48x48; WCAG 2.5.8 AA=24, 2.5.5 AAA=44 — loyiha 48 ni oladi" },
+    "listItemMin":    { "value": 56, "type": "dimension" },
+    "buttonHeight":   { "value": 52, "type": "dimension" },
+    "inputHeight":    { "value": 52, "type": "dimension" },
+    "appBarHeight":   { "value": 56, "type": "dimension" },
+    "bottomNavHeight":{ "value": 64, "type": "dimension" },
+    "readingMaxWidth":{ "value": 680, "type": "dimension" },
+    "contentMaxWidth":{ "value": 840, "type": "dimension" },
+    "breakpoints": {
+      "xs": 320, "sm": 360, "md": 414, "lg": 600, "xl": 905
+    }
+  }
+}

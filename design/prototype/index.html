@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIDAYAT V1.0 — Dizayn Prototipi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   HIDAYAT DESIGN SYSTEM — TAKLIF (PROPOSAL)
+   Barcha qiymatlar design-tokens.json bilan bir xil
+   =================================================================== */
+:root{
+  /* Primary */
+  --primary-50:#E8F5EF; --primary-100:#C7E8D9; --primary-200:#9BD6BE;
+  --primary-400:#3FB88B; --primary-500:#148A66; --primary-600:#12765A;
+  --primary-700:#0F6B4F; --primary-800:#0B5540; --primary-900:#073B2D;
+  /* Gold */
+  --gold-500:#C9A227; --gold-600:#A8820F; --gold-700:#8A6A12; --gold-light:#E3B94A;
+  /* Ink */
+  --ink-900:#0E1A14; --ink-700:#2C3B33; --ink-500:#5B6B62; --ink-400:#7C8B82;
+  /* Borders */
+  --border-fn:#6E7F76; --border-dec:#E2E8E4;
+  /* Surfaces */
+  --surface:#FFFFFF; --surface-alt:#F7F9F7; --surface-sunken:#EFF3F0;
+  /* Semantic */
+  --success:#0F7A4F; --warning:#8A5A00; --error:#A01B14;
+  /* Reading */
+  --sepia-bg:#F6F1E4; --sepia-ink:#10211A; --sepia-gold:#7A5E10;
+  --night-bg:#0B1511; --night-ink:#E9E2CF;
+  /* Spacing */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+  /* Radius */
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-full:999px;
+  /* Elevation */
+  --e1:0 1px 2px rgba(11,46,34,.06), 0 2px 8px rgba(11,46,34,.04);
+  --e2:0 2px 4px rgba(11,46,34,.07), 0 8px 20px rgba(11,46,34,.06);
+  --e3:0 -2px 12px rgba(11,46,34,.05);
+  --e4:0 8px 16px rgba(11,46,34,.10), 0 24px 48px rgba(11,46,34,.10);
+  /* Motion */
+  --m-fast:180ms cubic-bezier(.2,0,0,1);
+  --m-base:240ms cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:#EEF2EF;color:var(--ink-900);
+  line-height:1.5;padding:40px 20px 80px;
+}
+/* ---------- Documentation chrome ---------- */
+.doc{max-width:1280px;margin:0 auto}
+.doc-head{text-align:center;margin-bottom:var(--s10)}
+.doc-head h1{font-size:40px;font-weight:700;letter-spacing:-.02em;color:var(--primary-800)}
+.doc-head .sub{color:var(--ink-500);font-size:17px;margin-top:var(--s2)}
+.badge{display:inline-block;background:#FFF4D6;color:#6B4E00;border:1px solid #E8C96A;
+  padding:6px 14px;border-radius:var(--r-full);font-size:13px;font-weight:600;margin-top:var(--s4)}
+.sect{margin:var(--s12) 0 var(--s6)}
+.sect h2{font-size:28px;font-weight:700;letter-spacing:-.01em;color:var(--primary-800);
+  padding-bottom:var(--s3);border-bottom:2px solid var(--primary-100)}
+.sect p.note{color:var(--ink-500);margin-top:var(--s3);max-width:70ch}
+.sect h3{font-size:20px;font-weight:600;margin:var(--s8) 0 var(--s4);color:var(--ink-900)}
+.warn{background:#FFF8F7;border-left:4px solid var(--error);padding:var(--s4);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;margin:var(--s4) 0;max-width:80ch}
+.warn strong{color:var(--error)}
+.info{background:var(--primary-50);border-left:4px solid var(--primary-700);padding:var(--s4);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;margin:var(--s4) 0;max-width:80ch}
+
+/* ---------- Token display ---------- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s3)}
+.sw{border-radius:var(--r-sm);overflow:hidden;background:var(--surface);box-shadow:var(--e1)}
+.sw .chip{height:64px}
+.sw .meta{padding:var(--s2) var(--s3);font-size:12px}
+.sw .meta b{display:block;font-size:13px}
+.sw .meta code{color:var(--ink-500);font-size:11px}
+.sw .ratio{display:inline-block;margin-top:2px;padding:1px 6px;border-radius:var(--r-xs);
+  font-size:10px;font-weight:600}
+.pass{background:#DCF5E8;color:#0A4A30}
+.large{background:#FFF0CC;color:#6B4E00}
+
+/* ---------- Phone frame ---------- */
+.screens{display:flex;flex-wrap:wrap;gap:32px;justify-content:flex-start}
+.phone-wrap{width:360px}
+.phone-label{font-size:14px;font-weight:600;margin-bottom:var(--s2);color:var(--primary-800)}
+.phone-desc{font-size:12px;color:var(--ink-500);margin-bottom:var(--s3);min-height:32px}
+.phone{
+  width:360px;height:760px;background:var(--surface-alt);
+  border-radius:36px;border:9px solid #1B241F;overflow:hidden;position:relative;
+  box-shadow:var(--e4);display:flex;flex-direction:column;
+}
+.phone.dark{background:var(--night-bg)}
+.statusbar{height:30px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--s5);font-size:12px;font-weight:600;color:var(--ink-700);background:transparent}
+.phone.dark .statusbar{color:#A9BDB2}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+.scroll::-webkit-scrollbar{width:0}
+
+/* ---------- App bar ---------- */
+.appbar{height:56px;flex:none;display:flex;align-items:center;gap:var(--s3);
+  padding:0 var(--s4);background:var(--surface-alt)}
+.appbar.on-dark{background:transparent}
+.appbar h2{font-size:22px;font-weight:600;letter-spacing:-.01em;flex:1}
+.phone.dark .appbar h2{color:var(--night-ink)}
+.ab-btn{width:48px;height:48px;border-radius:var(--r-full);display:grid;place-items:center;
+  background:transparent;border:none;cursor:pointer;flex:none}
+.ab-btn:hover{background:var(--primary-50)}
+
+/* ---------- Bottom nav ---------- */
+.bottomnav{height:64px;flex:none;display:flex;background:var(--surface);
+  box-shadow:var(--e3);border-top:1px solid var(--border-dec)}
+.phone.dark .bottomnav{background:#15241D;border-top-color:#2A3D34}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;cursor:pointer;min-width:48px;position:relative}
+.nav-item .ni{width:26px;height:26px;border-radius:7px;background:var(--ink-400);opacity:.55}
+.nav-item span{font-size:11px;font-weight:400;color:var(--ink-500)}
+.nav-item.active .ni{opacity:1;background:linear-gradient(145deg,#3FB88B,#0F6B4F);
+  box-shadow:0 2px 5px rgba(11,46,34,.25)}
+.nav-item.active span{color:var(--primary-800);font-weight:600}
+.nav-item.active::before{content:"";position:absolute;top:0;width:28px;height:3px;
+  background:var(--primary-700);border-radius:0 0 3px 3px}
+
+/* ---------- 3D icon placeholder (CSS simulation) ---------- */
+.icon3d{
+  border-radius:30%;flex:none;position:relative;
+  background:linear-gradient(145deg,#4FC79A 0%,#148A66 45%,#0B5540 100%);
+  box-shadow:
+    inset 2px 2px 4px rgba(255,255,255,.35),
+    inset -2px -3px 5px rgba(7,59,45,.55),
+    0 3px 8px rgba(11,46,34,.18);
+  display:grid;place-items:center;
+}
+.icon3d::after{content:"";position:absolute;inset:18%;border-radius:22%;
+  background:linear-gradient(145deg,rgba(255,255,255,.4),transparent 55%)}
+.icon3d .glyph{position:relative;z-index:2;font-size:.52em;color:#FFF;font-weight:700;
+  text-shadow:0 1px 2px rgba(7,59,45,.6)}
+.icon3d.gold{background:linear-gradient(145deg,#E3B94A,#C9A227 45%,#8A6A12)}
+.i56{width:56px;height:56px;font-size:56px}
+.i40{width:40px;height:40px;font-size:40px}
+.i28{width:28px;height:28px;font-size:28px}
+.i24{width:24px;height:24px;font-size:24px}
+.i96{width:96px;height:96px;font-size:96px}
+
+/* ---------- Cards & components ---------- */
+.pad{padding:0 var(--s5)}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:var(--s4);box-shadow:var(--e1)}
+.phone.dark .card{background:#15241D;box-shadow:none;border:1px solid #243830}
+.hero{
+  background:linear-gradient(140deg,var(--primary-700) 0%,var(--primary-800) 60%,var(--primary-900) 100%);
+  border-radius:var(--r-xl);padding:var(--s5);color:#fff;position:relative;overflow:hidden;
+  box-shadow:var(--e2)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;
+  background-image:
+    repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 14px),
+    repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 14px)}
+.hero > *{position:relative;z-index:1}
+.hero .lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.hero .pname{font-size:28px;font-weight:700;letter-spacing:-.01em;margin-top:var(--s1)}
+.hero .ar{font-family:Amiri,serif;font-size:18px;line-height:1.8;opacity:.9}
+.hero .big{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:var(--s3)}
+.hero .at{font-size:16px;opacity:.9}
+.hero .bar{height:6px;background:rgba(255,255,255,.22);border-radius:var(--r-full);margin-top:var(--s4)}
+.hero .bar i{display:block;height:100%;width:62%;background:var(--gold-light);border-radius:var(--r-full)}
+
+.row{display:flex;align-items:center;gap:var(--s3)}
+.row .grow{flex:1;min-width:0}
+.ttl{font-size:18px;font-weight:600;letter-spacing:0}
+.sub{font-size:14px;color:var(--ink-500)}
+.phone.dark .sub{color:#A9BDB2}
+.cap{font-size:13px;font-weight:500;color:var(--ink-500)}
+.ov{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)}
+.chev{color:var(--ink-400);font-size:18px;flex:none}
+
+.btn{height:52px;border-radius:var(--r-md);border:none;font-family:inherit;font-size:16px;
+  font-weight:600;cursor:pointer;display:grid;place-items:center;width:100%}
+.btn-primary{background:var(--primary-700);color:#fff}
+.btn-primary:hover{background:var(--primary-600)}
+.btn-secondary{background:var(--primary-50);color:var(--primary-800)}
+.btn-outline{background:transparent;color:var(--primary-800);border:1.5px solid var(--border-fn)}
+.btn:focus-visible{outline:2px solid var(--primary-800);outline-offset:2px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.mod-card{background:var(--surface);border-radius:var(--r-lg);padding:var(--s4);
+  box-shadow:var(--e1);display:flex;flex-direction:column;gap:var(--s2);cursor:pointer;
+  transition:transform var(--m-fast)}
+.mod-card:hover{transform:translateY(-2px)}
+.mod-card .mt{font-size:15px;font-weight:600;line-height:1.3}
+.mod-card .md{font-size:12px;color:var(--ink-500);line-height:1.4}
+
+/* prayer strip */
+.strip{display:flex;gap:2px}
+.strip .p{flex:1;text-align:center;padding:var(--s3) 2px;border-radius:var(--r-sm);min-width:48px}
+.strip .p .pn{font-size:11px;color:var(--ink-500);font-weight:500}
+.strip .p .pt{font-size:14px;font-weight:600;margin-top:2px}
+.strip .p.on{background:var(--primary-50);position:relative}
+.strip .p.on .pn{color:var(--primary-800)}
+.strip .p.on .pt{color:var(--primary-800);font-weight:700}
+.strip .p.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:18px;height:3px;background:var(--primary-700);border-radius:0 0 3px 3px}
+
+/* prayer rows */
+.prow{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);
+  min-height:64px;border-bottom:1px solid var(--border-dec);background:var(--surface);
+  position:relative}
+.prow:last-child{border-bottom:none}
+.prow.on{background:var(--primary-50)}
+.prow.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--primary-700)}
+.prow.past .pn,.prow.past .ptime{color:var(--ink-500)}
+.prow .pn{font-size:17px;font-weight:500;flex:1}
+.prow.on .pn{font-weight:700;color:var(--primary-800)}
+.prow .par{font-family:Amiri,serif;font-size:18px;line-height:1.8;color:var(--ink-500)}
+.prow .ptime{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.prow.on .ptime{color:var(--primary-800);font-weight:700}
+
+/* list item */
+.li{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);min-height:72px;
+  background:var(--surface);border-bottom:1px solid var(--border-dec);cursor:pointer}
+.li:hover{background:var(--surface-alt)}
+.phone.dark .li{background:#15241D;border-bottom-color:#243830}
+.num-star{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:14px;
+  font-weight:700;color:var(--primary-800);
+  background:var(--primary-50);
+  clip-path:polygon(50% 0%,67% 17%,91% 9%,83% 33%,100% 50%,83% 67%,91% 91%,67% 83%,50% 100%,33% 83%,9% 91%,17% 67%,0% 50%,17% 33%,9% 9%,33% 17%)}
+.num-circle{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:14px;
+  font-weight:700;color:var(--gold-700);background:#FBF4DF;border:1.5px solid var(--gold-500);
+  border-radius:var(--r-full)}
+
+/* banner */
+.banner{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-md);
+  font-size:14px;align-items:flex-start;line-height:1.45}
+.banner .bi{flex:none;width:20px;height:20px;border-radius:var(--r-full);display:grid;
+  place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+.banner-ok{background:#E6F6EE;color:#0A4A30} .banner-ok .bi{background:var(--success)}
+.banner-warn{background:#FFF6E0;color:#6B4600} .banner-warn .bi{background:var(--warning)}
+.banner-err{background:#FDECEA;color:#7A140F} .banner-err .bi{background:var(--error)}
+
+/* skeleton */
+.sk{background:var(--surface-sunken);border-radius:var(--r-sm);position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  animation:shim 1.5s infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.sk::after{animation:none;display:none}}
+
+/* empty state */
+.empty{text-align:center;padding:var(--s10) var(--s6);display:flex;flex-direction:column;
+  align-items:center;gap:var(--s4)}
+.empty .et{font-size:20px;font-weight:600}
+.empty .ed{font-size:15px;color:var(--ink-500);line-height:1.55;max-width:30ch}
+
+/* compass */
+.compass{width:280px;height:280px;margin:0 auto;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 32% 28%,#FFFFFF,#EFF3F0 62%,#DCE5E0);
+  box-shadow:var(--e2),inset 0 0 0 1px var(--border-dec)}
+.compass .ring{position:absolute;inset:14px;border-radius:50%;border:2px solid var(--primary-700);
+  opacity:.9}
+.compass .ring.ok{border-color:var(--success);border-width:3px}
+.compass .deg{position:absolute;font-size:12px;font-weight:700;color:var(--ink-500)}
+.compass .needle{position:absolute;left:50%;top:50%;width:6px;height:112px;
+  transform-origin:bottom center;transform:translate(-50%,-100%) rotate(43deg);
+  background:linear-gradient(180deg,var(--gold-500) 0%,var(--gold-700) 45%,var(--primary-800) 100%);
+  border-radius:3px 3px 1px 1px;box-shadow:0 2px 6px rgba(11,46,34,.3)}
+.compass .hub{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);
+  border-radius:50%;background:linear-gradient(145deg,#FFF,#DCE5E0);box-shadow:var(--e1),
+  inset 0 0 0 1.5px var(--border-fn);display:grid;place-items:center}
+.compass .kaaba{width:15px;height:15px;background:linear-gradient(145deg,#2C3B33,#0E1A14);
+  border-radius:2px;box-shadow:inset 0 0 0 1px var(--gold-500)}
+
+/* tasbeh */
+.tasbeh-count{font-size:60px;font-weight:700;letter-spacing:-.03em;line-height:1;
+  color:var(--primary-800);text-align:center;font-variant-numeric:tabular-nums}
+.tasbeh-btn{width:190px;height:190px;border-radius:50%;margin:0 auto;border:none;cursor:pointer;
+  background:radial-gradient(circle at 34% 28%,#4FC79A,#148A66 48%,#0B5540);
+  box-shadow:inset 3px 3px 8px rgba(255,255,255,.3),inset -4px -6px 12px rgba(7,59,45,.55),
+    0 8px 20px rgba(11,46,34,.25);
+  display:grid;place-items:center;color:#fff;font-family:inherit;font-size:17px;font-weight:600;
+  transition:transform 100ms ease-out}
+.tasbeh-btn:active{transform:scale(.97)}
+.tasbeh-btn:focus-visible{outline:3px solid var(--primary-800);outline-offset:4px}
+.ring-prog{width:172px;height:172px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--primary-700) 0turn .82turn,var(--surface-sunken) .82turn 1turn)}
+.ring-prog .inner{width:144px;height:144px;border-radius:50%;background:var(--surface-alt);
+  display:grid;place-items:center}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal .wd{text-align:center;font-size:11px;font-weight:600;color:var(--ink-500);padding:var(--s2) 0}
+.cal .d{aspect-ratio:1;min-width:0;border-radius:var(--r-sm);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;cursor:pointer;gap:1px}
+.cal .d:hover{background:var(--surface-sunken)}
+.cal .d .h{font-size:15px;font-weight:600}
+.cal .d .g{font-size:10px;color:var(--ink-500)}
+.cal .d.today{background:var(--primary-700);color:#fff}
+.cal .d.today .g{color:rgba(255,255,255,.85)}
+.cal .d.today .h{font-weight:700}
+.cal .d.out{opacity:.35}
+.cal .d.sel{box-shadow:inset 0 0 0 2px var(--primary-700)}
+
+/* arabic */
+.ar-ayah{font-family:Amiri,serif;font-size:30px;line-height:2.1;letter-spacing:0;
+  direction:rtl;text-align:right;color:var(--sepia-ink)}
+.ar-name{font-family:Amiri,serif;font-size:38px;line-height:1.8;letter-spacing:0;
+  direction:rtl;text-align:center;color:var(--ink-900)}
+.ar-dua{font-family:Amiri,serif;font-size:26px;line-height:2.0;letter-spacing:0;
+  direction:rtl;text-align:right}
+.ayah-block{padding:var(--s4) 0;border-bottom:1px solid rgba(122,94,16,.18)}
+.ayah-block:last-child{border-bottom:none}
+.ayah-num{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--sepia-gold);
+  display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--sepia-gold);
+  margin-bottom:var(--s3)}
+.reading{background:var(--sepia-bg)}
+.sura-head{text-align:center;padding:var(--s5) var(--s4);margin:var(--s4) 0;
+  border-top:2px solid var(--sepia-gold);border-bottom:2px solid var(--sepia-gold);
+  position:relative}
+.sura-head .sn{font-family:Amiri,serif;font-size:30px;line-height:1.8;color:var(--sepia-ink)}
+.sura-head .su{font-size:14px;color:var(--sepia-gold);font-weight:600;letter-spacing:.04em}
+
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:var(--e4);padding:var(--s3) 0 var(--s6);
+  z-index:10}
+.handle{width:36px;height:4px;border-radius:2px;background:var(--ink-400);margin:0 auto var(--s4)}
+.scrim{position:absolute;inset:0;background:rgba(14,26,20,.42);z-index:9}
+
+/* segmented */
+.seg{display:flex;background:var(--surface-sunken);border-radius:var(--r-md);padding:3px;gap:3px}
+.seg button{flex:1;height:42px;border:none;background:transparent;border-radius:11px;
+  font-family:inherit;font-size:14px;font-weight:600;color:var(--ink-500);cursor:pointer}
+.seg button.on{background:var(--surface);color:var(--primary-800);box-shadow:var(--e1)}
+
+/* tabs */
+.tabs{display:flex;gap:var(--s2);padding:0 var(--s4);border-bottom:1px solid var(--border-dec);
+  background:var(--surface-alt)}
+.tabs button{flex:1;height:48px;border:none;background:transparent;font-family:inherit;font-size:15px;
+  font-weight:600;color:var(--ink-500);cursor:pointer;position:relative}
+.tabs button.on{color:var(--primary-800)}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+  background:var(--primary-700);border-radius:3px 3px 0 0}
+
+/* step indicator */
+.step-bar{height:6px;background:var(--surface-sunken);border-radius:var(--r-full);overflow:hidden}
+.step-bar i{display:block;height:100%;background:var(--primary-700);border-radius:var(--r-full)}
+.step-item{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);min-height:64px;
+  background:var(--surface);border-bottom:1px solid var(--border-dec);cursor:pointer}
+.step-mark{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-size:13px;font-weight:700;border:2px solid var(--border-fn);color:var(--ink-500)}
+.step-mark.done{background:var(--success);border-color:var(--success);color:#fff}
+.step-mark.cur{background:var(--primary-700);border-color:var(--primary-700);color:#fff}
+
+/* toast */
+.toast{position:absolute;left:var(--s4);right:var(--s4);bottom:76px;background:var(--ink-900);
+  color:#fff;border-radius:var(--r-md);padding:var(--s3) var(--s4);display:flex;
+  align-items:center;gap:var(--s3);font-size:14px;box-shadow:var(--e4);z-index:11}
+.toast .u{color:var(--gold-light);font-weight:700;font-size:14px;flex:none;cursor:pointer}
+
+/* dialog */
+.dialog{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);
+  background:var(--surface);border-radius:var(--r-xl);padding:var(--s6) var(--s5) var(--s5);
+  box-shadow:var(--e4);z-index:11;max-width:340px;margin:0 auto}
+.dialog h3{font-size:20px;font-weight:600;margin-bottom:var(--s3)}
+.dialog p{font-size:15px;color:var(--ink-500);line-height:1.55;margin-bottom:var(--s5)}
+.dialog .acts{display:flex;gap:var(--s2);justify-content:flex-end}
+.dialog .acts button{height:48px;padding:0 var(--s4);border-radius:var(--r-md);border:none;
+  font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;min-width:48px}
+.dialog .acts .cancel{background:transparent;color:var(--ink-700)}
+.dialog .acts .danger{background:var(--error);color:#fff}
+
+/* detail card for asmaul husna */
+.name-frame{margin:var(--s5) var(--s4);padding:var(--s8) var(--s5);border-radius:var(--r-xl);
+  background:var(--surface);box-shadow:var(--e2);text-align:center;position:relative;
+  border:1.5px solid var(--gold-500)}
+.name-frame::before{content:"";position:absolute;inset:7px;border-radius:21px;
+  border:1px solid rgba(201,162,39,.35);pointer-events:none}
+
+/* stat */
+.stat{text-align:center;padding:var(--s4)}
+.stat .v{font-size:28px;font-weight:700;color:var(--primary-800);font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--ink-500);margin-top:2px}
+
+.mono{font-family:ui-monospace,monospace;font-size:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);
+  border-radius:var(--r-sm);overflow:hidden;box-shadow:var(--e1)}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border-dec)}
+.tbl th{background:var(--primary-50);font-weight:600;color:var(--primary-800);font-size:13px}
+.tbl tr:last-child td{border-bottom:none}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<header class="doc-head">
+  <h1>HIDAYAT V1.0</h1>
+  <p class="sub">Islamic Premium Design System &amp; UI — 1-bosqich dizayn prototipi</p>
+  <div class="badge">⚠ TAKLIF (PROPOSAL) — tasdiqlash kutilmoqda · 2026-12-14</div>
+</header>
+
+<div class="warn">
+  <strong>MUHIM OGOHLANTIRISHLAR</strong>
+  <ol style="margin:12px 0 0 20px;line-height:1.7;font-size:15px">
+    <li><strong>Diniy matn kiritilmagan.</strong> Bu prototipda Qur'on oyatlari, duolar, zikrlar,
+        Allohning ismlari va fiqhiy mazmun <strong>yo'q</strong>. Barcha kontent
+        <strong>joy egallovchi (placeholder)</strong>. Manbalar tasdiqlanishi kerak —
+        <code>10-MANBALAR-TASDIQ-UCHUN.md</code>.</li>
+    <li><strong>3D ikonkalar — CSS taqlidi.</strong> Yakuniy ikonkalar 3D dasturda (Blender)
+        render qilinishi kerak — <code>07-3d-ikonka-tizimi.md</code>.</li>
+    <li><strong>Loyihada kod yo'q.</strong> Repozitoriyda faqat <code>README.md</code> mavjud edi.
+        10 modul <em>tasdiqlangan qamrov spetsifikatsiyasi</em> sifatida qabul qilindi.</li>
+    <li><strong>Texnologiya tanlanmagan.</strong> Bu prototip HTML/CSS da — faqat dizaynni
+        ko'rsatish uchun, implementatsiya emas.</li>
+  </ol>
+</div>
+
+<!-- ============ DESIGN SYSTEM ============ -->
+<section class="sect">
+  <h2>1. Color System</h2>
+  <p class="note">Barcha nisbatlar hisoblab chiqilgan. <span class="ratio pass">AA/AAA</span> = matn uchun xavfsiz;
+     <span class="ratio large">Faqat katta</span> = 18pt+ matn yoki UI elementi uchun (WCAG SC 1.4.3).</p>
+
+  <h3>Primary — Islamic Green (Variant A)</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#E8F5EF"></div><div class="meta"><b>primary-50</b><code>#E8F5EF</code></div></div>
+    <div class="sw"><div class="chip" style="background:#C7E8D9"></div><div class="meta"><b>primary-100</b><code>#C7E8D9</code></div></div>
+    <div class="sw"><div class="chip" style="background:#3FB88B"></div><div class="meta"><b>primary-400</b><code>#3FB88B</code></div></div>
+    <div class="sw"><div class="chip" style="background:#148A66"></div><div class="meta"><b>primary-500</b><code>#148A66</code><span class="ratio large">4.32:1 faqat katta</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0F6B4F"></div><div class="meta"><b>primary-700 ★</b><code>#0F6B4F</code><span class="ratio pass">6.49:1 AA</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0B5540"></div><div class="meta"><b>primary-800</b><code>#0B5540</code><span class="ratio pass">8.80:1 AAA</span></div></div>
+    <div class="sw"><div class="chip" style="background:#073B2D"></div><div class="meta"><b>primary-900</b><code>#073B2D</code></div></div>
+  </div>
+
+  <h3>Gold accent — maksimum 10% maydon</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#C9A227"></div><div class="meta"><b>gold-500</b><code>#C9A227</code><span class="ratio large">dekorativ</span></div></div>
+    <div class="sw"><div class="chip" style="background:#A8820F"></div><div class="meta"><b>gold-600</b><code>#A8820F</code><span class="ratio large">3.58:1 faqat katta</span></div></div>
+    <div class="sw"><div class="chip" style="background:#8A6A12"></div><div class="meta"><b>gold-700</b><code>#8A6A12</code><span class="ratio pass">5.06:1 AA</span></div></div>
+    <div class="sw"><div class="chip" style="background:#E3B94A"></div><div class="meta"><b>gold-light</b><code>#E3B94A</code><span class="ratio pass">10.01:1 dark</span></div></div>
+  </div>
+
+  <h3>Ink va chegaralar</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#0E1A14"></div><div class="meta"><b>ink-900</b><code>#0E1A14</code><span class="ratio pass">17.85:1 AAA</span></div></div>
+    <div class="sw"><div class="chip" style="background:#2C3B33"></div><div class="meta"><b>ink-700</b><code>#2C3B33</code><span class="ratio pass">11.79:1 AAA</span></div></div>
+    <div class="sw"><div class="chip" style="background:#5B6B62"></div><div class="meta"><b>ink-500</b><code>#5B6B62</code><span class="ratio pass">5.64:1 AA</span></div></div>
+    <div class="sw"><div class="chip" style="background:#7C8B82"></div><div class="meta"><b>ink-400</b><code>#7C8B82</code><span class="ratio large">3.58:1 faqat katta</span></div></div>
+    <div class="sw"><div class="chip" style="background:#6E7F76"></div><div class="meta"><b>border-fn</b><code>#6E7F76</code><span class="ratio pass">4.23:1 SC 1.4.11 ✓</span></div></div>
+    <div class="sw"><div class="chip" style="background:#E2E8E4"></div><div class="meta"><b>border-dec</b><code>#E2E8E4</code><span class="ratio large">faqat dekorativ</span></div></div>
+  </div>
+
+  <h3>Qur'on o'qish yuzalari</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#FFFFFF;border-bottom:1px solid #E2E8E4"></div><div class="meta"><b>Oq</b><code>#FFFFFF</code><span class="ratio pass">17.85:1 AAA</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F6F1E4"></div><div class="meta"><b>Sepia ★ standart</b><code>#F6F1E4</code><span class="ratio pass">14.84:1 AAA</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0B1511"></div><div class="meta"><b>Tungi</b><code>#0B1511</code><span class="ratio pass">14.38:1 AAA</span></div></div>
+  </div>
+
+  <div class="info">
+    <strong>Nega ikki xil chegara tokeni bor?</strong><br>
+    WCAG SC 1.4.11 faqat <em>komponentni aniqlash uchun zarur</em> vizual ma'lumotdan 3:1 talab qiladi.
+    Shuning uchun input chegarasi <code>border-fn</code> (4.23:1), dekorativ ajratuvchi esa
+    <code>border-dec</code> (1.24:1) — ikkinchisi ma'lumot tashimaydi, mezon qo'llanilmaydi.
+  </div>
+</section>
+
+<section class="sect">
+  <h2>2. Typography</h2>
+  <h3>Lotin shkala (Inter — taklif)</h3>
+  <div class="card" style="max-width:720px">
+    <div style="font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.02em">Display 40 · 05:42</div>
+    <div style="font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-top:16px">H1 28 — Namoz vaqtlari</div>
+    <div style="font-size:22px;line-height:1.3;font-weight:600;margin-top:12px">H2 22 — Bo'lim sarlavhasi</div>
+    <div style="font-size:18px;line-height:1.35;font-weight:600;margin-top:12px">H3 18 — Karta sarlavhasi</div>
+    <div style="font-size:17px;line-height:1.6;margin-top:12px;max-width:62ch;color:var(--ink-700)">Body-lg 17/1.6 — uzun o'qish matni uchun (duolar, ta'lim modullari). Satr balandligi 1.6 — WCAG SC 1.4.12 talabidan yuqori.</div>
+    <div style="font-size:16px;line-height:1.5;margin-top:12px;max-width:62ch;color:var(--ink-700)">Body 16/1.5 — standart interfeys matni.</div>
+    <div style="font-size:14px;line-height:1.5;margin-top:12px;color:var(--ink-500)">Body-sm 14 — ikkilamchi ma'lumot</div>
+    <div style="font-size:13px;font-weight:500;margin-top:12px;color:var(--ink-500)">Caption 13 — yorliq, meta</div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:12px;color:var(--ink-500)">Overline 12 — bo'lim yorlig'i</div>
+  </div>
+
+  <h3>Arabcha tipografiya</h3>
+  <div class="info">
+    <strong>Quyidagi arabcha matn — Basmala — faqat TIPOGRAFIK NAMUNA.</strong>
+    U satr balandligi (line-height 2.1) va harakat belgilarining joylashuvini ko'rsatish uchun keltirilgan.
+    Yakuniy ilovadagi har bir harf va harakat <strong>tasdiqlangan mushaf manbasidan</strong> olinishi shart.
+  </div>
+  <div class="card reading" style="max-width:720px">
+    <div class="ov" style="margin-bottom:12px">ar-ayah · 30px / line-height 2.1 / letter-spacing 0</div>
+    <div class="ar-ayah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <div class="ov" style="margin:24px 0 12px">ar-name · 38px / line-height 1.8</div>
+    <div class="ar-name" lang="ar" dir="rtl">ٱلرَّحْمَٰن</div>
+  </div>
+  <div class="warn" style="margin-top:16px">
+    <strong>Arabcha matn uchun qat'iy qoidalar:</strong>
+    line-height hech qachon 1.8 dan past emas (harakat belgilari kesiladi) ·
+    <code>letter-spacing</code> har doim 0 (harflar bog'lanishi buziladi — bu WCAG SC 1.4.12 ning
+    rasmiy til istisnosiga mos keladi) · italic va sintetik bold ishlatilmaydi.
+  </div>
+</section>
+
+<section class="sect">
+  <h2>3. Komponentlar</h2>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start">
+    <div style="width:300px">
+      <h3 style="margin-top:0">Buttons · 52px, teginish ≥48px</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <button class="btn btn-primary">Asosiy harakat</button>
+        <button class="btn btn-secondary">Ikkilamchi</button>
+        <button class="btn btn-outline">Uchlamchi (outline)</button>
+        <button class="btn btn-primary" style="opacity:.38;cursor:not-allowed">Disabled (38%)</button>
+      </div>
+    </div>
+    <div style="width:300px">
+      <h3 style="margin-top:0">3D ikonka (CSS taqlidi)</h3>
+      <div style="display:flex;gap:16px;align-items:flex-end">
+        <div class="icon3d i56"><span class="glyph">◈</span></div>
+        <div class="icon3d i40"><span class="glyph">◈</span></div>
+        <div class="icon3d i28"><span class="glyph">◈</span></div>
+        <div class="icon3d i24"><span class="glyph">◈</span></div>
+      </div>
+      <p class="sub" style="margin-top:12px">56 / 40 / 28 / 24px. Yagona yorug'lik: yuqori-chap 135°.</p>
+    </div>
+    <div style="width:300px">
+      <h3 style="margin-top:0">Status banner</h3>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="banner banner-ok"><span class="bi">✓</span><span>Aniqlik yaxshi</span></div>
+        <div class="banner banner-warn"><span class="bi">!</span><span>Telefonni 8 shaklida harakatlantiring</span></div>
+        <div class="banner banner-err"><span class="bi">×</span><span>Magnit xalaqit aniqlandi</span></div>
+      </div>
+      <p class="sub" style="margin-top:12px">Har bir holat: rang + ikonka + matn (faqat rangga tayanmaydi — SC 1.4.1).</p>
+    </div>
+  </div>
+
+  <h3>Elevation</h3>
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+    <div class="card" style="width:150px;box-shadow:none;border:1px solid var(--border-dec)"><b>e0</b><div class="sub">Tekis</div></div>
+    <div class="card" style="width:150px;box-shadow:var(--e1)"><b>e1</b><div class="sub">Karta</div></div>
+    <div class="card" style="width:150px;box-shadow:var(--e2)"><b>e2</b><div class="sub">Ko'tarilgan</div></div>
+    <div class="card" style="width:150px;box-shadow:var(--e4)"><b>e4</b><div class="sub">Sheet / dialog</div></div>
+  </div>
+  <p class="note">Soya rangi yashil tonli (<code>#0B2E22</code>), neytral qora emas.
+     <strong>Dark theme'da soya o'rniga chegara ishlatiladi</strong> — qorong'i fonda soya ko'rinmaydi.</p>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section class="sect">
+  <h2>4. Ekranlar — 10 modul</h2>
+  <p class="note">Har bir ekran 360×760px (SM breakpoint — standart Android). Barcha matn joy egallovchi.</p>
+</section>
+
+<div class="screens">
+
+<!-- ========== 01 BOSH SAHIFA ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">01 · Bosh sahifa</div>
+  <div class="phone-desc">Keyingi namoz — ekrandagi eng katta element. Barcha 10 modulga bitta teginish.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <div class="scroll">
+      <div class="pad" style="padding-top:8px;padding-bottom:16px">
+        <div class="row">
+          <div class="grow">
+            <div class="ttl" style="font-size:20px">23 Jumadul Avval 1448</div>
+            <div class="sub">14-dekabr, 2026 · Yakshanba</div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <span class="cap" style="color:var(--primary-800)">◉ Toshkent</span>
+          <span class="cap" style="text-decoration:underline;cursor:pointer">O'zgartirish</span>
+        </div>
+      </div>
+
+      <div class="pad">
+        <div class="hero">
+          <div class="lbl">Keyingi namoz</div>
+          <div class="row" style="align-items:baseline">
+            <div class="pname grow">Peshin</div>
+            <div class="ar" lang="ar" dir="rtl">الظهر</div>
+          </div>
+          <div class="big">2 soat 14 daqiqa</div>
+          <div class="at">12:18 da boshlanadi</div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="card" style="padding:8px">
+          <div class="strip">
+            <div class="p"><div class="pn">Bomdod</div><div class="pt">05:42</div></div>
+            <div class="p"><div class="pn">Quyosh</div><div class="pt">07:04</div></div>
+            <div class="p on"><div class="pn">Peshin</div><div class="pt">12:18</div></div>
+            <div class="p"><div class="pn">Asr</div><div class="pt">15:02</div></div>
+            <div class="p"><div class="pn">Shom</div><div class="pt">17:24</div></div>
+            <div class="p"><div class="pn">Xufton</div><div class="pt">18:46</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:16px">
+        <div class="grid2">
+          <div class="mod-card" style="flex-direction:row;align-items:center">
+            <div class="icon3d i40"><span class="glyph">⊕</span></div>
+            <div class="mt">Qibla</div>
+          </div>
+          <div class="mod-card" style="flex-direction:row;align-items:center">
+            <div class="icon3d i40"><span class="glyph">◎</span></div>
+            <div class="mt">Zikr</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:24px">
+        <div class="card" style="display:flex;align-items:center;gap:12px;background:var(--primary-50);box-shadow:none">
+          <div class="icon3d i40"><span class="glyph">▤</span></div>
+          <div class="grow">
+            <div class="ov" style="color:var(--primary-700)">Davom ettirish</div>
+            <div class="ttl" style="font-size:16px">Al-Baqara · 255-oyat</div>
+          </div>
+          <span class="chev">›</span>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:24px">
+        <div class="ov" style="margin-bottom:12px">Modullar</div>
+        <div class="grid2">
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">▤</span></div><div class="mt">Qur'on</div><div class="md">114 sura · offline</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">❋</span></div><div class="mt">Duolar</div><div class="md">Kategoriyalar bo'yicha</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">✦</span></div><div class="mt">Asmaul Husna</div><div class="md">99 go'zal ism</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">☾</span></div><div class="mt">Kalendar</div><div class="md">Hijriy / milodiy</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">▣</span></div><div class="mt">Namoz o'rgatish</div><div class="md">Qadamba-qadam</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">◇</span></div><div class="mt">Tahorat</div><div class="md">Qadamba-qadam</div></div>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item active"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 02 NAMOZ VAQTLARI ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">02 · Namoz vaqtlari</div>
+  <div class="phone-desc">Faol namoz: rang + chap indikator + weight (faqat rangga tayanmaydi).</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Namoz vaqtlari</h2><button class="ab-btn">⚙</button></header>
+    <div class="tabs"><button class="on">Vaqtlar</button><button>Qibla</button></div>
+    <div class="scroll">
+      <div class="pad" style="padding-top:16px">
+        <div class="card row" style="padding:12px 16px">
+          <button class="ab-btn" style="width:40px;height:40px">‹</button>
+          <div class="grow" style="text-align:center">
+            <div class="ttl" style="font-size:16px">Bugun</div>
+            <div class="sub" style="font-size:13px">23 Jumadul Avval · 14-dek</div>
+          </div>
+          <button class="ab-btn" style="width:40px;height:40px">›</button>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:16px">
+        <div class="banner banner-ok"><span class="bi">◷</span><span><strong>Peshin</strong>gacha 2 soat 14 daqiqa</span></div>
+      </div>
+
+      <div style="margin-top:16px;background:var(--surface);border-radius:20px;overflow:hidden;
+                  margin-left:20px;margin-right:20px;box-shadow:var(--e1)">
+        <div class="prow past"><div class="icon3d i24"><span class="glyph">☀</span></div><div class="pn">Bomdod</div><div class="par" lang="ar" dir="rtl">الفجر</div><div class="ptime">05:42</div></div>
+        <div class="prow past"><div class="icon3d i24"><span class="glyph">☀</span></div><div class="pn">Quyosh</div><div class="par" lang="ar" dir="rtl">الشروق</div><div class="ptime">07:04</div></div>
+        <div class="prow on"><div class="icon3d i24"><span class="glyph">☀</span></div><div class="pn">Peshin</div><div class="par" lang="ar" dir="rtl">الظهر</div><div class="ptime">12:18</div></div>
+        <div class="prow"><div class="icon3d i24"><span class="glyph">☀</span></div><div class="pn">Asr</div><div class="par" lang="ar" dir="rtl">العصر</div><div class="ptime">15:02</div></div>
+        <div class="prow"><div class="icon3d i24"><span class="glyph">☾</span></div><div class="pn">Shom</div><div class="par" lang="ar" dir="rtl">المغرب</div><div class="ptime">17:24</div></div>
+        <div class="prow"><div class="icon3d i24"><span class="glyph">☾</span></div><div class="pn">Xufton</div><div class="par" lang="ar" dir="rtl">العشاء</div><div class="ptime">18:46</div></div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="card">
+          <div class="ov" style="margin-bottom:8px">Ma'lumot</div>
+          <div class="row" style="padding:4px 0"><div class="sub grow">Joylashuv</div><div class="cap" style="color:var(--ink-900)">Toshkent</div></div>
+          <div class="row" style="padding:4px 0"><div class="sub grow">Hisoblash usuli</div><div class="cap" style="color:var(--warning);font-weight:600">Tasdiqlanmagan</div></div>
+          <div class="row" style="padding:4px 0"><div class="sub grow">Asr vaqti</div><div class="cap" style="color:var(--warning);font-weight:600">Tasdiqlanmagan</div></div>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 03 QIBLA ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">03 · Qibla kompas</div>
+  <div class="phone-desc">Aniqlik har doim ochiq ko'rsatiladi (T3 tamoyili). To'g'rilanganda halqa yashil + haptik.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Qibla</h2><button class="ab-btn">?</button></header>
+    <div class="tabs"><button>Vaqtlar</button><button class="on">Qibla</button></div>
+    <div class="scroll">
+      <div class="pad" style="padding-top:16px">
+        <div class="banner banner-ok"><span class="bi">✓</span><span>Aniqlik yaxshi · Qibla to'g'rilandi</span></div>
+      </div>
+
+      <div style="margin-top:28px">
+        <div class="compass">
+          <div class="ring ok"></div>
+          <span class="deg" style="top:22px;left:50%;transform:translateX(-50%)">0°</span>
+          <span class="deg" style="right:22px;top:50%;transform:translateY(-50%)">90°</span>
+          <span class="deg" style="bottom:22px;left:50%;transform:translateX(-50%)">180°</span>
+          <span class="deg" style="left:22px;top:50%;transform:translateY(-50%)">270°</span>
+          <div class="needle"></div>
+          <div class="hub"><div class="kaaba"></div></div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:28px">
+        <div class="card">
+          <div class="row" style="padding:8px 0;border-bottom:1px solid var(--border-dec)">
+            <div class="sub grow">Qibla burchagi</div>
+            <div class="ttl" style="font-variant-numeric:tabular-nums">243°</div>
+          </div>
+          <div class="row" style="padding:8px 0;border-bottom:1px solid var(--border-dec)">
+            <div class="sub grow">Joriy yo'nalish</div>
+            <div class="ttl" style="font-variant-numeric:tabular-nums">243°</div>
+          </div>
+          <div class="row" style="padding:8px 0">
+            <div class="sub grow">Makkagacha masofa</div>
+            <div class="ttl" style="font-variant-numeric:tabular-nums">4 127 km</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:16px">
+        <div class="banner banner-warn" style="font-size:13px">
+          <span class="bi">!</span>
+          <span>Ka'ba koordinatasi va hisoblash usuli <strong>tasdiqlanmagan</strong></span>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 04 ZIKR ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">04 · Zikr tasbeh</div>
+  <div class="phone-desc">Asosiy tugma 190px (≥48px minimumdan ancha katta), pastki yarimda — bosh barmoq zonasi.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Zikr</h2><button class="ab-btn">⚙</button></header>
+    <div class="scroll" style="display:flex;flex-direction:column">
+      <div class="pad" style="padding-top:8px">
+        <div class="card row" style="padding:12px 16px;cursor:pointer">
+          <div class="grow">
+            <div class="ov">Tanlangan zikr</div>
+            <div class="ttl" style="font-size:16px;color:var(--warning)">Tasdiqlanmagan</div>
+          </div>
+          <span class="chev">›</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="ring-prog">
+          <div class="inner">
+            <div>
+              <div class="tasbeh-count">27</div>
+              <div class="cap" style="text-align:center;margin-top:4px">33 dan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <button class="tasbeh-btn" style="width:190px;height:190px">Bosing</button>
+      </div>
+
+      <div class="pad" style="margin-top:18px">
+        <div class="row" style="gap:12px">
+          <button class="btn btn-outline" style="flex:1">Qayta boshlash</button>
+          <button class="btn btn-secondary" style="flex:1">Almashtirish</button>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:14px">
+        <div class="card" style="padding:0">
+          <div class="row">
+            <div class="stat grow"><div class="v">342</div><div class="l">Bugun</div></div>
+            <div style="width:1px;height:48px;background:var(--border-dec)"></div>
+            <div class="stat grow"><div class="v">27</div><div class="l">Joriy</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="height:32px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 05 KALENDAR ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">05 · Islomiy kalendar</div>
+  <div class="phone-desc">Hijriy va milodiy sana teng hurmatda. Katak ~39px — SC 2.5.8 (24px) ✓, AAA (44px) ✗ (hujjatlashtirilgan istisno).</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar">
+      <button class="ab-btn">‹</button>
+      <h2 style="text-align:center;font-size:19px">Jumadul Avval 1448</h2>
+      <button class="ab-btn">›</button>
+    </header>
+    <div class="scroll">
+      <div class="pad">
+        <div class="card" style="text-align:center">
+          <div class="ttl" style="font-size:26px;font-weight:700">23 Jumadul Avval 1448</div>
+          <div class="sub" style="margin-top:4px">14-dekabr, 2026 · Yakshanba</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;padding:0 16px">
+        <div class="card" style="padding:12px">
+          <div class="cal">
+            <div class="wd">Du</div><div class="wd">Se</div><div class="wd">Ch</div><div class="wd">Pa</div><div class="wd">Ju</div><div class="wd">Sh</div><div class="wd">Ya</div>
+            <div class="d out"><span class="h">15</span><span class="g">6</span></div>
+            <div class="d out"><span class="h">16</span><span class="g">7</span></div>
+            <div class="d"><span class="h">17</span><span class="g">8</span></div>
+            <div class="d"><span class="h">18</span><span class="g">9</span></div>
+            <div class="d"><span class="h">19</span><span class="g">10</span></div>
+            <div class="d"><span class="h">20</span><span class="g">11</span></div>
+            <div class="d"><span class="h">21</span><span class="g">12</span></div>
+            <div class="d"><span class="h">22</span><span class="g">13</span></div>
+            <div class="d today"><span class="h">23</span><span class="g">14</span></div>
+            <div class="d"><span class="h">24</span><span class="g">15</span></div>
+            <div class="d"><span class="h">25</span><span class="g">16</span></div>
+            <div class="d"><span class="h">26</span><span class="g">17</span></div>
+            <div class="d"><span class="h">27</span><span class="g">18</span></div>
+            <div class="d"><span class="h">28</span><span class="g">19</span></div>
+            <div class="d"><span class="h">29</span><span class="g">20</span></div>
+            <div class="d"><span class="h">30</span><span class="g">21</span></div>
+            <div class="d"><span class="h">1</span><span class="g">22</span></div>
+            <div class="d"><span class="h">2</span><span class="g">23</span></div>
+            <div class="d"><span class="h">3</span><span class="g">24</span></div>
+            <div class="d"><span class="h">4</span><span class="g">25</span></div>
+            <div class="d"><span class="h">5</span><span class="g">26</span></div>
+            <div class="d"><span class="h">6</span><span class="g">27</span></div>
+            <div class="d"><span class="h">7</span><span class="g">28</span></div>
+            <div class="d"><span class="h">8</span><span class="g">29</span></div>
+            <div class="d"><span class="h">9</span><span class="g">30</span></div>
+            <div class="d"><span class="h">10</span><span class="g">31</span></div>
+            <div class="d out"><span class="h">11</span><span class="g">1</span></div>
+            <div class="d out"><span class="h">12</span><span class="g">2</span></div>
+          </div>
+          <div class="row" style="margin-top:16px;gap:16px;justify-content:center">
+            <span class="cap"><b style="color:var(--ink-900)">Katta</b> = hijriy</span>
+            <span class="cap">Kichik = milodiy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:16px">
+        <button class="btn btn-secondary">Bugunga qaytish</button>
+      </div>
+
+      <div class="pad" style="margin-top:16px">
+        <div class="banner banner-warn" style="font-size:13px">
+          <span class="bi">!</span>
+          <span>Hijriy sana usuli (astronomik / ru'yat) <strong>tasdiqlanmagan</strong> — natija 1-2 kun farq qilishi mumkin</span>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 06 ASMAUL HUSNA — RO'YXAT ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">06 · Asmaul Husna — ro'yxat</div>
+  <div class="phone-desc">Ismlar va ma'nolari KIRITILMADI — ro'yxat manbasi tasdiqlanmagan (Tirmiziy/Ibn Moja farqi).</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Asmaul Husna</h2><button class="ab-btn">⌕</button></header>
+    <div class="scroll">
+      <div class="pad" style="padding-top:8px">
+        <div class="banner banner-err" style="font-size:13px">
+          <span class="bi">×</span>
+          <span><strong>Kontent kiritilmadi.</strong> 99 ismning ro'yxati manbalar orasida farq qiladi — tasdiq kerak.</span>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="li"><div class="num-circle">1</div><div class="grow"><div class="ar-name" style="font-size:26px;line-height:1.8;text-align:right">—</div><div class="sub">[Transliteratsiya]</div><div class="cap">[Ma'nosi — manba tasdiqlanmagan]</div></div><span class="chev">›</span></div>
+        <div class="li"><div class="num-circle">2</div><div class="grow"><div class="ar-name" style="font-size:26px;line-height:1.8;text-align:right">—</div><div class="sub">[Transliteratsiya]</div><div class="cap">[Ma'nosi — manba tasdiqlanmagan]</div></div><span class="chev">›</span></div>
+        <div class="li"><div class="num-circle">3</div><div class="grow"><div class="ar-name" style="font-size:26px;line-height:1.8;text-align:right">—</div><div class="sub">[Transliteratsiya]</div><div class="cap">[Ma'nosi — manba tasdiqlanmagan]</div></div><span class="chev">›</span></div>
+        <div class="li"><div class="num-circle">4</div><div class="grow"><div class="ar-name" style="font-size:26px;line-height:1.8;text-align:right">—</div><div class="sub">[Transliteratsiya]</div><div class="cap">[Ma'nosi — manba tasdiqlanmagan]</div></div><span class="chev">›</span></div>
+        <div class="li"><div class="num-circle">5</div><div class="grow"><div class="ar-name" style="font-size:26px;line-height:1.8;text-align:right">—</div><div class="sub">[Transliteratsiya]</div><div class="cap">[Ma'nosi — manba tasdiqlanmagan]</div></div><span class="chev">›</span></div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 06b ASMAUL HUSNA — TAFSILOT ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">06b · Asmaul Husna — tafsilot</div>
+  <div class="phone-desc">Xattotlik markazda, islomiy geometrik ramka ichida. Arabcha ism — eng katta element.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><button class="ab-btn">‹</button><h2 style="font-size:17px">7 / 99</h2><button class="ab-btn">⤴</button></header>
+    <div class="scroll">
+      <div class="name-frame">
+        <div class="num-circle" style="margin:0 auto 20px">7</div>
+        <div class="ar-name" lang="ar" dir="rtl" style="color:var(--ink-400)">—</div>
+        <div class="ttl" style="font-size:22px;margin-top:16px;color:var(--ink-400)">[Transliteratsiya]</div>
+      </div>
+      <div class="pad">
+        <div class="ov" style="margin-bottom:8px">Ma'nosi</div>
+        <div style="font-size:17px;line-height:1.6;color:var(--ink-400)">[Ma'nosi bu yerda ko'rsatiladi — manba tasdiqlangandan keyin kiritiladi]</div>
+      </div>
+      <div class="pad" style="margin-top:24px">
+        <div class="card" style="background:var(--surface-sunken);box-shadow:none">
+          <div class="ov" style="margin-bottom:6px">Manba</div>
+          <div class="cap" style="color:var(--warning);font-weight:600">Tasdiqlanmagan — 10-hujjatga qarang</div>
+        </div>
+      </div>
+      <div class="pad" style="margin-top:24px">
+        <div class="row" style="gap:12px">
+          <button class="btn btn-outline" style="flex:1">‹ Oldingi</button>
+          <button class="btn btn-primary" style="flex:1">Keyingi ›</button>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 07 QUR'ON — BOSH ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">07 · Qur'on — sura ro'yxati</div>
+  <div class="phone-desc">114 sura · Juzlar · Xatcho'plar. Sura raqami 8-qirrali islomiy belgida. <strong>Audio/tarjima yo'q.</strong></div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Qur'on</h2><button class="ab-btn">⌕</button><button class="ab-btn">⚑</button></header>
+    <div class="tabs"><button class="on">Suralar</button><button>Juzlar</button><button>Xatcho'plar</button></div>
+    <div class="scroll">
+      <div class="pad" style="padding-top:16px">
+        <div class="card row" style="background:var(--primary-50);box-shadow:none;cursor:pointer">
+          <div class="icon3d i40"><span class="glyph">▤</span></div>
+          <div class="grow">
+            <div class="ov" style="color:var(--primary-700)">Davom ettirish</div>
+            <div class="ttl" style="font-size:16px">Al-Baqara · 255-oyat</div>
+          </div>
+          <span class="chev">›</span>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="li"><div class="num-star">1</div><div class="grow"><div class="ttl">Al-Fatiha</div><div class="sub">Makkiy · 7 oyat</div></div><div class="par ar-name" lang="ar" dir="rtl" style="font-size:22px;line-height:1.8">الفاتحة</div></div>
+        <div class="li"><div class="num-star">2</div><div class="grow"><div class="ttl">Al-Baqara</div><div class="sub">Madaniy · 286 oyat</div></div><div class="ar-name" lang="ar" dir="rtl" style="font-size:22px;line-height:1.8">البقرة</div></div>
+        <div class="li"><div class="num-star">3</div><div class="grow"><div class="ttl">Oli Imron</div><div class="sub">Madaniy · 200 oyat</div></div><div class="ar-name" lang="ar" dir="rtl" style="font-size:22px;line-height:1.8">آل عمران</div></div>
+        <div class="li"><div class="num-star">4</div><div class="grow"><div class="ttl">An-Niso</div><div class="sub">Madaniy · 176 oyat</div></div><div class="ar-name" lang="ar" dir="rtl" style="font-size:22px;line-height:1.8">النساء</div></div>
+        <div class="li"><div class="num-star">5</div><div class="grow"><div class="ttl">Al-Moida</div><div class="sub">Madaniy · 120 oyat</div></div><div class="ar-name" lang="ar" dir="rtl" style="font-size:22px;line-height:1.8">المائدة</div></div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 07b QUR'ON — O'QISH ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">07b · Qur'on — o'qish ekrani</div>
+  <div class="phone-desc">Sepia fon (14.84:1 AAA). Oyat rejimi. <strong>Arabcha matn joy egallovchi — asl matn kiritilmadi.</strong></div>
+  <div class="phone reading">
+    <div class="statusbar" style="color:var(--sepia-ink)"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar" style="background:transparent">
+      <button class="ab-btn">‹</button>
+      <h2 style="font-size:17px;text-align:center">Al-Baqara · 255</h2>
+      <button class="ab-btn">⚑</button>
+      <button class="ab-btn">Aa</button>
+    </header>
+    <div class="scroll">
+      <div class="pad">
+        <div class="sura-head">
+          <div class="su">2-SURA · MADANIY · 286 OYAT</div>
+          <div class="sn" lang="ar" dir="rtl">ٱلْبَقَرَة</div>
+          <div class="su" style="margin-top:6px">AL-BAQARA</div>
+        </div>
+      </div>
+
+      <div class="pad">
+        <div class="banner banner-err" style="font-size:12px;margin-bottom:16px">
+          <span class="bi">×</span>
+          <span><strong>Qur'on matni kiritilmadi.</strong> Quyida faqat tipografik joy egallovchi. Matn tasdiqlangan mushaf manbasidan olinadi.</span>
+        </div>
+
+        <div class="ayah-block">
+          <div class="ayah-num">253</div>
+          <div class="ar-ayah" lang="ar" dir="rtl" style="color:#A8A08A">■■■■ ■■■■■ ■■■ ■■■■■■ ■■■■ ■■■■■■■ ■■■ ■■■■■</div>
+        </div>
+        <div class="ayah-block">
+          <div class="ayah-num">254</div>
+          <div class="ar-ayah" lang="ar" dir="rtl" style="color:#A8A08A">■■■■■ ■■■ ■■■■■■ ■■■■■■ ■■■ ■■■■ ■■■■■■</div>
+        </div>
+        <div class="ayah-block" style="background:rgba(201,162,39,.08);margin:0 -20px;padding:16px 20px;border-radius:12px">
+          <div class="ayah-num">255</div>
+          <div class="ar-ayah" lang="ar" dir="rtl" style="color:#A8A08A">■■■■ ■■ ■■■ ■■■ ■■ ■■■■ ■■■■■■■ ■■■■■■■ ■■ ■■■■■■■ ■■■■ ■■■ ■■■■</div>
+          <div class="cap" style="margin-top:12px;color:var(--sepia-gold)">⚑ Xatcho'p qo'yilgan</div>
+        </div>
+        <div class="ayah-block">
+          <div class="ayah-num">256</div>
+          <div class="ar-ayah" lang="ar" dir="rtl" style="color:#A8A08A">■■ ■■■■■ ■■ ■■■■■■ ■■ ■■■■■ ■■■■■■ ■■■ ■■■■</div>
+        </div>
+      </div>
+      <div style="height:32px"></div>
+    </div>
+    <div style="flex:none;background:rgba(246,241,228,.97);border-top:1px solid rgba(122,94,16,.2);
+                padding:10px 16px;display:flex;align-items:center;gap:8px">
+      <button class="ab-btn" style="width:44px;height:44px">‹</button>
+      <button style="flex:1;height:44px;border:none;background:transparent;font-family:inherit;
+              font-size:15px;font-weight:600;color:var(--sepia-ink);cursor:pointer">Sura tanlash</button>
+      <button class="ab-btn" style="width:44px;height:44px">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 07c QUR'ON — SOZLAMALAR SHEET ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">07c · Qur'on — o'qish sozlamalari</div>
+  <div class="phone-desc">Bottom sheet. Shrift o'lchami jonli namuna bilan. 3 ta fon rejimi.</div>
+  <div class="phone reading">
+    <div class="statusbar" style="color:var(--sepia-ink)"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <div class="scroll" style="opacity:.5">
+      <div class="pad">
+        <div class="sura-head"><div class="su">2-SURA</div><div class="sn" lang="ar" dir="rtl">ٱلْبَقَرَة</div></div>
+        <div class="ayah-block"><div class="ayah-num">253</div><div class="ar-ayah" style="color:#A8A08A">■■■■ ■■■■■ ■■■</div></div>
+      </div>
+    </div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="pad">
+        <div class="ttl" style="font-size:20px;margin-bottom:20px">O'qish sozlamalari</div>
+
+        <div class="ov" style="margin-bottom:8px">Shrift o'lchami</div>
+        <div class="seg" style="margin-bottom:10px">
+          <button>26</button><button class="on">30</button><button>34</button><button>40</button>
+        </div>
+        <div class="card reading" style="box-shadow:none;border:1px solid var(--border-dec);margin-bottom:20px">
+          <div class="ar-ayah" lang="ar" dir="rtl" style="font-size:30px;color:#A8A08A">■■■■ ■■■■■ ■■■</div>
+        </div>
+
+        <div class="ov" style="margin-bottom:8px">Ko'rinish</div>
+        <div class="seg" style="margin-bottom:20px">
+          <button>Mushaf</button><button class="on">Oyat</button>
+        </div>
+
+        <div class="ov" style="margin-bottom:8px">Fon</div>
+        <div class="row" style="gap:10px;margin-bottom:20px">
+          <div style="flex:1;height:56px;border-radius:14px;background:#FFF;border:1.5px solid var(--border-fn);display:grid;place-items:center;font-size:13px;font-weight:600">Oq</div>
+          <div style="flex:1;height:56px;border-radius:14px;background:#F6F1E4;border:2.5px solid var(--primary-700);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--primary-800)">Sepia ✓</div>
+          <div style="flex:1;height:56px;border-radius:14px;background:#0B1511;border:1.5px solid var(--border-fn);display:grid;place-items:center;font-size:13px;font-weight:600;color:#E9E2CF">Tungi</div>
+        </div>
+
+        <div class="row" style="padding:12px 0;border-top:1px solid var(--border-dec)">
+          <div class="grow"><div class="ttl" style="font-size:16px">Harakat (tashkil)</div><div class="sub" style="font-size:13px">Faqat ko'rsatishni boshqaradi</div></div>
+          <div style="width:52px;height:32px;border-radius:999px;background:var(--primary-700);position:relative;flex:none">
+            <div style="position:absolute;right:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:var(--e1)"></div>
+          </div>
+        </div>
+        <div class="row" style="padding:12px 0;border-top:1px solid var(--border-dec)">
+          <div class="grow"><div class="ttl" style="font-size:16px">Ekranni o'chirmaslik</div></div>
+          <div style="width:52px;height:32px;border-radius:999px;background:var(--surface-sunken);border:1.5px solid var(--border-fn);position:relative;flex:none">
+            <div style="position:absolute;left:3px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:var(--e1)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 08 DUOLAR ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">08 · Duolar — kategoriyalar</div>
+  <div class="phone-desc">Kategoriya nomlari joy egallovchi — duolar to'plami tasdiqlanmagan.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Duolar</h2><button class="ab-btn">⌕</button></header>
+    <div class="scroll">
+      <div class="pad" style="padding-top:8px">
+        <div class="banner banner-err" style="font-size:13px">
+          <span class="bi">×</span>
+          <span><strong>Duolar kiritilmadi.</strong> To'plam va tarjima manbasi tasdiqlanishi kerak.</span>
+        </div>
+      </div>
+      <div class="pad" style="margin-top:16px">
+        <div class="grid2">
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">☀</span></div><div class="mt">[Kategoriya 1]</div><div class="md">— duo</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">◷</span></div><div class="mt">[Kategoriya 2]</div><div class="md">— duo</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">❋</span></div><div class="mt">[Kategoriya 3]</div><div class="md">— duo</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">◇</span></div><div class="mt">[Kategoriya 4]</div><div class="md">— duo</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">☾</span></div><div class="mt">[Kategoriya 5]</div><div class="md">— duo</div></div>
+          <div class="mod-card"><div class="icon3d i56"><span class="glyph">▣</span></div><div class="mt">[Kategoriya 6]</div><div class="md">— duo</div></div>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 08b DUO O'QISH ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">08b · Duo o'qish ekrani</div>
+  <div class="phone-desc">Manba ko'rsatkichi majburiy — har bir duo uchun joy ajratildi.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><button class="ab-btn">‹</button><h2 style="font-size:17px">[Duo nomi]</h2><button class="ab-btn">Aa</button></header>
+    <div class="scroll">
+      <div class="pad">
+        <div class="ttl" style="font-size:24px;font-weight:700">[Duo nomi]</div>
+        <div class="cap" style="margin-top:4px">[Qachon o'qiladi]</div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="card reading" style="box-shadow:none;border:1px solid rgba(122,94,16,.25)">
+          <div class="ar-dua" lang="ar" dir="rtl" style="color:#A8A08A">■■■■ ■■■■■ ■■■ ■■■■■■ ■■■■ ■■■■■■■</div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="ov" style="margin-bottom:8px">O'qilishi</div>
+        <div style="font-size:17px;line-height:1.6;color:var(--ink-400);font-style:italic">[Transliteratsiya]</div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="ov" style="margin-bottom:8px">Ma'nosi</div>
+        <div style="font-size:17px;line-height:1.6;color:var(--ink-400)">[Tarjima — manba tasdiqlangandan keyin kiritiladi]</div>
+      </div>
+
+      <div class="pad" style="margin-top:24px">
+        <div class="card" style="background:var(--surface-sunken);box-shadow:none">
+          <div class="ov" style="margin-bottom:6px">Manba</div>
+          <div class="cap" style="color:var(--warning);font-weight:600">Tasdiqlanmagan — hadis manbasi ko'rsatilishi shart</div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="row" style="gap:12px">
+          <button class="btn btn-outline" style="flex:1">Nusxalash</button>
+          <button class="btn btn-outline" style="flex:1">Ulashish</button>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 09 NAMOZ O'RGATISH — RO'YXAT ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">09 · Namoz o'rgatish — bo'limlar</div>
+  <div class="phone-desc">Holat belgisi shakl bilan ham farqlanadi (✓ / ● / ○) — faqat rangga tayanmaydi.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Namoz o'rgatish</h2></header>
+    <div class="scroll">
+      <div class="pad" style="padding-top:8px">
+        <div class="banner banner-err" style="font-size:13px">
+          <span class="bi">×</span>
+          <span><strong>Fiqhiy mazmun yozilmadi.</strong> Mazhab va manba tasdiqlanishi kerak — mazhablar orasida amaliy farqlar bor.</span>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:16px">
+        <div class="card">
+          <div class="row" style="margin-bottom:12px">
+            <div class="grow"><div class="ttl" style="font-size:16px">Progress</div></div>
+            <div class="cap" style="color:var(--primary-800);font-weight:700">3 / 12</div>
+          </div>
+          <div class="step-bar"><i style="width:25%"></i></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="step-item"><div class="step-mark done">✓</div><div class="grow"><div class="ttl" style="font-size:16px">[1-bo'lim]</div></div><span class="chev">›</span></div>
+        <div class="step-item"><div class="step-mark done">✓</div><div class="grow"><div class="ttl" style="font-size:16px">[2-bo'lim]</div></div><span class="chev">›</span></div>
+        <div class="step-item"><div class="step-mark done">✓</div><div class="grow"><div class="ttl" style="font-size:16px">[3-bo'lim]</div></div><span class="chev">›</span></div>
+        <div class="step-item" style="background:var(--primary-50)"><div class="step-mark cur">●</div><div class="grow"><div class="ttl" style="font-size:16px;color:var(--primary-800)">[4-bo'lim]</div><div class="cap" style="color:var(--primary-700)">Joriy</div></div><span class="chev">›</span></div>
+        <div class="step-item"><div class="step-mark">○</div><div class="grow"><div class="ttl" style="font-size:16px">[5-bo'lim]</div></div><span class="chev">›</span></div>
+        <div class="step-item"><div class="step-mark">○</div><div class="grow"><div class="ttl" style="font-size:16px">[6-bo'lim]</div></div><span class="chev">›</span></div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== 09b QADAM EKRANI ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">09b · Qadam ekrani (09 va 10 uchun bir xil)</div>
+  <div class="phone-desc">Vizual sxema geometrik/abstrakt — jonli mavjudot tasvirisiz (F2 savoli).</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><button class="ab-btn">‹</button><h2 style="font-size:17px;text-align:center">4 / 12</h2><button class="ab-btn">☰</button></header>
+    <div class="pad"><div class="step-bar"><i style="width:33%"></i></div></div>
+    <div class="scroll">
+      <div class="pad" style="padding-top:20px">
+        <div class="ttl" style="font-size:26px;font-weight:700;line-height:1.25">[Qadam sarlavhasi]</div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="card" style="height:200px;display:grid;place-items:center;background:var(--surface-sunken);box-shadow:none">
+          <div style="text-align:center">
+            <div class="icon3d i96" style="margin:0 auto"><span class="glyph">▣</span></div>
+            <div class="cap" style="margin-top:12px">[Geometrik sxema]</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div style="font-size:17px;line-height:1.6;color:var(--ink-400)">
+          [Tushuntirish matni bu yerda ko'rsatiladi. Fiqhiy mazmun manba tasdiqlangandan keyin,
+          diniy mutaxassis tomonidan kiritiladi.]
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="card reading" style="box-shadow:none;border:1px solid rgba(122,94,16,.25)">
+          <div class="ov" style="color:var(--sepia-gold);margin-bottom:8px">Arabcha matn</div>
+          <div class="ar-dua" lang="ar" dir="rtl" style="color:#A8A08A">■■■■ ■■■■■ ■■■</div>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:20px">
+        <div class="card" style="background:var(--surface-sunken);box-shadow:none">
+          <div class="ov" style="margin-bottom:6px">Manba</div>
+          <div class="cap" style="color:var(--warning);font-weight:600">Tasdiqlanmagan</div>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <div style="flex:none;padding:12px 20px;background:var(--surface);box-shadow:var(--e3);
+                display:flex;gap:12px">
+      <button class="btn btn-outline" style="flex:1">‹ Oldingi</button>
+      <button class="btn btn-primary" style="flex:1.4">Keyingi ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 10 TAHORAT ========== -->
+<div class="phone-wrap">
+  <div class="phone-label">10 · Tahorat o'rgatish</div>
+  <div class="phone-desc">09 bilan bir xil ta'lim namunasi (T4 "Yagona til"). Farqi: ikonka va sxemalar.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Tahorat o'rgatish</h2></header>
+    <div class="scroll">
+      <div class="pad" style="padding-top:8px">
+        <div class="banner banner-err" style="font-size:13px">
+          <span class="bi">×</span>
+          <span><strong>Fiqhiy mazmun yozilmadi.</strong> Farzlar soni mazhablarga ko'ra farq qiladi — tasdiq kerak.</span>
+        </div>
+      </div>
+
+      <div class="pad" style="margin-top:16px">
+        <div class="card">
+          <div class="row" style="margin-bottom:12px">
+            <div class="icon3d i40"><span class="glyph">◇</span></div>
+            <div class="grow"><div class="ttl" style="font-size:16px">Progress</div></div>
+            <div class="cap" style="color:var(--primary-800);font-weight:700">0 / 8</div>
+          </div>
+          <div class="step-bar"><i style="width:0%"></i></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="step-item"><div class="step-mark cur">●</div><div class="grow"><div class="ttl" style="font-size:16px">[1-bo'lim]</div><div class="cap">Boshlash</div></div><span class="chev">›</span></div>
+        <div class="step-item"><div class="step-mark">○</div><div class="grow"><div class="ttl" style="font-size:16px">[2-bo'lim]</div></div><span class="chev">›</span></div>
+        <div class="step-item"><div class="step-mark">○</div><div class="grow"><div class="ttl" style="font-size:16px">[3-bo'lim]</div></div><span class="chev">›</span></div>
+        <div class="step-item"><div class="step-mark">○</div><div class="grow"><div class="ttl" style="font-size:16px">[4-bo'lim]</div></div><span class="chev">›</span></div>
+        <div class="step-item"><div class="step-mark">○</div><div class="grow"><div class="ttl" style="font-size:16px">[5-bo'lim]</div></div><span class="chev">›</span></div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+</div><!-- /screens -->
+
+<!-- ============ STATES ============ -->
+<section class="sect">
+  <h2>5. Ekran holatlari</h2>
+  <p class="note">Loading &lt;100ms → indikator yo'q · 100ms–1s → spinner · &gt;1s → skeleton (kontent shaklini takrorlaydi).</p>
+</section>
+
+<div class="screens">
+
+<!-- LOADING -->
+<div class="phone-wrap">
+  <div class="phone-label">Holat · Loading (skeleton)</div>
+  <div class="phone-desc">Skeleton haqiqiy kontent shaklini takrorlaydi — umumiy kulrang to'rtburchak emas.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Namoz vaqtlari</h2><button class="ab-btn">⚙</button></header>
+    <div class="scroll">
+      <div class="pad" style="padding-top:16px">
+        <div class="sk" style="height:72px;border-radius:20px"></div>
+      </div>
+      <div class="pad" style="margin-top:16px">
+        <div class="sk" style="height:48px;border-radius:14px"></div>
+      </div>
+      <div style="margin:16px 20px;background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:var(--e1)">
+        <div style="padding:16px;border-bottom:1px solid var(--border-dec);display:flex;align-items:center;gap:12px;height:64px">
+          <div class="sk" style="width:24px;height:24px;border-radius:7px"></div>
+          <div class="sk" style="height:17px;width:90px"></div>
+          <div style="flex:1"></div><div class="sk" style="height:18px;width:56px"></div>
+        </div>
+        <div style="padding:16px;border-bottom:1px solid var(--border-dec);display:flex;align-items:center;gap:12px;height:64px">
+          <div class="sk" style="width:24px;height:24px;border-radius:7px"></div>
+          <div class="sk" style="height:17px;width:78px"></div>
+          <div style="flex:1"></div><div class="sk" style="height:18px;width:56px"></div>
+        </div>
+        <div style="padding:16px;border-bottom:1px solid var(--border-dec);display:flex;align-items:center;gap:12px;height:64px">
+          <div class="sk" style="width:24px;height:24px;border-radius:7px"></div>
+          <div class="sk" style="height:17px;width:84px"></div>
+          <div style="flex:1"></div><div class="sk" style="height:18px;width:56px"></div>
+        </div>
+        <div style="padding:16px;border-bottom:1px solid var(--border-dec);display:flex;align-items:center;gap:12px;height:64px">
+          <div class="sk" style="width:24px;height:24px;border-radius:7px"></div>
+          <div class="sk" style="height:17px;width:70px"></div>
+          <div style="flex:1"></div><div class="sk" style="height:18px;width:56px"></div>
+        </div>
+        <div style="padding:16px;border-bottom:1px solid var(--border-dec);display:flex;align-items:center;gap:12px;height:64px">
+          <div class="sk" style="width:24px;height:24px;border-radius:7px"></div>
+          <div class="sk" style="height:17px;width:80px"></div>
+          <div style="flex:1"></div><div class="sk" style="height:18px;width:56px"></div>
+        </div>
+        <div style="padding:16px;display:flex;align-items:center;gap:12px;height:64px">
+          <div class="sk" style="width:24px;height:24px;border-radius:7px"></div>
+          <div class="sk" style="height:17px;width:88px"></div>
+          <div style="flex:1"></div><div class="sk" style="height:18px;width:56px"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- EMPTY -->
+<div class="phone-wrap">
+  <div class="phone-label">Holat · Empty (xatcho'plar)</div>
+  <div class="phone-desc">Bo'sh ekran har doim harakatga undaydi — "hech narsa yo'q" xabari emas.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Qur'on</h2><button class="ab-btn">⌕</button><button class="ab-btn">⚑</button></header>
+    <div class="tabs"><button>Suralar</button><button>Juzlar</button><button class="on">Xatcho'plar</button></div>
+    <div class="scroll">
+      <div class="empty">
+        <div class="icon3d i96"><span class="glyph">⚑</span></div>
+        <div class="et">Xatcho'plar yo'q</div>
+        <div class="ed">Oyatni uzoq bosib, "Xatcho'p qo'shish" ni tanlang. Xatcho'plar shu yerda saqlanadi.</div>
+        <button class="btn btn-primary" style="max-width:240px;margin-top:8px">Qur'onni ochish</button>
+      </div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- ERROR -->
+<div class="phone-wrap">
+  <div class="phone-label">Holat · Error (joylashuv)</div>
+  <div class="phone-desc">Aybламaydi · nima bo'lganini aniq aytadi · ikkita chiqish yo'li beradi.</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Namoz vaqtlari</h2><button class="ab-btn">⚙</button></header>
+    <div class="scroll">
+      <div class="pad" style="padding-top:16px">
+        <div class="banner banner-warn">
+          <span class="bi">!</span>
+          <span><strong>Vaqtlar yangilanmadi.</strong><br>Oxirgi yangilanish: 14-dek, 06:12</span>
+        </div>
+      </div>
+      <div class="empty" style="padding-top:40px">
+        <div class="icon3d i96"><span class="glyph">◉</span></div>
+        <div class="et">Joylashuvni aniqlab bo'lmadi</div>
+        <div class="ed">Namoz vaqtlari uchun joylashuv kerak. Quyidagi yo'llardan birini tanlang.</div>
+        <div style="width:100%;max-width:280px;display:flex;flex-direction:column;gap:12px;margin-top:8px">
+          <button class="btn btn-primary">Qayta urinish</button>
+          <button class="btn btn-outline">Shaharni qo'lda tanlash</button>
+        </div>
+      </div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item active"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+<!-- SUCCESS + TOAST + DIALOG -->
+<div class="phone-wrap">
+  <div class="phone-label">Holat · Success (toast + undo)</div>
+  <div class="phone-desc">Xatcho'p qo'shildi → toast 5s + "Bekor qilish" (Flutter: "important actions should be able to be undone").</div>
+  <div class="phone reading">
+    <div class="statusbar" style="color:var(--sepia-ink)"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar" style="background:transparent">
+      <button class="ab-btn">‹</button><h2 style="font-size:17px;text-align:center">Al-Baqara · 255</h2>
+      <button class="ab-btn" style="color:var(--sepia-gold)">⚑</button><button class="ab-btn">Aa</button>
+    </header>
+    <div class="scroll">
+      <div class="pad">
+        <div class="ayah-block" style="background:rgba(201,162,39,.08);margin:16px -20px 0;padding:16px 20px;border-radius:12px">
+          <div class="ayah-num">255</div>
+          <div class="ar-ayah" lang="ar" dir="rtl" style="color:#A8A08A">■■■■ ■■ ■■■ ■■■ ■■ ■■■■ ■■■■■■■ ■■■■■■■ ■■</div>
+          <div class="cap" style="margin-top:12px;color:var(--sepia-gold)">⚑ Xatcho'p qo'yilgan</div>
+        </div>
+        <div class="ayah-block"><div class="ayah-num">256</div><div class="ar-ayah" lang="ar" dir="rtl" style="color:#A8A08A">■■ ■■■■■ ■■ ■■■■■■ ■■ ■■■■■</div></div>
+      </div>
+    </div>
+    <div class="toast">
+      <span class="grow">Xatcho'p qo'shildi · Al-Baqara 255</span>
+      <span class="u">BEKOR QILISH</span>
+    </div>
+    <div style="flex:none;background:rgba(246,241,228,.97);border-top:1px solid rgba(122,94,16,.2);
+                padding:10px 16px;display:flex;align-items:center;gap:8px">
+      <button class="ab-btn" style="width:44px;height:44px">‹</button>
+      <button style="flex:1;height:44px;border:none;background:transparent;font-family:inherit;
+              font-size:15px;font-weight:600;cursor:pointer">Sura tanlash</button>
+      <button class="ab-btn" style="width:44px;height:44px">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG -->
+<div class="phone-wrap">
+  <div class="phone-label">Holat · Destruktiv dialog</div>
+  <div class="phone-desc">Tugma matni aniq harakatni bildiradi — "OK" emas, "Qayta boshlash".</div>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar"><h2>Zikr</h2><button class="ab-btn">⚙</button></header>
+    <div class="scroll" style="opacity:.4">
+      <div style="margin-top:40px"><div class="ring-prog"><div class="inner"><div class="tasbeh-count">27</div></div></div></div>
+      <div style="margin-top:32px"><button class="tasbeh-btn">Bosing</button></div>
+    </div>
+    <div class="scrim"></div>
+    <div class="dialog">
+      <h3>Hisobni qayta boshlash?</h3>
+      <p>Joriy hisob: <strong style="color:var(--ink-900)">27</strong>. Bu amalni bekor qilish mumkin bo'ladi.</p>
+      <div class="acts">
+        <button class="cancel">Bekor qilish</button>
+        <button class="danger">Qayta boshlash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DARK THEME -->
+<div class="phone-wrap">
+  <div class="phone-label">Dark theme</div>
+  <div class="phone-desc">Dark'da soya o'rniga chegara ishlatiladi — qorong'i fonda soya ko'rinmaydi.</div>
+  <div class="phone dark">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div>
+    <header class="appbar on-dark"><h2>Bosh sahifa</h2></header>
+    <div class="scroll">
+      <div class="pad">
+        <div style="background:linear-gradient(140deg,#0F6B4F,#073B2D);border-radius:28px;padding:20px;
+                    color:#fff;border:1px solid #2A3D34">
+          <div class="lbl" style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Keyingi namoz</div>
+          <div style="font-size:28px;font-weight:700;margin-top:4px">Peshin</div>
+          <div style="font-size:40px;font-weight:700;letter-spacing:-.02em;margin-top:12px">2 soat 14 daqiqa</div>
+          <div style="font-size:16px;opacity:.9">12:18 da boshlanadi</div>
+        </div>
+      </div>
+      <div class="pad" style="margin-top:20px">
+        <div class="card">
+          <div class="row">
+            <div class="grow">
+              <div class="ttl" style="color:#E8F0EB">Qur'on</div>
+              <div class="sub">114 sura · offline</div>
+            </div>
+            <div class="icon3d i40"><span class="glyph">▤</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pad" style="margin-top:12px">
+        <div class="card">
+          <div class="row">
+            <div class="grow">
+              <div class="ttl" style="color:#E8F0EB">Duolar</div>
+              <div class="sub">Kategoriyalar bo'yicha</div>
+            </div>
+            <div class="icon3d i40"><span class="glyph">❋</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pad" style="margin-top:20px">
+        <button class="btn" style="background:#4FC79A;color:#06120D">Asosiy harakat</button>
+      </div>
+      <div class="pad" style="margin-top:12px">
+        <button class="btn" style="background:transparent;color:#4FC79A;border:1.5px solid #6A887B">Ikkilamchi</button>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+    <nav class="bottomnav">
+      <div class="nav-item active"><div class="ni"></div><span>Bosh sahifa</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Namoz</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Qur'on</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Duolar</span></div>
+      <div class="nav-item"><div class="ni"></div><span>Ko'proq</span></div>
+    </nav>
+  </div>
+</div>
+
+</div><!-- /screens -->
+
+<!-- ============ ACCESSIBILITY ============ -->
+<section class="sect">
+  <h2>6. Accessibility — tekshirilgan manbalar</h2>
+  <p class="note">Quyidagi qiymatlar rasmiy manbalardan <strong>so'zma-so'z</strong> olingan (2026-12-14 da o'qildi).</p>
+  <table class="tbl" style="max-width:1000px;margin-top:16px">
+    <tr><th>Mezon</th><th>Talab (so'zma-so'z)</th><th>Dizayndagi ta'siri</th></tr>
+    <tr><td><b>WCAG 1.4.3</b> (AA)</td><td>"contrast ratio of at least <b>4.5:1</b>"; large text "<b>3:1</b>"</td><td><code>primary-500</code> (4.32:1) kichik matn uchun taqiqlandi</td></tr>
+    <tr><td><b>WCAG 1.4.6</b> (AAA)</td><td>"at least <b>7:1</b>"; large text "4.5:1"</td><td>Diniy matn uchun AAA maqsad — Qur'on sepia 14.84:1</td></tr>
+    <tr><td><b>WCAG 1.4.11</b> (AA)</td><td>"at least <b>3:1</b> against adjacent color(s)" — UI komponentlari</td><td>Ikki xil chegara tokeni yaratildi (fn 4.23:1 / dec 1.24:1)</td></tr>
+    <tr><td><b>WCAG 1.4.4</b> (AA)</td><td>"resized ... up to <b>200 percent</b> without loss of content"</td><td>Qat'iy balandlikli konteyner yo'q; nav yorliqlari 200%da yashirinadi</td></tr>
+    <tr><td><b>WCAG 1.4.12</b> (AA)</td><td>Line height ≥ <b>1.5×</b>; letter spacing ≥ 0.12× — til istisnosi bilan</td><td>Body ≥1.5; arabchada letter-spacing 0 (rasmiy istisno)</td></tr>
+    <tr><td><b>WCAG 1.3.4</b> (AA)</td><td>"does not restrict ... to a single display orientation"</td><td>10 modul ham portret va landshaftda ishlaydi</td></tr>
+    <tr><td><b>WCAG 2.5.8</b> (AA)</td><td>"at least <b>24 by 24 CSS pixels</b>"</td><td rowspan="2">Loyiha <b>48×48px</b> minimumni oladi — ikkalasidan yuqori</td></tr>
+    <tr><td><b>WCAG 2.5.5</b> (AAA)</td><td>"at least <b>44 by 44 CSS pixels</b>"</td></tr>
+    <tr><td><b>Flutter</b> — a11y</td><td>"All tappable targets should be at least <b>48x48 pixels</b>"</td><td>Teginish maydoni minimumi shu qiymatdan olindi</td></tr>
+    <tr><td><b>Flutter</b> — styling</td><td>Android <b>48x48 dp</b>, iOS <b>44x44 pts</b>; large text = "18 point and above regular or 14 point and above bold"</td><td>"Katta matn" chegarasi aniq belgilandi (h3 = 18px/600)</td></tr>
+    <tr><td><b>Flutter</b> — scale</td><td>"test all parts of your app on a small-screen device configured to use the largest font setting"</td><td><b>320px + eng katta shrift</b> majburiy test holati sifatida kiritildi</td></tr>
+    <tr><td><b>Flutter</b> — testing</td><td><code>androidTapTargetGuideline</code>, <code>iOSTapTargetGuideline</code>, <code>labeledTapTargetGuideline</code>, <code>textContrastGuideline</code></td><td>Dizayn shu avtomatik testlardan o'tadigan qilib tuzildi</td></tr>
+    <tr><td><b>Flutter</b> — errors</td><td>"Important actions should be able to be undone"</td><td>Xatcho'p o'chirish va zikr reset — undo bilan</td></tr>
+    <tr><td><b>Flutter</b> — color vision</td><td>"Controls should be usable and legible in colorblind and grayscale modes"</td><td>Hech bir holat faqat rang bilan ifodalanmaydi</td></tr>
+  </table>
+  <p class="note" style="margin-top:16px">
+    Manbalar: <code>w3.org/TR/WCAG22/</code> ·
+    <code>docs.flutter.dev/ui/accessibility</code> (Flutter 3.50, sahifa yangilangan 2026-07-31) ·
+    <code>.../ui-design-and-styling</code> · <code>.../accessibility-testing</code>
+  </p>
+  <div class="info">
+    <strong>Eslatma:</strong> Flutter hujjatlari siz ko'rsatganingiz uchun manba sifatida ishlatildi.
+    Bu <strong>texnologiya tanlovini anglatmaydi</strong> — texnologiya bo'yicha qaror hali qabul qilinmagan.
+    Ulardagi qiymatlar Android/iOS platforma tavsiyalariga asoslangan va texnologiyadan qat'i nazar amal qiladi.
+  </div>
+</section>
+
+<section class="sect">
+  <h2>7. Keyingi qadam — sizning qaroringiz kutilmoqda</h2>
+  <div class="warn">
+    <strong>Tasdiqsiz davom etmaydigan masalalar:</strong>
+    <ol style="margin:12px 0 0 20px;line-height:1.8;font-size:15px">
+      <li><strong>Diniy manbalar</strong> (Qur'on matni, Asmaul Husna ro'yxati, duolar to'plami,
+          fiqhiy manba va mazhab) — <code>10-MANBALAR-TASDIQ-UCHUN.md</code>, 13 ta savol</li>
+      <li><strong>Loyiha holati</strong> — mavjud kod qayerda? Repozitoriy bo'sh edi</li>
+      <li><strong>Dizayn parametrlari</strong> — rang varianti, shrift, 3D ikonka uslubi (E1–E8)</li>
+      <li><strong>Navigatsiya taqsimoti</strong> — 10 modul 5 tabga qanday joylashgani</li>
+      <li><strong>Funksiya chegaralari</strong> — eslatma, dark mode, til, onboarding (D1–D10)</li>
+      <li><strong>Vizual nozik masalalar</strong> — duolar ikonkasi, ta'lim sxemalari (F1–F3)</li>
+    </ol>
+  </div>
+  <p class="note">To'liq ro'yxat: <code>11-ochiq-savollar.md</code></p>
+</section>
+
+<footer style="text-align:center;margin-top:64px;padding-top:32px;border-top:1px solid var(--border-dec);
+               color:var(--ink-500);font-size:14px">
+  HIDAYAT V1.0 · 1-bosqich dizayn · TAKLIF (PROPOSAL) · 2026-12-14<br>
+  <span style="font-size:13px">Dasturlash va funksional implementatsiya bajarilmadi — faqat dizayn.</span>
+</footer>
+
+</div><!-- /doc -->
+</body>
+</html>
