@@ -1,6 +1,8 @@
 # 07 — 3D IKONKA VIZUAL TIZIMI
 
-**Holat:** Taklif — uslub varianti tasdiqlash kutilmoqda
+**Holat:** 2-tahrir — **rangli ikonkalar** (sizning ko'rsatmangiz bo'yicha)
+**O'zgarish:** 1-tahrirdagi yashil-monoxrom ikonkalar rad etildi.
+Endi har bir modul **o'z rangiga** ega. Tayyor fayl: `prototype/icons.svg`
 
 ---
 
@@ -14,19 +16,17 @@ Tasdiqlangan: **Professional 3D UI Icons**.
 
 ---
 
-## 2. USLUB VARIANTLARI (tanlovingiz kerak)
+## 2. TANLANGAN USLUB: RANGLI "SOFT 3D APP TILE"
 
-| Variant | Uslub nomi | Tavsifi | Mos keladi |
-|---|---|---|---|
-| **A (tavsiya)** | **Soft Clay / Matte 3D** | Yumshoq, yarim-mat sirt; yumaloqlashtirilgan qirralar; nozik soya. "Claymorphism"ning vazmin, premium varianti | Sokin, hurmatli ohang (T1, T2 tamoyillari) |
-| **B** | **Glass + Metal** | Shaffof shisha + oltin metall detal; yuqori yaltirash | Hashamatli, lekin diqqatni tortadi; diniy kontekstda "og'ir" ko'rinishi mumkin |
-| **C** | **Isometric Line-3D** | Yupqa chiziqli izometrik, minimal hajm | Eng yengil, lekin "premium 3D" talabini to'liq qoplamaydi |
+Ikonkalar **yumaloq plitka (app tile)** shaklida:
+- Plitka: 60×60 (64 canvas ichida), burchak radiusi 17 — iOS/Android app ikonka ritmi
+- Ustida: diagonal gradient (yuqori-chap yorqin → pastki-o'ng to'q)
+- Yuqori qismda: yorug'lik yaltirashi (ellips, oq, 42% → 0%)
+- Pastki-o'ngda: yumshoq soya (radial, qora 26% → 0%)
+- Chekkada: 1px oq ichki chegara (26% opacity) — "shisha qirrasi" effekti
+- Ikonka ostida: `drop-shadow(0 2px 5px rgba(11,46,34,.22))`
 
-> **TAVSIYA: Variant A (Soft Clay / Matte 3D).**
-> Sabab: dizayn tamoyillari T1 (Sokinlik) va T2 (Hurmat) bilan eng mos.
-> Yaltiroq shisha/metall (B) ibodat konteksti uchun ortiqcha "reklama" his
-> beradi. C esa "Premium" talabini bajarmaydi.
-> **Quyidagi spetsifikatsiya Variant A asosida.**
+Bu uslub **premium va rangli**, lekin tajovuzkor emas — ibodat konteksti uchun mos.
 
 ---
 
@@ -54,30 +54,51 @@ Tasdiqlangan: **Professional 3D UI Icons**.
 | Qirra radiusi | Umumiy o'lchamning ~8% (yumaloqlashtirilgan) |
 | Shaffoflik | Yo'q |
 
-### 3.3 Rang oilasi — qat'iy cheklangan
+### 3.3 Rang tizimi — har bir modul o'z rangida
 
-Har bir ikonka **faqat shu ranglardan** foydalanadi:
+**Yangi qoida:** ikonkalar monoxrom emas. Har bir modul o'z rang oilasiga ega,
+shuning uchun ro'yxatda va navigatsiyada **darhol farqlanadi**.
 
-| Rol | HEX | Qo'llanishi |
+| # | Modul | Plitka gradienti | Rang oilasi |
+|---|---|---|---|
+| 01 | Bosh sahifa | `#34C892` → `#0F8C63` → `#065640` | Zumrad |
+| 02 | Namoz vaqtlari | `#53D9C6` → `#149A96` → `#0A5F66` | Teal |
+| 03 | Qibla | `#7AA4F7` → `#3A5FC9` → `#1E3287` | Ko'k |
+| 04 | Zikr | `#BE93EA` → `#7D52C6` → `#4A2983` | Siyoh binafsha |
+| 05 | Kalendar | `#FFA587` → `#E4604A` → `#A0302A` | Marjon |
+| 06 | Asmaul Husna | `#F8D578` → `#DBA62E` → `#946A0F` | Oltin |
+| 07 | Qur'on | `#45CE98` → `#0F7A57` → `#064632` | To'q zumrad |
+| 08 | Duolar | `#86D8F8` → `#2F9AD6` → `#145889` | Osmoniy |
+| 09 | Namoz o'rgatish | `#66C684` → `#218A4C` → `#0C4E27` | O't yashil |
+| 10 | Tahorat | `#74E3DC` → `#1FA8B1` → `#0A6271` | Akva |
+
+> **Yashil ustunligi saqlanadi:** 10 ta ikonkadan **4 tasi yashil oilada**
+> (01, 07, 09 va qisman 02/10), va eng muhim modullar — Bosh sahifa va
+> Qur'on — aynan yashil. Qolgan ranglar farqlash uchun.
+
+### Detal palitrasi — BARCHA ikonkada bir xil
+
+Bu tizimni ushlab turadi. Plitka rangi har xil, lekin ustidagi detallar bir xil:
+
+| Rol | Gradient | Qo'llanishi |
 |---|---|---|
-| Asosiy hajm | `#0F6B4F` → `#148A66` (gradient) | Ikonkaning asosiy tanasi |
-| Chuqur soya | `#073B2D` | Soyali yuzalar |
-| Yorqin yuza | `#3FB88B` | Yorug'lik tushgan yuzalar |
-| Oltin urg'u | `#C9A227` → `#A8820F` | **Faqat bitta detal** (≤15% maydon) |
-| Neytral detal | `#F7F9F7` | Oq detal (varaq, sahifa) |
-
-> **Oltin qoidasi:** har bir ikonkada oltin **faqat bitta elementda** va
-> umumiy maydonning **15% dan oshmasligi** kerak.
+| Krem detal | `#FFFDF4` → `#E4DAC0` | Asosiy shakl (kitob, ko'za, namozlik) |
+| Oltin urg'u | `#FFEDB4` → `#E9BF52` → `#A67814` | Urg'u detal (≤20% maydon) |
+| Oq detal | `#FFFFFF` → `#D8E7E0` | Sahifa, kompas yuzasi |
+| Suv | `#E2FAFF` → `#63C2DE` | Faqat 10-modulda |
+| To'q siyoh | `#2C4A3E` → `#0C2A1E` | Ka'ba kubi |
 
 ### 3.4 O'lchamlar
 
-| Kontekst | O'lcham | Eksport |
-|---|---|---|
-| Bosh sahifa katta karta | 56×56px | 1x/2x/3x = 56/112/168 |
-| Bosh sahifa kichik karta | 40×40px | 40/80/120 |
-| Bottom navigation | 28×28px | 28/56/84 |
-| Ro'yxat elementi | 24×24px | 24/48/72 |
-| Empty state illyustratsiya | 96×96px | 96/192/288 |
+| Kontekst | O'lcham |
+|---|---|
+| Empty state illyustratsiya | 96×96px |
+| Bosh sahifa katta karta | 56×56px |
+| Tezkor harakat / davom kartasi | 40×40px |
+| Bottom navigation | 28×28px |
+| Ro'yxat elementi | 24×24px |
+
+> SVG bo'lgani uchun eksport o'lchamlari kerak emas — bitta fayl barcha o'lchamda ishlaydi.
 
 **Canvas qoidasi:** ikonka canvas'ning **84%** ini egallaydi, atrofida 8%
 bo'sh joy (optik tenglik uchun).
@@ -86,13 +107,14 @@ bo'sh joy (optik tenglik uchun).
 
 | Maqsad | Format |
 |---|---|
-| Asosiy | **PNG**, shaffof fon, 1x/2x/3x |
-| Fallback / kichik o'lcham | **SVG** (tekis, monoxrom variant) |
-| Bottom nav nofaol holat | SVG monoxrom (`ink-500`) |
+| Asosiy | **SVG** (`icons.svg`, `<symbol>` + `<use>`) |
+| Bottom nav nofaol holat | Xuddi shu SVG, `filter: grayscale(1)` + 45% opacity |
+| Agar fotorealistik 3D tanlansa | PNG 1x/2x/3x qo'shiladi |
 
-> Bottom navigation'da: **faol** = to'liq rangli 3D PNG;
-> **nofaol** = monoxrom SVG. Bu ham vizual farqni kuchaytiradi
-> (SC 1.4.1 — faqat rangga tayanmaslik).
+> Bottom navigation'da: **faol** = to'liq rangli ikonka;
+> **nofaol** = monoxrom (kulrang) variant. Bu vizual farqni kuchaytiradi
+> (SC 1.4.1 — faqat rangga tayanmaslik), chunki farq rang + to'yinganlik +
+> yorliq weight orqali bir vaqtda beriladi.
 
 ---
 
@@ -109,7 +131,7 @@ Har bir ikonka **geometrik/predmetli**, jonli mavjudotsiz:
 | 05 | Islomiy kalendar | Kalendar varaq + hilol (yangi oy) | Hilol |
 | 06 | Asmaul Husna | Ochilgan gul shaklidagi 99 qirra / medalyon | Markaziy ramka |
 | 07 | Qur'on | Ochiq kitob + ustida nur | Sahifa chekkasi |
-| 08 | Duolar | Ikki ochiq kaft **abstrakt geometrik shaklda** (barmoqsiz, ramziy kosa) | Nur nuqtasi |
+| 08 | Duolar | **Abstrakt nur kosasi** — yarim doira + yuqorida nur nuqtasi va shu'lalar (qo'l anatomiyasi YO'Q) | Nur nuqtasi va shu'lalar |
 | 09 | Namoz o'rgatish | Namozlik (sajdagoh) + mehrob naqshi | Naqsh chizig'i |
 | 10 | Tahorat o'rgatish | Suv ko'zasi (ibriq) + tomchi | Ko'za bandi |
 
@@ -125,17 +147,30 @@ Har bir ikonka **geometrik/predmetli**, jonli mavjudotsiz:
 
 Ikonkalarni qanday yaratish kerak — uch variant:
 
-| Variant | Usul | Afzalligi | Kamchiligi |
-|---|---|---|---|
-| **A (tavsiya)** | 3D dasturda modellash (Blender) + bitta sahnadan render | **Mutlaq muvofiqlik kafolati** — bitta sahna, bitta yorug'lik | Vaqt/byudjet talab qiladi |
-| B | Professional 3D icon pack sotib olish | Tez | Aniq 10 modulga mos ikonka topilmaydi; uslub buziladi |
-| C | Vektorda soxta-3D (gradient + soya) | Arzon, yengil | "Haqiqiy 3D" emas; premium talabini qisman bajaradi |
+### Hozirgi holat: SVG ikonkalar TAYYOR
 
-> **TAVSIYA: Variant A.** Bitta Blender sahnasi yaratiladi (yorug'lik, kamera,
-> material tayyor), 10 ta model shu sahnaga qo'yib render qilinadi.
-> Bu yagona uslubni **texnik jihatdan kafolatlaydi**.
-> Prototipda ikonkalar CSS bilan taqlid qilingan (placeholder) —
-> yakuniy ikonkalar render qilinishi kerak.
+`prototype/icons.svg` faylida **10 ta ikonka ishlab chiqildi va ishlatilmoqda**.
+
+| Xususiyat | Holati |
+|---|---|
+| Format | SVG (vektor) — har qanday o'lchamda aniq |
+| Hajmi | ~9 KB (barcha 10 ta birga) |
+| 24px da tanilishi | ✅ Tekshirildi |
+| Oq fonda | ✅ Tekshirildi |
+| To'q fonda | ✅ Tekshirildi |
+| Yagona yorug'lik | ✅ Barchasida 135° |
+
+### Agar chuqurroq 3D kerak bo'lsa
+
+Agar siz **fotorealistik** 3D (haqiqiy render) xohlasangiz, xuddi shu 10 ta
+shakl Blender'da modellanadi:
+- Bitta sahna, bitta yorug'lik (135°), bitta kamera
+- Materiallar yuqoridagi rang jadvalidan olinadi
+- PNG 1x/2x/3x eksport
+
+**Lekin bu shart emas** — hozirgi SVG ikonkalar vektor bo'lgani uchun
+har qanday ekranda aniq, hajmi kichik va rangi kodda oson o'zgartiriladi.
+**Qaysi birini xohlaysiz — ayting.**
 
 ---
 
@@ -143,11 +178,12 @@ Ikonkalarni qanday yaratish kerak — uch variant:
 
 10 ta ikonka tayyor bo'lgach:
 
-- [ ] Hammasini yonma-yon qo'yib ko'rish — biri ajralib turmasligi kerak
-- [ ] Soyalar bir yo'nalishda
-- [ ] Yorqin yuzalar bir yo'nalishda (yuqori-chap)
-- [ ] Optik og'irlik teng (biri "og'irroq" ko'rinmasin)
-- [ ] Oltin miqdori hammasida taxminan teng
-- [ ] 24px da ham tanib bo'ladi (eng kichik holat)
-- [ ] Grayscale'da farqlanadi
-- [ ] Jonli mavjudot tasviri yo'q
+- [x] Hammasini yonma-yon qo'yib ko'rish — rang har xil, lekin uslub bir xil
+- [x] Soyalar bir yo'nalishda (135°)
+- [x] Yorqin yuzalar bir yo'nalishda (yuqori-chap)
+- [x] Optik og'irlik teng
+- [x] 24px da ham tanib bo'ladi — tekshirildi
+- [x] Oq va to'q fonda ishlaydi — tekshirildi
+- [x] Jonli mavjudot tasviri yo'q
+- [x] **Grayscale'da farqlanadi** — tekshirildi: 10 ta ikonka rangsiz holatda ham
+      faqat shakli bilan farqlanadi (SC 1.4.1 ✅). Rang — qo'shimcha belgi, yagona belgi emas.

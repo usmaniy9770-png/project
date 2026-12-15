@@ -48,7 +48,8 @@ Shu sababli:
 | 10 | `10-MANBALAR-TASDIQ-UCHUN.md` | **Diniy manbalar — TASDIG'INGIZ KUTILMOQDA** |
 | 11 | `11-ochiq-savollar.md` | Qaror kutayotgan masalalar |
 | — | `tokens/design-tokens.json` | Mashina o'qiy oladigan dizayn tokenlari |
-| — | `prototype/` | Interaktiv vizual prototip (barcha ekranlar) |
+| — | `prototype/index.html` | Interaktiv vizual prototip (barcha ekranlar) |
+| — | `prototype/icons.svg` | **11 ta rangli 3D ikonka** (10 modul + "Ko'proq") |
 
 ---
 
@@ -73,6 +74,8 @@ Quyidagilar **yakuniy qaror emas**, asoslangan taklif:
 
 | Parametr | Holati |
 |---|---|
+| **3D ikonkalar** | ✅ **2-tahrir — rangli ikonkalar tayyor** (sizning ko'rsatmangiz) |
+| **Yashil rang ulushi** | ✅ **Kuchaytirildi** (app bar, tablar, yuzalar, ro'yxatlar) |
 | Aniq rang qiymatlari (HEX) | Taklif — 3 variant berildi |
 | Shrift tanlovi (lotin + arab) | Taklif — variantlar berildi |
 | Spacing / radius / elevation qiymatlari | Taklif |

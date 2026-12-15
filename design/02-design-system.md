@@ -224,11 +224,13 @@ Soya rangi — neytral qora emas, **yashil tonli** (`#0B2E22`).
 ## 8. 3D ICON STYLE — qisqacha
 To'liq: `07-3d-ikonka-tizimi.md`
 
-- O'lcham: 1x = 64px, 2x = 128px, 3x = 192px (eksport)
-- Interfeysda: 56px (bosh sahifa katta), 28px (navigatsiya), 24px (ro'yxat)
-- Yorug'lik: yuqori-chap 135°, yagona manba
+- **Format: SVG** (vektor) — `prototype/icons.svg`, 10 ta ikonka tayyor
+- **Har bir modul o'z rangida** — ro'yxatda darhol farqlanadi
+- Canvas: 64×64, plitka 60×60, radius 17
+- Interfeysda: 96px (empty state), 56px (karta), 40px, 28px (nav), 24px (ro'yxat)
+- Yorug'lik: yuqori-chap **135°, yagona manba** — barcha ikonkada bir xil
+- Detal palitrasi (krem/oltin/oq) **barcha ikonkada bir xil** — tizimni shu ushlab turadi
 - Material: yarim-mat, metall yaltirashsiz
-- Format: PNG (shaffof) + SVG fallback (tekis variant)
 
 ---
 
