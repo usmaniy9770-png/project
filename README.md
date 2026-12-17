@@ -43,3 +43,21 @@ Barcha hujjatlar va prototip `design/` papkasida:
 ## Muhim
 
 Bu repozitoriyda **diniy matn yo'q** (Qur'on oyatlari, duolar, zikrlar, Allohning ismlari, fiqhiy mazmun). Prototipdagi barcha diniy kontent joy egallovchi. Manbalar tasdiqlanmaguncha kiritilmaydi.
+
+## Flutter loyiha (V1.0 poydevori)
+
+Repo ildizi — Flutter loyiha (Android + iOS).
+
+```
+flutter pub get
+flutter run
+flutter analyze && flutter test
+```
+
+- `lib/core/` — tema (dizayn tokenlari), umumiy vidjetlar, modul ro'yxati
+- `lib/shell/` — 5 tabli asosiy qobiq (tab taqsimoti tasdiqlanishi kutilmoqda)
+- `lib/features/` — 10 modul; hozircha faqat bo'sh holat (placeholder). Diniy kontent
+  (Qur'on, duo, zikr, Asmaul Husna, fiqh) manbalar tasdiqlanmaguncha **qo'shilmagan**.
+- `design/` — 1-bosqich dizayn hujjatlari va prototip
+
+Telefon/bulutda qilingan o'zgarishlarni PC ga olish: `git pull` (branch: `claude/focused-faraday-mnca57`).
