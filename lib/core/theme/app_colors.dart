@@ -32,6 +32,13 @@ abstract final class AppColors {
   static const gold700 = Color(0xFF8A6A12);
   static const goldLight = Color(0xFFE3B94A);
 
+  /// Oltin ingichka chiziq (ramka, ajratuvchi) — dekorativ.
+  static const goldHairline = Color(0x59C9A227);
+  static const goldDeep = Color(0xFF8A6A12);
+
+  /// Oltin/yashil ustidagi matn.
+  static const onGold = Color(0xFF1B1405);
+
   // Ink
   /// 17.85:1 (AAA).
   static const ink900 = Color(0xFF0E1A14);
@@ -66,9 +73,21 @@ abstract final class AppColors {
   static const readingSepiaGold = Color(0xFF7A5E10);
 
   /// Yashil gradient (app bar, hero karta).
+  /// Hero karta: 140° zumrad gradient (design prototype `.hero`).
+  static const heroGradient = LinearGradient(
+    begin: Alignment(-0.6, -1),
+    end: Alignment(0.6, 1),
+    colors: [primary700, primary800, primary900],
+    stops: [0, 0.6, 1],
+  );
+
   static const primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [primary700, primary800],
   );
+
+  /// Qur'on "tungi" o'qish rejimi.
+  static const readingNightBg = Color(0xFF0B1511);
+  static const readingNightInk = Color(0xFFE9E2CF);
 }

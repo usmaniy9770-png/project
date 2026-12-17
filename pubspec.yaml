@@ -12,6 +12,11 @@ dependencies:
   material_ui: ^1.1.0
   flutter_svg: ^2.0.0
   shared_preferences: ^2.5.6
+  adhan: ^2.0.0+1
+  geolocator: ^14.2.0
+  flutter_compass: ^0.8.1
+  hijri: ^3.0.1
+  scrollable_positioned_list: ^0.3.8
 
 dev_dependencies:
   flutter_test:
@@ -23,6 +28,7 @@ flutter:
 
   assets:
     - assets/icons/
+    - assets/data/
 
   # Shriftlar ilova ichiga joylanadi (ilova internetsiz ishlashi shart).
   # Ikkalasi ham SIL OFL litsenziyasida: assets/fonts/OFL-*.txt

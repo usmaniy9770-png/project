@@ -7,10 +7,5 @@ class WuduGuideScreen extends StatelessWidget {
   const WuduGuideScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Tahorat o\'rgatish')),
-      body: const WuduGuideView(),
-    );
-  }
+  Widget build(BuildContext context) => const WuduGuideView();
 }

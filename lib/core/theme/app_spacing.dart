@@ -30,3 +30,11 @@ abstract final class AppLayout {
   static const double readingMaxWidth = 680;
   static const double contentMaxWidth = 840;
 }
+
+/// Harakat davomiyligi va egri chizig'i (design/02, 8-bo'lim).
+abstract final class AppMotion {
+  static const instant = Duration(milliseconds: 100);
+  static const fast = Duration(milliseconds: 180);
+  static const normal = Duration(milliseconds: 240);
+  static const slow = Duration(milliseconds: 320);
+}

@@ -61,3 +61,19 @@ flutter analyze && flutter test
 - `design/` — 1-bosqich dizayn hujjatlari va prototip
 
 Telefon/bulutda qilingan o'zgarishlarni PC ga olish: `git pull` (branch: `claude/focused-faraday-mnca57`).
+
+## Ishga tushirish
+
+```
+flutter pub get
+flutter run -d chrome        # yoki Android qurilma/emulyator
+flutter build apk --release  # build/app/outputs/flutter-apk/app-release.apk
+flutter test
+```
+
+## Kontent manbalari
+
+- Qur'on matni (114 sura, 6236 oyat) va juz chegaralari: Açık Kuran (mcp.acikkuran.com),
+  `assets/data/quran.json`, `assets/data/juz.json` — ilova ichida, internetsiz ishlaydi.
+- Duolar: faqat Qur'ondagi duolar (arabcha matn Qur'on ma'lumotidan sura:oyat bo'yicha olinadi).
+- **Ulamo tekshiruvi kutilmoqda:** Asmaul Husna ma'nolari, namoz va tahorat yo'riqnomalari.

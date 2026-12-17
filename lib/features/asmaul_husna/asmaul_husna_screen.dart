@@ -7,10 +7,5 @@ class AsmaulHusnaScreen extends StatelessWidget {
   const AsmaulHusnaScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Asmaul Husna')),
-      body: const AsmaulHusnaView(),
-    );
-  }
+  Widget build(BuildContext context) => const AsmaulHusnaView();
 }

@@ -9,11 +9,7 @@ enum StatusKind { success, warning, error }
 /// Holat banneri. Har bir holat: rang + ikonka + matn (faqat rangga tayanmaydi,
 /// WCAG SC 1.4.1).
 class StatusBanner extends StatelessWidget {
-  const StatusBanner({
-    super.key,
-    required this.kind,
-    required this.message,
-  });
+  const StatusBanner({super.key, required this.kind, required this.message});
 
   final StatusKind kind;
   final String message;
@@ -22,23 +18,23 @@ class StatusBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final (bg, fg, icon, label) = switch (kind) {
       StatusKind.success => (
-          const Color(0xFFE6F6EE),
-          const Color(0xFF0A4A30),
-          Icons.check,
-          'Muvaffaqiyat',
-        ),
+        const Color(0xFFE6F6EE),
+        const Color(0xFF0A4A30),
+        Icons.check,
+        'Muvaffaqiyat',
+      ),
       StatusKind.warning => (
-          const Color(0xFFFFF6E0),
-          const Color(0xFF6B4600),
-          Icons.priority_high,
-          'Ogohlantirish',
-        ),
+        const Color(0xFFFFF6E0),
+        const Color(0xFF6B4600),
+        Icons.priority_high,
+        'Ogohlantirish',
+      ),
       StatusKind.error => (
-          const Color(0xFFFDECEA),
-          const Color(0xFF7A140F),
-          Icons.close,
-          'Xato',
-        ),
+        const Color(0xFFFDECEA),
+        const Color(0xFF7A140F),
+        Icons.close,
+        'Xato',
+      ),
     };
     final badge = switch (kind) {
       StatusKind.success => AppColors.success,
@@ -52,7 +48,9 @@ class StatusBanner extends StatelessWidget {
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s4, vertical: AppSpacing.s3),
+            horizontal: AppSpacing.s4,
+            vertical: AppSpacing.s3,
+          ),
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(AppRadius.md),

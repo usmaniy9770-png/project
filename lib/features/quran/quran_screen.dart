@@ -7,10 +7,5 @@ class QuranScreen extends StatelessWidget {
   const QuranScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Qur\'on')),
-      body: const QuranView(),
-    );
-  }
+  Widget build(BuildContext context) => const QuranView();
 }
