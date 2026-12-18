@@ -7,10 +7,5 @@ class SalahGuideScreen extends StatelessWidget {
   const SalahGuideScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Namoz o\'rgatish')),
-      body: const SalahGuideView(),
-    );
-  }
+  Widget build(BuildContext context) => const SalahGuideView();
 }

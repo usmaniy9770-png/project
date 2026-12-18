@@ -40,13 +40,17 @@ class ModulePlaceholderView extends StatelessWidget {
               children: [
                 HidayatIcon(icon, size: 96),
                 const SizedBox(height: AppSpacing.s5),
-                Text(title,
-                    style: AppTypography.h2, textAlign: TextAlign.center),
+                Text(
+                  title,
+                  style: AppTypography.h2,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: AppSpacing.s3),
-                Text(description,
-                    style:
-                        AppTypography.body.copyWith(color: AppColors.ink500),
-                    textAlign: TextAlign.center),
+                Text(
+                  description,
+                  style: AppTypography.body.copyWith(color: AppColors.ink500),
+                  textAlign: TextAlign.center,
+                ),
                 if (awaiting != null) ...[
                   const SizedBox(height: AppSpacing.s6),
                   StatusBanner(kind: StatusKind.warning, message: awaiting!),

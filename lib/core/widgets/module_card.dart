@@ -1,48 +1,59 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../modules/app_module.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
+import 'app_ui.dart';
 import 'hidayat_icon.dart';
 
-/// Bosh sahifadagi modul kartasi. Teginish maydoni butun karta (>= 48px).
+/// Bosh sahifadagi modul kartasi. Bosiladigan maydon — butun karta.
+/// [horizontal]: ikonka chapda (tezkor kartalar va katta shrift uchun).
 class ModuleCard extends StatelessWidget {
-  const ModuleCard({super.key, required this.module});
+  const ModuleCard({
+    super.key,
+    required this.module,
+    this.horizontal = false,
+    this.iconSize = 56,
+    this.showSubtitle = true,
+  });
 
   final AppModule module;
+  final bool horizontal;
+  final double iconSize;
+  final bool showSubtitle;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: '${module.title}. ${module.subtitle}',
-      child: ExcludeSemantics(
-        child: Material(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.lg),
-          elevation: 1,
-          shadowColor: const Color(0x330B2E22),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(AppRadius.lg),
-            onTap: () => module.open(context),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.s4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  HidayatIcon(module.icon, size: 56),
-                  const SizedBox(height: AppSpacing.s3),
-                  Text(module.title,
-                      style: AppTypography.h3.copyWith(fontSize: 15)),
-                  const SizedBox(height: AppSpacing.s1),
-                  Text(module.subtitle, style: AppTypography.bodySm),
-                ],
-              ),
+    final icon = HidayatIcon(module.icon, size: iconSize);
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(module.title, style: AppTypography.h3.copyWith(fontSize: 16)),
+        if (showSubtitle) Text(module.subtitle, style: AppTypography.bodySm),
+      ],
+    );
+    return AppCard(
+      semanticLabel: showSubtitle
+          ? '${module.title}. ${module.subtitle}'
+          : module.title,
+      onTap: () => module.open(context),
+      child: horizontal
+          ? Row(
+              children: [
+                icon,
+                const SizedBox(width: AppSpacing.s3),
+                Expanded(child: text),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                icon,
+                const SizedBox(height: AppSpacing.s3),
+                text,
+              ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }

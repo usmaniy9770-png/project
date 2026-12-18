@@ -7,10 +7,5 @@ class DuasScreen extends StatelessWidget {
   const DuasScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Duolar')),
-      body: const DuasView(),
-    );
-  }
+  Widget build(BuildContext context) => const DuasView();
 }
