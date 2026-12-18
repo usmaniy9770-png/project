@@ -15,6 +15,7 @@ class Surah {
     required this.arabicName,
     required this.meaning,
     required this.verses,
+    this.translit = const [],
   });
 
   final int number;
@@ -29,6 +30,10 @@ class Surah {
 
   /// Ko'rsatishga tayyor oyatlar (qarang: quran_text.dart).
   final List<String> verses;
+
+  /// Lotincha o'qilishi (Açık Kuran "transcription"), oyat tartibida.
+  /// Bo'sh bo'lishi mumkin (ma'lumot yuklanmagan bo'lsa).
+  final List<String> translit;
 
   bool get isMedinan => medinanSurahs.contains(number);
 
@@ -68,6 +73,7 @@ class QuranRepository {
 
   static const _quranAsset = 'assets/data/quran.json';
   static const _juzAsset = 'assets/data/juz.json';
+  static const _translitAsset = 'assets/data/quran_translit.json';
   static QuranRepository? _instance;
 
   static Future<QuranRepository> load() async {
@@ -77,22 +83,37 @@ class QuranRepository {
       return _instance = parse(
         await rootBundle.loadString(_quranAsset),
         await rootBundle.loadString(_juzAsset),
+        await rootBundle.loadString(_translitAsset),
       );
     } on Object {
       // rootBundle muvaffaqiyatsiz natijani ham keshda saqlaydi: tozalanmasa
       // "Qayta urinish" hech qachon yordam bermaydi.
       rootBundle
         ..evict(_quranAsset)
-        ..evict(_juzAsset);
+        ..evict(_juzAsset)
+        ..evict(_translitAsset);
       rethrow;
     }
   }
 
-  static QuranRepository parse(String quranJson, String juzJson) {
+  static QuranRepository parse(
+    String quranJson,
+    String juzJson, [
+    String? translitJson,
+  ]) {
+    final tr = translitJson == null
+        ? const <List<String>>[]
+        : [
+            for (final s in (jsonDecode(translitJson) as List))
+              (s as List).cast<String>(),
+          ];
     final list = (jsonDecode(quranJson) as List).cast<Map<String, dynamic>>();
     final surahs = [
       for (final m in list)
         Surah(
+          translit: (m['n'] as int) <= tr.length
+              ? tr[(m['n'] as int) - 1]
+              : const [],
           number: m['n'] as int,
           name: uzbekSurahNames[(m['n'] as int) - 1],
           sourceName: m['name'] as String,
@@ -116,6 +137,12 @@ class QuranRepository {
   Surah surah(int number) => surahs[number - 1];
 
   String verseText(VerseRef r) => surah(r.surah).verses[r.verse - 1];
+
+  /// Lotincha o'qilishi; ma'lumot yo'q bo'lsa `null`.
+  String? verseTranslit(VerseRef r) {
+    final t = surah(r.surah).translit;
+    return r.verse <= t.length ? t[r.verse - 1] : null;
+  }
 
   /// [juz] 1..30.
   VerseRef juzStart(int juz) => juzStarts[juz - 1];

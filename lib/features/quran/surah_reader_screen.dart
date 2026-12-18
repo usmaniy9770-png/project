@@ -287,6 +287,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       _surahNo,
       _settings.mushaf,
       _settings.harakat,
+      _settings.translit,
       px,
       width,
       _jump,
@@ -568,6 +569,9 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     return _AyahRow(
       verse: i,
       text: _display(_surah.verses[i - 1]),
+      translit: _settings.translit
+          ? widget.repo.verseTranslit(VerseRef(_surahNo, i))
+          : null,
       px: px,
       pad: pad,
       surface: surface,
@@ -584,6 +588,7 @@ class _AyahRow extends StatelessWidget {
   const _AyahRow({
     required this.verse,
     required this.text,
+    required this.translit,
     required this.px,
     required this.pad,
     required this.surface,
@@ -595,6 +600,7 @@ class _AyahRow extends StatelessWidget {
 
   final int verse;
   final String text;
+  final String? translit;
   final double px;
   final double pad;
   final ReadingSurface surface;
@@ -679,6 +685,15 @@ class _AyahRow extends StatelessWidget {
               style: ayahStyle(px, surface.ink),
             ),
           ),
+          if (translit != null)
+            Padding(
+              padding: EdgeInsets.fromLTRB(pad, 0, pad, AppSpacing.s5),
+              child: Text(
+                translit!,
+                textAlign: TextAlign.left,
+                style: AppTypography.body.copyWith(color: surface.ink),
+              ),
+            ),
           if (!last)
             Divider(
               height: 1,

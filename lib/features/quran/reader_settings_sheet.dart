@@ -109,6 +109,13 @@ class _Settings extends StatelessWidget {
             ),
             const Divider(),
             _SwitchRow(
+              title: 'Lotincha o\'qilishi',
+              note: 'Har bir oyat ostida (oyat rejimida)',
+              value: s.translit,
+              onChanged: s.setTranslit,
+            ),
+            const Divider(),
+            _SwitchRow(
               title: 'Ekranni o\'chirmaslik',
               note: 'Faqat o\'qish ekrani ochiq turganda',
               value: s.keepAwake,

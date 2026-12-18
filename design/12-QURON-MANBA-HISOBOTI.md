@@ -1,7 +1,8 @@
 # Qur'on manbasi hisoboti: Açık Kuran MCP (tasdiq uchun)
 
 Foydalanuvchi ko'rsatgan manba: `https://mcp.acikkuran.com` (acikkuran.com / quran.so ma'lumotlari).
-**Holat: matn loyihaga QO'SHILMAGAN. Tasdiq kutilmoqda.**
+**Qaror (foydalanuvchi):** Açık Kurandan faqat arabcha yozuv va lotincha o'qilishi olinadi; tarjima olinmaydi.
+**Holat:** arabcha matn va `quran_translit.json` ilovada. Quyidagi nashr/litsenziya savollari ochiq qoladi.
 
 ## Tekshiruv natijasi (men ko'rganlarim)
 - Yuklandi: 114 sura, 6236 oyat; har bir suradagi oyat soni `list_surahs` bilan mos; bo'sh oyat yo'q.

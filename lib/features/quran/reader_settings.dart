@@ -94,12 +94,14 @@ class ReaderSettings extends ChangeNotifier {
   static const _kMushaf = 'quran.mushaf';
   static const _kHarakat = 'quran.harakat';
   static const _kAwake = 'quran.keepAwake';
+  static const _kTranslit = 'quran.translit';
 
   double? _fontSize;
   ReadingSurface _surface = ReadingSurface.sepia;
   bool _mushaf = false;
   bool _harakat = true;
   bool _keepAwake = false;
+  bool _translit = true;
   bool _loaded = false;
   Future<void>? _loading;
 
@@ -108,6 +110,7 @@ class ReaderSettings extends ChangeNotifier {
   bool get mushaf => _mushaf;
   bool get harakat => _harakat;
   bool get keepAwake => _keepAwake;
+  bool get translit => _translit;
 
   /// Tanlanmagan bo'lsa: kichik ekranda 26, qolganida 30 (design/08).
   double fontSizeFor(double screenWidth) =>
@@ -133,6 +136,7 @@ class ReaderSettings extends ChangeNotifier {
       _mushaf = p.getBool(_kMushaf) ?? false;
       _harakat = p.getBool(_kHarakat) ?? true;
       _keepAwake = p.getBool(_kAwake) ?? false;
+      _translit = p.getBool(_kTranslit) ?? true;
     } catch (_) {
       // Sozlama o'qilmasa ham Qur'on o'qilishi kerak: standart qiymatlar.
     }
@@ -162,6 +166,12 @@ class ReaderSettings extends ChangeNotifier {
     _harakat = v;
     notifyListeners();
     await (await AppPrefs.instance).setBool(_kHarakat, v);
+  }
+
+  Future<void> setTranslit(bool v) async {
+    _translit = v;
+    notifyListeners();
+    await (await AppPrefs.instance).setBool(_kTranslit, v);
   }
 
   Future<void> setKeepAwake(bool v) async {

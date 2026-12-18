@@ -42,7 +42,7 @@ Barcha hujjatlar va prototip `design/` papkasida:
 
 ## Muhim
 
-Bu repozitoriyda **diniy matn yo'q** (Qur'on oyatlari, duolar, zikrlar, Allohning ismlari, fiqhiy mazmun). Prototipdagi barcha diniy kontent joy egallovchi. Manbalar tasdiqlanmaguncha kiritilmaydi.
+Qur'on arabcha matni va lotincha o'qilishi Açık Kuran ma'lumotlaridan olingan (foydalanuvchi qarori). Qolgan diniy kontent manbalar tasdiqlangandan keyin kiritiladi; 'Kontent manbalari' bo'limiga qarang.
 
 ## Flutter loyiha (V1.0 poydevori)
 
@@ -75,5 +75,6 @@ flutter test
 
 - Qur'on matni (114 sura, 6236 oyat) va juz chegaralari: Açık Kuran (mcp.acikkuran.com),
   `assets/data/quran.json`, `assets/data/juz.json` — ilova ichida, internetsiz ishlaydi.
+- Lotincha o'qilishi (transcription): Açık Kuran, `assets/data/quran_translit.json` (6236 oyat). Tarjima (meal) ishlatilmaydi.
 - Duolar: faqat Qur'ondagi duolar (arabcha matn Qur'on ma'lumotidan sura:oyat bo'yicha olinadi).
 - **Ulamo tekshiruvi kutilmoqda:** Asmaul Husna ma'nolari, namoz va tahorat yo'riqnomalari.

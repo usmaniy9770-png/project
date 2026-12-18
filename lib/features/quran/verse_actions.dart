@@ -10,8 +10,10 @@ import 'quran_store.dart';
 import 'quran_widgets.dart';
 
 /// Nusxa va ulashish matni: oyat (har doim to'liq harakatli) va uning o'rni.
-String verseShareText(QuranRepository repo, VerseRef r) =>
-    '${repo.verseText(r)}\n${verseTitle(repo, r)}';
+String verseShareText(QuranRepository repo, VerseRef r) {
+  final t = repo.verseTranslit(r);
+  return '${repo.verseText(r)}\n${t == null ? '' : '$t\n'}${verseTitle(repo, r)}';
+}
 
 /// Xatcho'pni olib tashlaydi, xabarda "Bekor qilish" bilan.
 void removeBookmarkWithUndo(
