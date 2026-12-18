@@ -19,6 +19,8 @@ const rakatTable = <(String, String)>[
   ('Xufton', '4 farz + 2 sunnat + 3 vitr'),
 ];
 
+/// `fard` belgilari to'liq emas (qiroat belgilanmagan), shuning uchun ulamo
+/// tasdiqlamaguncha ekranda ko'rsatilmaydi (pastdagi [salahGuide]).
 const salahSteps = <GuideStep>[
   GuideStep(
     'Takbiri tahrima',
@@ -86,12 +88,13 @@ final salahGuide = Guide(
     for (final s in salahSteps)
       // "Matnlar quyida" deyilgan qadam: Fotiha va Ixlos shu yerning o'zida.
       s.title == 'Fotiha va zam sura'
-          ? GuideSection.step(
-              s,
+          ? GuideSection(
+              s.title,
+              body: s.body,
               surahs: const [1, 112],
               icon: HidayatIconId.quran,
             )
-          : GuideSection.step(s),
+          : GuideSection(s.title, body: s.body),
   ],
 );
 

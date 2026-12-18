@@ -184,7 +184,11 @@ class _PickerState extends State<_Picker> {
   );
 }
 
-/// Qidiruv natijasiz: nima bo'lgani va ikkita yo'l.
+String surahNotFoundText(String query) =>
+    '«${query.trim()}» bo\'yicha sura yo\'q. Nomini boshqacha yozing '
+    'yoki 1\u2013114 orasidagi raqamni kiriting.';
+
+/// Qidiruv natijasiz (oyna ichida, ixcham): nima bo'lgani va ikkita yo'l.
 class SurahNotFound extends StatelessWidget {
   const SurahNotFound({super.key, required this.query, required this.onClear});
   final String query;
@@ -207,8 +211,7 @@ class SurahNotFound extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.s2),
         Text(
-          '"${query.trim()}" bo\'yicha sura yo\'q. Nomini boshqacha yozing '
-          'yoki 1\u2013114 orasidagi raqamni kiriting.',
+          surahNotFoundText(query),
           textAlign: TextAlign.center,
           style: AppTypography.bodySm,
         ),

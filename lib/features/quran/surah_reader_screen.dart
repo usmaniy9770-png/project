@@ -25,20 +25,32 @@ import 'verse_actions.dart';
 /// Panellar pastga aylantirganda yashirinadi, yuqoriga aylantirganda yoki
 /// bosilganda qaytadi.
 class SurahReaderScreen extends StatefulWidget {
-  const SurahReaderScreen({super.key, required this.repo, required this.start});
+  const SurahReaderScreen({
+    super.key,
+    required this.repo,
+    required this.start,
+    this.saveOnOpen = false,
+  });
 
   final QuranRepository repo;
   final VerseRef start;
+
+  /// `true` — ochilishning o'zi "oxirgi o'qilgan joy" bo'lib saqlanadi.
+  /// Aks holda joy faqat aylantirilganda yoki boshqa suraga o'tilganda
+  /// saqlanadi: duo manbasi yoki xatcho'pni ko'rish haqiqiy joyni o'chirmaydi.
+  final bool saveOnOpen;
 
   /// O'qishga kirish: sokin paydo bo'lish va nozik kattalashish
   /// (design/04, 4-bo'lim).
   static Route<void> route({
     required QuranRepository repo,
     required VerseRef start,
+    bool saveOnOpen = false,
   }) => PageRouteBuilder<void>(
     transitionDuration: AppMotion.slow,
     reverseTransitionDuration: AppMotion.fast,
-    pageBuilder: (_, _, _) => SurahReaderScreen(repo: repo, start: start),
+    pageBuilder: (_, _, _) =>
+        SurahReaderScreen(repo: repo, start: start, saveOnOpen: saveOnOpen),
     transitionsBuilder: (context, animation, _, child) {
       if (MediaQuery.disableAnimationsOf(context)) return child;
       final a = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
@@ -104,7 +116,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       ..ensureLoaded();
     _awake = _settings.keepAwake;
     if (_awake) Device.keepAwake(true);
-    _scheduleSave();
+    if (widget.saveOnOpen) _scheduleSave();
     if (!_atTop) _flash(_verse.value);
   }
 
@@ -160,6 +172,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     if (!_settings.mushaf) return p.index;
     return _chunkKeys[p.index]?.currentState?.verseAtY(
           y - p.itemLeadingEdge * _height,
+          current: _verse.value,
         ) ??
         _chunks[p.index - 1].first;
   }
@@ -176,9 +189,9 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       if (_fixEnd(all, end)) return;
     }
 
-    final line =
-        (_chrome ? _topInset : MediaQuery.viewPaddingOf(context).top) +
-        AppSpacing.s5;
+    // Panel yashirilsa ham o'qish chizig'i joyida qoladi: aks holda birinchi
+    // aylantirishdayoq joriy oyat bittaga orqaga siljib ketadi.
+    final line = _topInset + AppSpacing.s5;
     final visible = all
         .where((p) => p.itemLeadingEdge < 1 && p.itemTrailingEdge > 0)
         .toList();
@@ -218,7 +231,10 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
 
   bool _onScroll(UserScrollNotification n) {
     if (n.direction == ScrollDirection.idle) return false;
-    _userScrolled = true;
+    if (!_userScrolled) {
+      _userScrolled = true;
+      _scheduleSave();
+    }
     _setChrome(
       n.direction == ScrollDirection.forward ||
           MediaQuery.accessibleNavigationOf(context),
@@ -648,9 +664,10 @@ class _AyahRow extends StatelessWidget {
             ),
           ),
           Padding(
+            // Vaqf belgilari yozuv bilan birga ko'tariladi: bo'shliq ham o'sadi.
             padding: EdgeInsets.fromLTRB(
               pad,
-              AppSpacing.s1,
+              math.max(AppSpacing.s1, px * 0.35),
               pad,
               AppSpacing.s5,
             ),

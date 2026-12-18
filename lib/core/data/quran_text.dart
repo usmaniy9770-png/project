@@ -45,7 +45,11 @@ const _mapped = <int, int>{
 
 const _dropped = <int>{0x06D7, 0x06E0, 0x06DF, 0x06EC, 0x06EB};
 
-final _marks = RegExp('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]');
+/// U+0654 va U+0655 (ustki/ostki hamza) HARF: manba ko'p hamzani shunday
+/// yozadi ("شَيْـٔاً"), shuning uchun ular hech qachon olib tashlanmaydi.
+final _marks = RegExp(
+  '[\u0610-\u061A\u064B-\u0653\u0656-\u065F\u0670\u06D6-\u06ED]',
+);
 
 /// Harakatsiz ko'rinish (faqat ko'rsatish; foydalanuvchi sozlamasi).
 String withoutHarakat(String display) => display.replaceAll(_marks, '');

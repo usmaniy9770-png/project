@@ -23,7 +23,7 @@ class PrayerHeroCard extends StatelessWidget {
     final at = s == null
         ? ''
         : '${s.nextIsTomorrow ? 'Ertaga ' : ''}${s.next.clock} da'
-              '${s.next.kind.isPrayer ? ' boshlanadi' : ''}';
+              '${s.next.kind.isPrayer ? ' boshlanadi' : ' chiqadi'}';
     // Quyosh chiqishi namoz emas — "keyingi namoz" deb atalmaydi.
     final overline = s == null || s.next.kind.isPrayer
         ? 'Keyingi namoz'
@@ -157,20 +157,28 @@ class RemainingText extends StatelessWidget {
   Widget build(BuildContext context) {
     final parts = words.split(' ');
     final unit = AppTypography.h2.copyWith(color: Colors.white);
-    return Text.rich(
-      TextSpan(
-        style: AppTypography.display.copyWith(
-          color: Colors.white,
-          fontFeatures: const [FontFeature.tabularFigures()],
-        ),
-        children: [
-          for (var i = 0; i + 1 < parts.length; i += 2) ...[
-            if (i > 0) TextSpan(text: ' ', style: unit),
-            TextSpan(text: parts[i]),
-            TextSpan(text: '\u00a0${parts[i + 1]}', style: unit),
-          ],
-        ],
-      ),
+    return Wrap(
+      spacing: AppSpacing.s2,
+      children: [
+        for (var i = 0; i + 1 < parts.length; i += 2)
+          // Tor ekran va juda katta yozuvda juftlik bo'linmaydi, kichrayadi.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text.rich(
+              TextSpan(
+                text: parts[i],
+                children: [
+                  TextSpan(text: '\u00a0${parts[i + 1]}', style: unit),
+                ],
+              ),
+              softWrap: false,
+              style: AppTypography.display.copyWith(
+                color: Colors.white,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

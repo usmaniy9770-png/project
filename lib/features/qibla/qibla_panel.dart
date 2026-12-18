@@ -20,17 +20,25 @@ class QiblaReading {
   const QiblaReading.starting()
     : phase = CompassPhase.starting,
       heading = null,
-      accuracy = null;
+      accuracy = null,
+      trueNorth = false;
   const QiblaReading.noSensor()
     : phase = CompassPhase.noSensor,
       heading = null,
-      accuracy = null;
-  const QiblaReading.live(double this.heading, this.accuracy)
-    : phase = CompassPhase.live;
+      accuracy = null,
+      trueNorth = false;
+  const QiblaReading.live(
+    double this.heading,
+    this.accuracy, {
+    this.trueNorth = false,
+  }) : phase = CompassPhase.live;
 
   final CompassPhase phase;
 
-  /// Magnit shimoldan gradus. Android'da -180..180 keladi.
+  /// `true` — magnit og'ishi tuzatilgan: [heading] haqiqiy shimoldan.
+  final bool trueNorth;
+
+  /// Shimoldan gradus. Android'da -180..180 keladi.
   final double? heading;
   final double? accuracy;
 }
@@ -384,8 +392,12 @@ class _QiblaPanelState extends State<QiblaPanel> {
               0,
             ),
             child: Text(
-              'Telefon magnit shimolni o\'lchaydi, shuning uchun yo\'nalish bir '
-              'necha darajaga farq qilishi mumkin.',
+              widget.reading.trueNorth
+                  ? 'Yo\'nalish haqiqiy shimolga moslab tuzatilgan. Yaqindagi '
+                        'metall yoki magnit uni baribir bir necha darajaga '
+                        'og\'dirishi mumkin.'
+                  : 'Telefon magnit shimolni o\'lchaydi, shuning uchun '
+                        'yo\'nalish bir necha darajaga farq qilishi mumkin.',
               style: AppTypography.bodySm,
             ),
           ),

@@ -48,7 +48,7 @@ const wuduSteps = <GuideStep>[
 ];
 
 const wuduBreakers = <String>[
-  'Old yoki orqa yo\'ldan biror narsa chiqishi (siydik, ahlat, yel)',
+  'Old yoki orqa yo\'ldan biror narsa chiqishi (siydik, axlat, yel)',
   'Tanadan qon yoki yiring chiqib, oqib ketishi',
   'Og\'iz to\'lib qusish',
   'Yonboshlab yoki suyanib uxlab qolish',

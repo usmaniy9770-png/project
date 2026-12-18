@@ -5,7 +5,13 @@ import 'app_prefs.dart';
 /// Bitta qo'llanma (namoz, tahorat) bo'yicha o'rganish holati. Har o'zgarishda
 /// darhol saqlanadi (design/03: "Ta'lim progressi — qadam tugaganda").
 class GuideProgress extends ChangeNotifier {
-  GuideProgress(this.guideId, this.total);
+  GuideProgress._(this.guideId, this.total);
+
+  /// Har qo'llanmaga bitta holat: ekran yopilib qayta ochilsa ham "Bekor
+  /// qilish" aynan ko'rinib turgan holatni tiklaydi.
+  factory GuideProgress.of(String guideId, int total) =>
+      _shared[guideId] ??= GuideProgress._(guideId, total);
+  static final _shared = <String, GuideProgress>{};
 
   final String guideId;
   final int total;
@@ -16,7 +22,6 @@ class GuideProgress extends ChangeNotifier {
   final Set<int> _done = {};
   int _last = 0;
   bool _loaded = false;
-  bool _disposed = false;
 
   bool get loaded => _loaded;
   int get doneCount => _done.length;
@@ -51,7 +56,6 @@ class GuideProgress extends ChangeNotifier {
     } catch (e) {
       debugPrint('GuideProgress: $e');
     }
-    if (_disposed) return;
     _loaded = true;
     notifyListeners();
   }
@@ -77,7 +81,7 @@ class GuideProgress extends ChangeNotifier {
         ..clear()
         ..addAll(d);
       _last = l;
-      if (!_disposed) notifyListeners();
+      notifyListeners();
       _save();
     }
 
@@ -89,13 +93,6 @@ class GuideProgress extends ChangeNotifier {
     final done = [for (final i in _done.toList()..sort()) '$i'];
     final last = _last;
     final p = await AppPrefs.instance;
-    await p.setStringList(_kDone, done);
-    await p.setInt(_kLast, last);
-  }
-
-  @override
-  void dispose() {
-    _disposed = true;
-    super.dispose();
+    await Future.wait([p.setStringList(_kDone, done), p.setInt(_kLast, last)]);
   }
 }

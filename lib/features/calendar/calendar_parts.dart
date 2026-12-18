@@ -211,7 +211,8 @@ class MonthGrid extends StatelessWidget {
       builder: (context, box) {
         // Ikki xonali son ustundan chiqib ketmasligi uchun shrift ustun
         // kengligigacha kattalashadi (320px ekranda ~1.8 barobar).
-        final maxScale = (box.maxWidth / 7 / 21).clamp(1.0, 3.0);
+        // 6 — katakning ichki va tashqi chetlari (_DayCell 1+1, DayMark 2+2).
+        final maxScale = ((box.maxWidth / 7 - 6) / 21).clamp(1.0, 3.0);
         return MediaQuery.withClampedTextScaling(
           maxScaleFactor: maxScale,
           child: GestureDetector(
@@ -316,15 +317,13 @@ class _DayCell extends StatelessWidget {
     final main = isToday
         ? Colors.white
         : !day.inMonth
-        ? AppColors.ink400
+        ? AppColors.ink500
         : friday
         ? AppColors.primary700
         : AppColors.ink900;
     final sub = isToday
         ? AppColors.primary100
-        : day.inMonth
-        ? AppColors.ink500
-        : AppColors.ink400;
+        : AppColors.ink500;
     return Semantics(
       button: true,
       selected: isSelected,
@@ -527,10 +526,39 @@ class _MonthPickerState extends State<_MonthPicker> {
       12,
       HijriMonth(_year, 12).days,
     ).toGregorian().year;
-    final wide =
-        MediaQuery.sizeOf(context).width >= 560 &&
-        MediaQuery.textScalerOf(context).scale(10) < 14;
-    final columns = wide ? 4 : 2;
+    final wide = MediaQuery.sizeOf(context).width >= 560;
+    final large = MediaQuery.textScalerOf(context).scale(10) >= 14;
+    final columns = wide ? (large ? 2 : 4) : (large ? 1 : 2);
+    final year = Semantics(
+      liveRegion: true,
+      container: true,
+      child: Column(
+        children: [
+          const SizedBox(height: AppSpacing.s2),
+          Text(
+            '$_year',
+            style: AppTypography.h2.copyWith(
+              color: AppColors.primary800,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          Text(
+            from == to ? '$from' : '$from\u2013$to',
+            textAlign: TextAlign.center,
+            style: AppTypography.bodySm,
+          ),
+          const SizedBox(height: AppSpacing.s2),
+        ],
+      ),
+    );
+    final back = [
+      _step(-10, Icons.keyboard_double_arrow_left, '10 yil oldingi'),
+      _step(-1, Icons.chevron_left, 'Oldingi yil'),
+    ];
+    final forward = [
+      _step(1, Icons.chevron_right, 'Keyingi yil'),
+      _step(10, Icons.keyboard_double_arrow_right, '10 yil keyingi'),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -539,38 +567,20 @@ class _MonthPickerState extends State<_MonthPicker> {
             color: AppColors.surfaceAlt,
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
-          child: Row(
-            children: [
-              _step(-10, Icons.keyboard_double_arrow_left, '10 yil oldingi'),
-              _step(-1, Icons.chevron_left, 'Oldingi yil'),
-              Expanded(
-                child: Semantics(
-                  liveRegion: true,
-                  container: true,
-                  child: Column(
-                    children: [
-                      const SizedBox(height: AppSpacing.s2),
-                      Text(
-                        '$_year',
-                        style: AppTypography.h2.copyWith(
-                          color: AppColors.primary800,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      Text(
-                        from == to ? '$from' : '$from\u2013$to',
-                        textAlign: TextAlign.center,
-                        style: AppTypography.bodySm,
-                      ),
-                      const SizedBox(height: AppSpacing.s2),
-                    ],
-                  ),
+          // Katta yozuvda yil tugmalar orasiga sig'maydi: alohida qatorda.
+          child: large && !wide
+              ? Column(
+                  children: [
+                    year,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [...back, ...forward],
+                    ),
+                  ],
+                )
+              : Row(
+                  children: [...back, Expanded(child: year), ...forward],
                 ),
-              ),
-              _step(1, Icons.chevron_right, 'Keyingi yil'),
-              _step(10, Icons.keyboard_double_arrow_right, '10 yil keyingi'),
-            ],
-          ),
         ),
         const SizedBox(height: AppSpacing.s4),
         for (var r = 0; r < 12; r += columns)

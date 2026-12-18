@@ -66,14 +66,26 @@ class QuranRepository {
   /// 30 ta juz boshlanish oyati (manba mushafi bo'yicha).
   final List<VerseRef> juzStarts;
 
+  static const _quranAsset = 'assets/data/quran.json';
+  static const _juzAsset = 'assets/data/juz.json';
   static QuranRepository? _instance;
 
   static Future<QuranRepository> load() async {
     final cached = _instance;
     if (cached != null) return cached;
-    final raw = await rootBundle.loadString('assets/data/quran.json');
-    final juzRaw = await rootBundle.loadString('assets/data/juz.json');
-    return _instance = parse(raw, juzRaw);
+    try {
+      return _instance = parse(
+        await rootBundle.loadString(_quranAsset),
+        await rootBundle.loadString(_juzAsset),
+      );
+    } on Object {
+      // rootBundle muvaffaqiyatsiz natijani ham keshda saqlaydi: tozalanmasa
+      // "Qayta urinish" hech qachon yordam bermaydi.
+      rootBundle
+        ..evict(_quranAsset)
+        ..evict(_juzAsset);
+      rethrow;
+    }
   }
 
   static QuranRepository parse(String quranJson, String juzJson) {

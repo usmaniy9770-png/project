@@ -44,7 +44,8 @@ class _AsmaulHusnaDetailScreenState extends State<AsmaulHusnaDetailScreen> {
 
   String get _shareText {
     final n = asmaulHusna[_index];
-    return '${n.arabic}\n${n.translit}\n${n.meaning}';
+    return '${n.arabic}\n${n.translit}\n${n.meaning}\n'
+        "(Ma'nosi hali ulamo tomonidan tasdiqlanmagan)";
   }
 
   @override

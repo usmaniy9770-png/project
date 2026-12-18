@@ -4,9 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/platform/device.dart';
 import '../../core/services/location_settings.dart';
 import '../../core/widgets/location_sheet.dart';
 import 'qibla_help.dart';
+import 'qibla_math.dart';
 import 'qibla_panel.dart';
 
 /// 03 — Qibla: joylashuvdan Makka yo'nalishi + (sensor bo'lsa) jonli kompas.
@@ -28,7 +30,15 @@ class _QiblaViewState extends State<QiblaView> with WidgetsBindingObserver {
   final _settings = PlaceSettings.instance;
   late final Future<Stream<CompassEvent>?> _source = _openSource();
   StreamSubscription<CompassEvent>? _sub;
+  StreamSubscription<int>? _magnetSub;
   Timer? _timeout;
+
+  /// Magnitometr holati (0..3); hali kelmagan bo'lsa `null`.
+  int? _magnet;
+
+  /// Tanlangan joydagi magnit og'ishi; noma'lum bo'lsa `null`.
+  double? _declination;
+  (double, double)? _declinationFor;
 
   bool _visible = true;
   bool _foreground = true;
@@ -62,7 +72,18 @@ class _QiblaViewState extends State<QiblaView> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _settings.ensureLoaded();
+    _settings
+      ..addListener(_updateDeclination)
+      ..ensureLoaded();
+    _updateDeclination();
+  }
+
+  Future<void> _updateDeclination() async {
+    final at = (_settings.place.lat, _settings.place.lon);
+    if (at == _declinationFor) return;
+    _declinationFor = at;
+    final d = await Device.declination(at.$1, at.$2);
+    if (mounted && at == _declinationFor) _declination = d;
   }
 
   // Ko'rinmagan tabda yoki yopilgan ekran ostida sensor o'chadi: batareya
@@ -105,6 +126,12 @@ class _QiblaViewState extends State<QiblaView> with WidgetsBindingObserver {
       setState(() => _reading = const QiblaReading.noSensor());
       return;
     }
+    if (widget.events == null) {
+      _magnetSub = Device.magnetAccuracy.listen(
+        (v) => _magnet = v,
+        onError: (Object _) => _magnet = null,
+      );
+    }
     _sub = source.listen(
       _onEvent,
       onError: (Object _) {
@@ -117,6 +144,8 @@ class _QiblaViewState extends State<QiblaView> with WidgetsBindingObserver {
     _timeout?.cancel();
     _sub?.cancel();
     _sub = null;
+    _magnetSub?.cancel();
+    _magnetSub = null;
   }
 
   void _onEvent(CompassEvent e) {
@@ -125,7 +154,15 @@ class _QiblaViewState extends State<QiblaView> with WidgetsBindingObserver {
     // Magnitometri yo'q telefonda plagin to'xtovsiz aynan 0.0 yuboradi (aylanish
     // matritsasi hisoblanmaydi). Buni "shimol" deb ko'rsatib bo'lmaydi.
     if (h == 0 && _reading.phase != CompassPhase.live) return;
-    setState(() => _reading = QiblaReading.live(h, e.accuracy));
+    setState(
+      () => _reading = QiblaReading.live(
+        h + (_declination ?? 0),
+        widget.events != null
+            ? e.accuracy
+            : compassAccuracy(_magnet, e.accuracy),
+        trueNorth: _declination != null,
+      ),
+    );
   }
 
   void _retry() {
@@ -137,6 +174,7 @@ class _QiblaViewState extends State<QiblaView> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _settings.removeListener(_updateDeclination);
     _stop();
     super.dispose();
   }

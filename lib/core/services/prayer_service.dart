@@ -1,6 +1,7 @@
 import 'package:adhan/adhan.dart';
 
 import '../util/app_clock.dart';
+import '../util/dates.dart';
 import 'location_settings.dart';
 import 'place.dart';
 
@@ -52,6 +53,10 @@ class PrayerService {
     Madhab madhab,
   ) {
     final params = method.getParameters()..madhab = madhab;
+    // Umm al-Qura: Xufton Shomdan 90 daqiqa, Ramazonda 120 daqiqa keyin.
+    if (method == CalculationMethod.umm_al_qura && _isRamadan(date)) {
+      params.adjustments.isha = 30;
+    }
     final offset = place.utcOffset;
     final times = PrayerTimes(
       Coordinates(place.lat, place.lon),
@@ -76,19 +81,38 @@ class PrayerService {
     ];
   }
 
+  static bool _isRamadan(DateTime date) {
+    try {
+      return HijriDate.fromGregorian(date).month == 9;
+    } on Object {
+      return false; // Hijriy jadval chegarasidan tashqarida.
+    }
+  }
+
   static String _hm(DateTime t) =>
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
   /// Hozirdan keyingi vaqt (quyosh chiqishi ham hisobga olinadi).
-  static PrayerEntry next(PlaceSettings s, {DateTime? now}) {
-    final n = now ?? AppClock.now();
-    final place = s.place;
-    final today = _placeToday(place, n);
-    for (final e in forDay(place, today, s.method, s.madhab)) {
-      if (e.instant.isAfter(n)) return e;
+  static PrayerEntry next(PlaceSettings s, {DateTime? now}) =>
+      nextFor(s.place, s.method, s.madhab, now ?? AppClock.now());
+
+  static PrayerEntry nextFor(
+    Place place,
+    CalculationMethod method,
+    Madhab madhab,
+    DateTime now,
+  ) {
+    final today = _placeToday(place, now);
+    // Kechadan boshlanadi: shimoliy joylarda yozda Xufton yarim tundan keyin
+    // kiradi, 00:10 da kechagi Xufton hali oldinda bo'ladi.
+    for (var d = -1; d < 1; d++) {
+      final day = DateTime(today.year, today.month, today.day + d);
+      for (final e in forDay(place, day, method, madhab)) {
+        if (e.instant.isAfter(now)) return e;
+      }
     }
     final tomorrow = DateTime(today.year, today.month, today.day + 1);
-    return forDay(place, tomorrow, s.method, s.madhab).first;
+    return forDay(place, tomorrow, method, madhab).first;
   }
 
   /// Oldingi vaqtdan keyingisigacha o'tgan ulush (0..1).

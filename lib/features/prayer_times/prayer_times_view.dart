@@ -38,6 +38,14 @@ class _PrayerTimesViewState extends State<PrayerTimesView>
     _load();
   }
 
+  /// Boshqa tabga o'tilganda bugunga qaytadi: "Bugungi vaqtlar" kartasi har
+  /// doim bugunni ochadi.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!TickerMode.valuesOf(context).enabled) _shift = 0;
+  }
+
   Future<void> _load() async {
     try {
       await _settings.ensureLoaded();

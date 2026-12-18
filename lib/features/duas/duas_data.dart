@@ -12,7 +12,7 @@ class QuranicDua {
 const quranicDuas = <QuranicDua>[
   QuranicDua(
     'Dunyo va oxirat yaxshiligi',
-    'Eng ko\'p o\'qiladigan jamlovchi duo',
+    'Dunyo va oxiratda yaxshilik so\'rash',
     [VerseRef(2, 201)],
   ),
   QuranicDua('Xato va unutishni kechirish', 'Baqara surasining oxirgi oyati', [
@@ -48,7 +48,7 @@ const quranicDuas = <QuranicDua>[
   QuranicDua('Oila va farzandlar uchun', 'Rahmonning bandalari duosi', [
     VerseRef(25, 74),
   ]),
-  QuranicDua('Mo\'minlar uchun mag\'firat', 'Birodarlar haqiga', [
+  QuranicDua('Mo\'minlar uchun mag\'firat', 'Birodarlar haqqiga', [
     VerseRef(59, 10),
   ]),
 ];

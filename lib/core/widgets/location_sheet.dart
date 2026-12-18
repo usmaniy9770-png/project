@@ -1,3 +1,4 @@
+import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../services/location_settings.dart';
@@ -20,6 +21,13 @@ String locateMessage(LocateResult r) => switch (r) {
     'Joylashuvni aniqlab bo\'lmadi. Shaharni ro\'yxatdan tanlang',
 };
 
+/// Muammo telefon sozlamalarida bo'lsa — o'sha sozlamani ochadigan amal.
+VoidCallback? locateFix(LocateResult? r) => switch (r) {
+  LocateResult.serviceOff => Geolocator.openLocationSettings,
+  LocateResult.deniedForever => Geolocator.openAppSettings,
+  _ => null,
+};
+
 /// "Joylashuv" oynasi: GPS yoki shahar ro'yxati. Bosh sahifa, Namoz vaqtlari va
 /// Qibla shu bitta oynani ochadi.
 Future<void> showLocationSheet(BuildContext context) => showAppSheet<void>(
@@ -38,12 +46,12 @@ class _LocationPicker extends StatefulWidget {
 class _LocationPickerState extends State<_LocationPicker> {
   final _settings = PlaceSettings.instance;
   bool _locating = false;
-  String? _error;
+  LocateResult? _failure;
 
   Future<void> _gps() async {
     setState(() {
       _locating = true;
-      _error = null;
+      _failure = null;
     });
     final r = await _settings.useGps();
     if (!mounted) return;
@@ -53,7 +61,7 @@ class _LocationPickerState extends State<_LocationPicker> {
     }
     setState(() {
       _locating = false;
-      _error = locateMessage(r);
+      _failure = r;
     });
   }
 
@@ -80,15 +88,23 @@ class _LocationPickerState extends State<_LocationPicker> {
                 : 'Joylashuvimni aniqlash',
           ),
         ),
-        if (_error != null) ...[
+        if (_failure != null) ...[
           const SizedBox(height: AppSpacing.s3),
           Semantics(
             liveRegion: true,
             child: Text(
-              _error!,
+              locateMessage(_failure!),
               style: AppTypography.bodySm.copyWith(color: AppColors.error),
             ),
           ),
+          if (locateFix(_failure) != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: locateFix(_failure),
+                child: const Text('Sozlamalarni ochish'),
+              ),
+            ),
         ],
         const SizedBox(height: AppSpacing.s5),
         const FieldLabel('Yoki shaharni tanlang'),

@@ -12,9 +12,9 @@ void main() {
     ) as List)
       ...((s as Map)['v'] as List).cast<String>(),
   ];
-  // Harflar (belgi va harakatlarsiz).
+  // Harflar (belgi va harakatlarsiz). Ustki/ostki hamza (U+0654/0655) — harf.
   String letters(String s) => s.replaceAll(
-    RegExp('[\u0610-\u061A\u064B-\u065F\u0670\u06D4\u06D6-\u06ED]'),
+    RegExp('[\u0610-\u061A\u064B-\u0653\u0656-\u065F\u0670\u06D4\u06D6-\u06ED]'),
     '',
   );
 
@@ -23,6 +23,16 @@ void main() {
     for (final v in verses) {
       expect(letters(quranDisplayText(v)), letters(v));
     }
+  });
+
+  test('Harakatsiz ko\'rinishda ham harflar, jumladan hamza, o\'zgarmaydi', () {
+    var hamza = 0;
+    for (final v in verses) {
+      final plain = withoutHarakat(quranDisplayText(v));
+      expect(plain, letters(v));
+      hamza += '\u0654'.allMatches(plain).length;
+    }
+    expect(hamza, greaterThan(300));
   });
 
   test('Diyanetga xos kodlar ekranga chiqmaydi', () {

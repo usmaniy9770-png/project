@@ -9,6 +9,7 @@ import '../platform/device.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
+import '../util/dates.dart';
 import 'app_ui.dart';
 import 'hidayat_icon.dart';
 import 'ornaments.dart';
@@ -404,16 +405,10 @@ class GuideOverviewScreen extends StatefulWidget {
 }
 
 class _GuideOverviewScreenState extends State<GuideOverviewScreen> {
-  late final _progress = GuideProgress(
+  late final _progress = GuideProgress.of(
     widget.guide.id,
     widget.guide.sections.length,
   )..load();
-
-  @override
-  void dispose() {
-    _progress.dispose();
-    super.dispose();
-  }
 
   void _open(int i) => Navigator.of(context).push(
     appRoute<void>(
@@ -549,6 +544,7 @@ Future<bool> _confirmReset(BuildContext context, GuideProgress p) =>
           : "${p.doneCount} ta bo'limdagi \"Tugatilgan\" belgisi o'chadi. "
                 "Matnlar o'zgarmaydi.",
       confirmLabel: 'Boshidan boshlash',
+      destructive: true,
     );
 
 class _ProgressCard extends StatelessWidget {
@@ -1178,7 +1174,10 @@ class _StepPage extends StatelessWidget {
                 final surah = repo.surah(n);
                 return _VersePanel(
                   label: '${surah.name} surasi',
-                  text: surah.verses.join(' '),
+                  text: [
+                    for (final (i, v) in surah.verses.indexed)
+                      '$v \uFD3F${arabicDigits(i + 1)}\uFD3E',
+                  ].join(' '),
                 );
               },
             ),

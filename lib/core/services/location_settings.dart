@@ -46,6 +46,13 @@ class PlaceSettings extends ChangeNotifier {
   Madhab get madhab => _madhab;
   String get placeId => _placeId;
 
+  /// Oxirgi GPS urinishi xatosi; joy yangilansa yoki shahar tanlansa — `null`.
+  LocateResult? get gpsFailure => _gpsFailure;
+  LocateResult? _gpsFailure;
+
+  /// Har bir tanlov oldingi (hali tugamagan) GPS so'rovini bekor qiladi.
+  int _request = 0;
+
   Place get place => isGps
       ? Place(
           id: 'gps',
@@ -72,7 +79,9 @@ class PlaceSettings extends ChangeNotifier {
   }
 
   Future<void> setPlace(String id) async {
+    _request++;
     _placeId = id;
+    _gpsFailure = null;
     notifyListeners();
     (await AppPrefs.instance).setString(_kPlace, id);
   }
@@ -92,8 +101,19 @@ class PlaceSettings extends ChangeNotifier {
     );
   }
 
-  /// GPS orqali joylashuvni aniqlaydi.
+  /// GPS orqali joylashuvni aniqlaydi. Kutish paytida foydalanuvchi shaharni
+  /// o'zi tanlasa, natija tashlab yuboriladi: uning tanlovi ustun.
   Future<LocateResult> useGps() async {
+    final request = ++_request;
+    final r = await _locate(request);
+    if (request == _request) {
+      _gpsFailure = r == LocateResult.ok ? null : r;
+      notifyListeners();
+    }
+    return r;
+  }
+
+  Future<LocateResult> _locate(int request) async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
         return LocateResult.serviceOff;
@@ -112,14 +132,14 @@ class PlaceSettings extends ChangeNotifier {
           timeLimit: Duration(seconds: 20),
         ),
       );
+      if (request != _request) return LocateResult.ok;
       _gpsLat = pos.latitude;
       _gpsLon = pos.longitude;
       _placeId = 'gps';
-      notifyListeners();
       final p = await AppPrefs.instance;
       await p.setDouble(_kGpsLat, pos.latitude);
       await p.setDouble(_kGpsLon, pos.longitude);
-      await p.setString(_kPlace, 'gps');
+      if (request == _request) await p.setString(_kPlace, 'gps');
       return LocateResult.ok;
     } catch (_) {
       return LocateResult.failed;

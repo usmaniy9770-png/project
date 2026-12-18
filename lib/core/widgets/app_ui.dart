@@ -477,6 +477,11 @@ Future<bool> confirmDialog(
     context: context,
     builder: (ctx) => AlertDialog(
       constraints: const BoxConstraints(maxWidth: 340),
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s4,
+        vertical: AppSpacing.s6,
+      ),
+      scrollable: true,
       title: Text(title),
       content: Text(
         message,
@@ -489,7 +494,7 @@ Future<bool> confirmDialog(
             minimumSize: const Size(0, AppLayout.touchTargetMin),
           ),
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Bekor qilish'),
+          child: const Text('Bekor qilish', textAlign: TextAlign.center),
         ),
         FilledButton(
           style: FilledButton.styleFrom(
@@ -499,7 +504,7 @@ Future<bool> confirmDialog(
                 : AppColors.primary700,
           ),
           onPressed: () => Navigator.pop(ctx, true),
-          child: Text(confirmLabel),
+          child: Text(confirmLabel, textAlign: TextAlign.center),
         ),
       ],
     ),

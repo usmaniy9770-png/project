@@ -40,9 +40,9 @@ class _QiblaHelp extends StatelessWidget {
       _Block(
         'Nega bir necha daraja farq bo\'lishi mumkin?',
         'Qibla burchagi haqiqiy (geografik) shimoldan hisoblanadi. Telefon '
-            'kompasi esa magnit shimolni ko\'rsatadi va ilova bu farqni '
-            'tuzatmaydi. Shuning uchun kompas natijasini taxminiy deb '
-            'oling.',
+            'kompasi esa magnit shimolni ko\'rsatadi; ilova bu farqni '
+            'tanlangan joy bo\'yicha tuzatadi. Yaqindagi metall va sensor '
+            'xatosi qoladi, shuning uchun natijani taxminiy deb oling.',
       ),
       _Block(
         'Harflar nimani bildiradi?',

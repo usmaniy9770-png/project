@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/app_prefs.dart';
 import '../../core/data/quran_repository.dart';
+import '../../core/data/quran_text.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/util/dates.dart';
@@ -137,10 +138,16 @@ class _DuaPage extends StatelessWidget {
   final QuranicDua dua;
   final double fontSize;
 
+  /// Oyat "Rabbana"/"Robbi" bilan boshlanmasa, unda duodan boshqa so'zlar ham
+  /// bor. Qur'on matni qirqilmaydi, shuning uchun bu ochiq aytiladi.
+  bool get _hasContext => !withoutHarakat(
+    repo.verseText(dua.refs.first),
+  ).startsWith('\u0631\u0628');
+
   /// Nusxalash uchun: matn va manbasi.
   String get _shareText =>
       '${dua.refs.map(repo.verseText).join(' ')}\n'
-      '${verseLabel(dua.refs)}';
+      "${verseLabel(dua.refs)}${_hasContext ? " (oyat to'liq)" : ''}";
 
   /// Bir nechta oyat bo'lsa, oralarida oyat raqami ko'rinadi.
   String get _displayText => dua.refs.length == 1
@@ -190,6 +197,14 @@ class _DuaPage extends StatelessWidget {
             Text(dua.situation, style: AppTypography.bodySm),
             const SizedBox(height: AppSpacing.s5),
             ArabicPanel(_displayText, fontSize: fontSize),
+            if (_hasContext) ...[
+              const SizedBox(height: AppSpacing.s3),
+              Text(
+                "Oyat to'liq keltirilgan: matnda duodan tashqari so'zlar ham "
+                'bor.',
+                style: AppTypography.bodySm,
+              ),
+            ],
             const SizedBox(height: AppSpacing.s4),
             LinkRow(
               label: 'Manba',

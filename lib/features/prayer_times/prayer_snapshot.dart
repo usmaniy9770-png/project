@@ -16,6 +16,7 @@ class PrayerSnapshot {
     required this.entries,
     required this.next,
     required this.progress,
+    required this.nextIsTomorrow,
   });
 
   /// Hisoblab bo'lmasa `null`: qutb doirasidan narida ayrim kunlari quyosh
@@ -23,11 +24,16 @@ class PrayerSnapshot {
   static PrayerSnapshot? tryCompute(PlaceSettings s, DateTime now) {
     try {
       final today = PrayerService.placeToday(s.place, now: now);
+      final next = PrayerService.next(s, now: now);
       return PrayerSnapshot._(
         now: now,
         today: today,
         entries: PrayerService.forDay(s.place, today, s.method, s.madhab),
-        next: PrayerService.next(s, now: now),
+        next: next,
+        nextIsTomorrow: PrayerService.placeToday(
+          s.place,
+          now: next.instant,
+        ).isAfter(today),
         progress: PrayerService.progress(s, now: now),
       );
     } on Object {
@@ -45,8 +51,8 @@ class PrayerSnapshot {
 
   String get remaining => durationWords(next.instant.difference(now));
 
-  /// Xuftondan keyin navbatdagi vaqt ertangi Bomdod bo'ladi.
-  bool get nextIsTomorrow => !entries.any(isNext);
+  /// Navbatdagi vaqt ertangi sanaga to'g'ri keladi (odatda Xuftondan keyin).
+  final bool nextIsTomorrow;
 
   bool isNext(PrayerEntry e) =>
       e.kind == next.kind && e.instant == next.instant;

@@ -1,4 +1,5 @@
 import 'dart:ui' show BoxHeightStyle;
+import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
@@ -156,16 +157,19 @@ class MushafChunkState extends State<MushafChunk> {
   RenderParagraph get _paragraph =>
       _text.currentContext!.findRenderObject()! as RenderParagraph;
 
-  /// Bo'lak ichidagi [dy] balandlikda boshlangan (yoki davom etgan) oyat.
-  int verseAtY(double dy) {
+  /// Bo'lak ichidagi [dy] balandlikdagi qator oyati. Qatorda bir necha oyat
+  /// bo'lsa: [current] shu yerda bo'lsa — o'zi, bo'lmasa qatorda boshlangan
+  /// birinchisi (oldingi oyatning oxiri emas).
+  int verseAtY(double dy, {int? current}) {
     final p = _paragraph;
-    return _layout.verseAt(
-      p
-          .getPositionForOffset(
-            Offset(p.size.width - 1, dy.clamp(0, p.size.height - 1)),
-          )
-          .offset,
-    );
+    final y = dy.clamp(0.0, p.size.height - 1);
+    int at(double x) => p.getPositionForOffset(Offset(x, y)).offset;
+    final start = at(p.size.width - 1);
+    final from = _layout.verseAt(start);
+    // Qator oxiridagi o'rin keyingi qator boshiga teng bo'lishi mumkin.
+    final to = _layout.verseAt(math.max(start, at(1) - 1));
+    if (current != null && current >= from && current <= to) return current;
+    return math.min(from + 1, to);
   }
 
   @override

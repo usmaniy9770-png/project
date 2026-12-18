@@ -62,9 +62,20 @@ String directionName(double bearing) => const [
 
 enum CompassAccuracy { good, medium, low }
 
-/// flutter_compass 0.8.1 Android'da haqiqiy xatoni o'lchamaydi: sensor holatini
-/// shartli songa aylantiradi — 15 (yuqori), 30 (o'rta), 45 (past), null
-/// (ishonchsiz yoki noma'lum). Noma'lum ham past deb olinadi.
+/// flutter_compass'ning o'z aniqligi barcha sensorlar (akselerometr ham)
+/// holatini aralashtiradi: magnit buzilgan bo'lsa ham "yuqori" chiqishi mumkin.
+/// Shuning uchun [magnet] — faqat magnitometr holati (0..3) — ishlatiladi; u
+/// noma'lum bo'lsa natija "o'rta" dan yuqori ko'rsatilmaydi.
+double? compassAccuracy(int? magnet, double? plugin) => switch (magnet) {
+  3 => 15,
+  2 => 30,
+  1 => 45,
+  null => plugin == null ? null : math.max(30.0, plugin),
+  _ => null,
+};
+
+/// Shartli son: 15 (yuqori), 30 (o'rta), 45 (past), null (ishonchsiz yoki
+/// noma'lum). Noma'lum ham past deb olinadi.
 CompassAccuracy accuracyLevel(double? accuracy) => switch (accuracy) {
   null => CompassAccuracy.low,
   <= 20 => CompassAccuracy.good,

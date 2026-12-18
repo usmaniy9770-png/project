@@ -35,7 +35,6 @@ class _HomeScreenState extends State<HomeScreen> with MinuteTicker {
   final _quran = QuranStore.instance;
   late final _changes = Listenable.merge([_settings, _quran]);
   bool _ready = false;
-  String? _gpsError;
 
   static const _grid = [
     AppModule.quran,
@@ -62,15 +61,14 @@ class _HomeScreenState extends State<HomeScreen> with MinuteTicker {
 
   Future<void> _refresh() async {
     if (_settings.isGps) {
-      final r = await _settings.useGps();
+      await _settings.useGps();
       if (!mounted) return;
-      setState(() => _gpsError = r == LocateResult.ok ? null : _gpsFailure(r));
     }
     refreshNow();
-    if (_gpsError == null) showToast(context, 'Vaqtlar yangilandi');
+    if (_settings.gpsFailure == null) showToast(context, 'Vaqtlar yangilandi');
   }
 
-  static String _gpsFailure(LocateResult r) =>
+  static String _gpsMessage(LocateResult r) =>
       '${r == LocateResult.serviceOff ? 'Joylashuv xizmati o\'chiq' : 'Joylashuv yangilanmadi'}. '
       'Vaqtlar oxirgi aniqlangan joy bo\'yicha ko\'rsatilmoqda.';
 
@@ -116,6 +114,7 @@ class _HomeScreenState extends State<HomeScreen> with MinuteTicker {
     final today = PrayerService.placeToday(_settings.place, now: now);
     void openPrayer() => AppModule.prayerTimes.open(context);
     final last = _quran.last;
+    final gpsFailure = _settings.isGps ? _settings.gpsFailure : null;
 
     final hero = PrayerHeroCard(
       snapshot: snap,
@@ -129,14 +128,12 @@ class _HomeScreenState extends State<HomeScreen> with MinuteTicker {
       children: [
         _Greeting(date: today, place: _settings.place.name, wide: wide && !big),
         const SizedBox(height: AppSpacing.s3),
-        if (_gpsError != null) ...[
+        if (gpsFailure != null) ...[
           _GpsBanner(
-            message: _gpsError!,
+            message: _gpsMessage(gpsFailure),
             onRetry: _refresh,
-            onPick: () async {
-              await showLocationSheet(context);
-              if (mounted) setState(() => _gpsError = null);
-            },
+            onFix: locateFix(gpsFailure),
+            onPick: () => showLocationSheet(context),
           ),
           const SizedBox(height: AppSpacing.s4),
         ],
@@ -343,10 +340,12 @@ class _GpsBanner extends StatelessWidget {
     required this.message,
     required this.onRetry,
     required this.onPick,
+    this.onFix,
   });
   final String message;
   final VoidCallback onRetry;
   final VoidCallback onPick;
+  final VoidCallback? onFix;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -359,6 +358,11 @@ class _GpsBanner extends StatelessWidget {
       Wrap(
         spacing: AppSpacing.s2,
         children: [
+          if (onFix != null)
+            TextButton(
+              onPressed: onFix,
+              child: const Text('Sozlamalarni ochish'),
+            ),
           TextButton(onPressed: onRetry, child: const Text('Qayta urinish')),
           TextButton(onPressed: onPick, child: const Text('Shaharni tanlash')),
         ],

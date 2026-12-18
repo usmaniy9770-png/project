@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/quran_repository.dart';
@@ -64,14 +63,9 @@ class _QuranViewState extends State<QuranView>
     return r;
   }
 
-  void _retry() {
-    rootBundle
-      ..evict('assets/data/quran.json')
-      ..evict('assets/data/juz.json');
-    setState(() {
-      _repo = _load();
-    });
-  }
+  void _retry() => setState(() {
+    _repo = _load();
+  });
 
   @override
   void dispose() {
@@ -80,9 +74,10 @@ class _QuranViewState extends State<QuranView>
     super.dispose();
   }
 
-  void _open(QuranRepository repo, VerseRef ref) =>
-      Navigator.of(context)
-          .push(SurahReaderScreen.route(repo: repo, start: ref));
+  void _open(QuranRepository repo, VerseRef ref, {bool reading = false}) =>
+      Navigator.of(context).push(
+        SurahReaderScreen.route(repo: repo, start: ref, saveOnOpen: reading),
+      );
 
   void _setSearching(bool on) => setState(() {
     _searching = on;
@@ -136,11 +131,23 @@ class _QuranViewState extends State<QuranView>
 
   PreferredSizeWidget _mainBar(QuranRepository? repo) {
     final scaler = MediaQuery.textScalerOf(context);
-    // Katta yozuvda uch tab bir qatorga sig'maydi: tablar suriladi.
-    final wide = scaler.scale(16) > 20;
+    const labels = ['Suralar', 'Juzlar', 'Xatcho\'plar'];
+    // Eng uzun yozuv (tanlanganda qalinroq) ustunga sig'masa tablar suriladi.
+    final longest = TextPainter(
+      text: TextSpan(
+        text: labels.last,
+        style: semi(AppTypography.body, AppColors.primary700),
+      ),
+      textScaler: scaler,
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final wide =
+        longest.width + 2 * AppSpacing.s1 >
+        MediaQuery.sizeOf(context).width / 3;
+    longest.dispose();
     Tab tab(String t) => Tab(
       height: (scaler.scale(24) + AppSpacing.s4).clamp(48, 80),
-      child: Text(t),
+      child: Text(t, maxLines: 1, softWrap: false),
     );
     return HidayatAppBar(
       title: 'Qur\'on',
@@ -162,7 +169,10 @@ class _QuranViewState extends State<QuranView>
         isScrollable: wide,
         tabAlignment: wide ? TabAlignment.start : null,
         indicatorWeight: 3,
-        tabs: [tab('Suralar'), tab('Juzlar'), tab('Xatcho\'plar')],
+        labelPadding: EdgeInsets.symmetric(
+          horizontal: wide ? AppSpacing.s4 : AppSpacing.s1,
+        ),
+        tabs: [for (final l in labels) tab(l)],
       ),
     );
   }
@@ -203,20 +213,21 @@ class _QuranViewState extends State<QuranView>
   );
 
   Widget _body(QuranRepository repo) {
+    // Surani ro'yxatdan ochish o'qishni boshlash hisoblanadi; xatcho'p yoki
+    // juzga qarab qo'yish esa oxirgi o'qilgan joyni o'zgartirmaydi.
     void open(VerseRef r) => _open(repo, r);
+    void read(VerseRef r) => _open(repo, r, reading: true);
     if (_searching) {
       final items = searchSurahs(repo.surahs, _query.text);
       return items.isEmpty
-          ? Center(
-              heightFactor: 1,
-              child: SingleChildScrollView(
-                child: SurahNotFound(
-                  query: _query.text,
-                  onClear: () => setState(_query.clear),
-                ),
-              ),
+          ? StateView(
+              icon: HidayatIconId.quran,
+              title: 'Sura topilmadi',
+              message: surahNotFoundText(_query.text),
+              primaryLabel: 'Tozalash',
+              onPrimary: () => setState(_query.clear),
             )
-          : _SurahList(items: items, onOpen: open);
+          : _SurahList(items: items, onOpen: read);
     }
     return TabBarView(
       controller: _tabs,
@@ -238,7 +249,7 @@ class _QuranViewState extends State<QuranView>
               );
             },
           ),
-          onOpen: open,
+          onOpen: read,
         ),
         _JuzList(key: const PageStorageKey('juzlar'), repo: repo, onOpen: open),
         _storeFailed

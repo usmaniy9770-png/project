@@ -289,7 +289,14 @@ class _DialPainter extends CustomPainter {
     // Harflar doim tik turadi — telefon burilganda ham o'qiladi.
     for (var d = 0; d < 360; d += 30) {
       final tp = _label(d);
-      final p = at(d.toDouble(), r * (d % 90 == 0 ? 0.67 : 0.685));
+      // Kichik kompasda yozuv daraja chizig'iga tegmasligi uchun ichkariroq.
+      final a = (d - rot) * math.pi / 180;
+      final half =
+          (math.sin(a).abs() * tp.width + math.cos(a).abs() * tp.height) / 2;
+      final p = at(
+        d.toDouble(),
+        math.min(r * (d % 90 == 0 ? 0.67 : 0.685), r * 0.79 - 4 - half),
+      );
       tp.paint(canvas, p - Offset(tp.width / 2, tp.height / 2));
     }
 

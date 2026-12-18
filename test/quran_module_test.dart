@@ -256,15 +256,43 @@ void main() {
   });
 
   group('O\'qish ekrani', () {
-    testWidgets('berilgan oyat panel ostida ochiladi va saqlanadi', (t) async {
-      await open(t, reader(2, 255));
+    testWidgets('berilgan oyat panel ostida ochiladi, o\'qilgan joy o\'zgarmaydi', (
+      t,
+    ) async {
+      await open(t, reader(2, 255), prefs: {'quran.last': '18:50'});
       final y = t.getTopLeft(verse(2, 255)).dy;
-      // panel (58) + raqam qatori (12 + 48 + 4)
-      expect(y, closeTo(58 + 64, 2));
+      // panel (58) + raqam qatori (12 + 48) + yozuvga mos bo'shliq
+      expect(y, inInclusiveRange(58 + 64, 58 + 78));
       expect(find.textContaining('255-oyat \u00B7 3-juz'), findsOneWidget);
+      await t.pump(const Duration(seconds: 1));
+      expect(store.last, const VerseRef(18, 50));
+      await t.drag(find.byType(ScrollablePositionedList), const Offset(0, -30));
+      await t.pumpAndSettle();
       await t.pump(const Duration(seconds: 1));
       expect(store.last, const VerseRef(2, 255));
       expect((await AppPrefs.instance).getString('quran.last'), '2:255');
+    });
+
+    testWidgets('ro\'yxatdan ochilgan sura darhol saqlanadi', (t) async {
+      await open(
+        t,
+        QuranView(loader: () async => testRepo),
+        prefs: {'quran.last': '18:50'},
+      );
+      await t.tap(find.text('Fotiha'));
+      await t.pumpAndSettle();
+      await t.pump(const Duration(seconds: 1));
+      expect(store.last, const VerseRef(1, 1));
+    });
+
+    testWidgets('mushaf: qator o\'rtasida boshlangan oyat orqaga surilmaydi', (
+      t,
+    ) async {
+      await open(t, reader(2, 255), prefs: {'quran.mushaf': true});
+      await t.drag(find.byType(ScrollablePositionedList), const Offset(0, -21));
+      await t.pumpAndSettle();
+      await t.pump(const Duration(seconds: 1));
+      expect(store.last, const VerseRef(2, 255));
     });
 
     testWidgets('mushaf rejimida ham aynan shu oyatda ochiladi', (t) async {
@@ -289,7 +317,7 @@ void main() {
     testWidgets('aylantirish panelni yashiradi, joy kechiktirib saqlanadi', (
       t,
     ) async {
-      await open(t, reader(2, 1));
+      await open(t, reader(2, 1), prefs: {'quran.last': '2:1'});
       await t.pump(const Duration(seconds: 1));
       await t.drag(
         find.byType(ScrollablePositionedList),
