@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "acikkuran": {
+      "type": "http",
+      "url": "https://mcp.acikkuran.com"
+    }
+  }
+}

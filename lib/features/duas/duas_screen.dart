@@ -1,0 +1,11 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'duas_view.dart';
+
+/// Alohida ekran sifatida ochiladi (bosh sahifa yoki "Ko'proq" dan).
+class DuasScreen extends StatelessWidget {
+  const DuasScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => const DuasView();
+}
