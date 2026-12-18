@@ -248,15 +248,31 @@ void main() {
           await _ankaraWithNotify(t);
           await t.tap(find.byTooltip('Vaqt sozlamalari'));
           await settle(t);
-          await t.ensureVisible(find.text('Qo\'shimcha sozlamalar'));
-          await t.tap(find.text('Qo\'shimcha sozlamalar'));
+          await t.ensureVisible(find.text('Qo\'shimcha'));
+          await t.tap(find.text('Qo\'shimcha'));
           await settle(t);
-          await t.ensureVisible(find.text('DAQIQA TUZATISH'));
+          await t.ensureVisible(find.text('Xufton').last);
           await settle(t);
         },
       ),
     );
   }
+
+  testWidgets(
+    'prayer settings dropdown',
+    (t) => shot(
+      t,
+      'prayer_settings_dropdown',
+      const PrayerTimesScreen(),
+      act: (t) async {
+        await _ankaraWithNotify(t);
+        await t.tap(find.byTooltip('Vaqt sozlamalari'));
+        await settle(t);
+        await t.tap(find.byTooltip('Oldindan eslatma'));
+        await settle(t);
+      },
+    ),
+  );
 
   testWidgets(
     'qibla tab',

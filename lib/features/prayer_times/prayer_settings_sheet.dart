@@ -27,12 +27,21 @@ class PrayerSettingsButton extends StatelessWidget {
   );
 }
 
-/// Joy, bildirishnoma va hisoblash usuli. O'zgarish darhol saqlanadi.
+/// Joy, bildirishnoma va hisoblash. O'zgarish darhol saqlanadi.
 Future<void> showPrayerSettings(BuildContext context) => showAppSheet<void>(
   context,
   title: 'Vaqt sozlamalari',
   builder: (_) => const _PrayerSettings(),
 );
+
+/// Eslatma uchun tanlanadigan daqiqalar (0 = eslatma yo'q).
+const _leadOptions = [0, 5, 10, 15, 20, 25, 30, 45, 60];
+
+/// Daqiqa tuzatish: -15..+15.
+final _tuneOptions = [for (var i = -15; i <= 15; i++) i];
+
+String _lead(int m) => m == 0 ? 'Yo\'q' : '$m daqiqa oldin';
+String _tune(int v) => v == 0 ? 'Yo\'q' : '${v > 0 ? '+' : ''}$v daq';
 
 class _PrayerSettings extends StatefulWidget {
   const _PrayerSettings();
@@ -68,260 +77,345 @@ class _PrayerSettingsState extends State<_PrayerSettings> {
     if (mounted) setState(() => _status = st);
   }
 
+  static const _soundNames = {
+    NotifySound.adhan: 'Azon',
+    NotifySound.system: 'Odatiy',
+    NotifySound.alarm: 'Signal',
+    NotifySound.silent: 'Ovozsiz',
+  };
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: Listenable.merge([_place, _notify]),
-      builder: (context, _) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const FieldLabel('Joylashuv'),
-          const SizedBox(height: AppSpacing.s2),
-          AppCard(
-            color: AppColors.surfaceAlt,
-            radius: AppRadius.md,
-            shadow: const [],
-            semanticLabel: '${_place.place.name}. Joyni o\'zgartirish',
-            onTap: () => showLocationSheet(context),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.location_on_outlined,
-                  color: AppColors.primary700,
-                ),
-                const SizedBox(width: AppSpacing.s3),
-                Expanded(
-                  child: Text(
-                    _place.place.name,
-                    style: AppTypography.h3.copyWith(fontSize: 16),
+      builder: (context, _) {
+        final s = _place;
+        final autoName =
+            PlaceSettings.methodNames[s.autoMethod] ?? s.autoMethod.name;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Tap(
+              label: 'Joylashuv',
+              value: s.place.name,
+              icon: Icons.location_on_outlined,
+              onTap: () => showLocationSheet(context),
+            ),
+            const _Gap(),
+            _SwitchRow(
+              title: 'Namoz vaqtida xabar',
+              value: _notify.enabled,
+              onChanged: _toggle,
+            ),
+            if (_notify.enabled) ...[
+              ..._notice(),
+              _DropRow<int>(
+                label: 'Oldindan eslatma',
+                value: _notify.leadMinutes,
+                items: {
+                  for (final m in {
+                    ..._leadOptions,
+                    _notify.leadMinutes,
+                  }.toList()..sort())
+                    m: _lead(m),
+                },
+                onChanged: _notify.setLead,
+              ),
+              _DropRow<NotifySound>(
+                label: 'Ovoz',
+                value: _notify.sound,
+                items: _soundNames,
+                onChanged: _notify.setSound,
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () async {
+                    await NotificationService.instance.requestPermissions();
+                    await NotificationService.instance.sendTest();
+                  },
+                  icon: const Icon(
+                    Icons.notifications_active_outlined,
+                    size: 20,
                   ),
+                  label: const Text('Sinab ko\'rish'),
                 ),
-                const Icon(Icons.chevron_right, color: AppColors.ink400),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSpacing.s5),
-          const FieldLabel('Bildirishnoma'),
-          const SizedBox(height: AppSpacing.s2),
-          _SwitchRow(
-            title: 'Namoz vaqti kirganda xabar berish',
-            value: _notify.enabled,
-            onChanged: _toggle,
-          ),
-          ..._notificationBody(context),
-          const SizedBox(height: AppSpacing.s5),
-          const FieldLabel('Hisoblash'),
-          const SizedBox(height: AppSpacing.s2),
-          _CalcSummary(place: _place),
-          const SizedBox(height: AppSpacing.s2),
-          Theme(
-            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              title: Text(
-                'Qo\'shimcha sozlamalar',
-                style: AppTypography.h3.copyWith(fontSize: 16),
               ),
-              subtitle: Text(
-                'Usul, Asr, daqiqa tuzatish, har bir namoz',
-                style: AppTypography.bodySm,
-              ),
-              childrenPadding: const EdgeInsets.only(bottom: AppSpacing.s4),
-              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-              children: _advanced(context),
+            ],
+            const _Gap(),
+            _DropRow<CalculationMethod?>(
+              label: 'Hisoblash usuli',
+              value: s.methodOverride,
+              display: s.methodOverride == null
+                  ? 'Avto \u00b7 $autoName'
+                  : null,
+              items: {
+                null: 'Avtomatik ($autoName)',
+                for (final m in PlaceSettings.methodNames.entries)
+                  m.key: m.value,
+              },
+              onChanged: s.setMethod,
             ),
-          ),
-        ],
-      ),
+            _DropRow<Madhab?>(
+              label: 'Asr vaqti',
+              value: s.madhabOverride,
+              display: s.madhabOverride == null
+                  ? 'Avto \u00b7 ${_madhab(s.autoMadhab)}'
+                  : null,
+              items: {
+                null: 'Avtomatik (${_madhab(s.autoMadhab)})',
+                Madhab.hanafi: 'Hanafiy (2 soya)',
+                Madhab.shafi: 'Standart (1 soya)',
+              },
+              onChanged: s.setMadhab,
+            ),
+            Theme(
+              data: Theme.of(context)
+                  .copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(
+                  'Qo\'shimcha',
+                  style: AppTypography.h3.copyWith(fontSize: 16),
+                ),
+                childrenPadding: const EdgeInsets.only(bottom: AppSpacing.s3),
+                expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                children: _more(),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
-  List<Widget> _notificationBody(BuildContext context) {
-    if (!_notify.enabled) return const [];
+  static String _madhab(Madhab m) =>
+      m == Madhab.hanafi ? 'hanafiy' : 'standart';
+
+  List<Widget> _notice() {
     final st = _status;
-    return [
-      if (st != null && !st.allowed)
+    if (st == null) return const [];
+    if (!st.allowed) {
+      return [
         _Notice(
-          text:
-              'Bildirishnomaga ruxsat berilmagan. Telefon sozlamalarida '
-              'HIDAYAT uchun bildirishnomalarni yoqing.',
+          text: 'Bildirishnomaga ruxsat berilmagan.',
           action: 'Sozlamalarni ochish',
           onAction: Geolocator.openAppSettings,
-        )
-      else if (st != null && !st.exact)
+        ),
+      ];
+    }
+    if (!st.exact) {
+      return [
         _Notice(
-          text:
-              'Aniq vaqt ruxsati yo\'q: bildirishnoma bir necha daqiqa '
-              'kechikishi mumkin.',
+          text: 'Aniq vaqt ruxsati yo\'q: xabar kechikishi mumkin.',
           action: 'Ruxsat berish',
           onAction: () async {
             await NotificationService.instance.requestPermissions();
             await _refreshStatus();
           },
         ),
-      const SizedBox(height: AppSpacing.s4),
-      const FieldLabel('Oldindan eslatma'),
-      const SizedBox(height: AppSpacing.s2),
+      ];
+    }
+    return const [];
+  }
+
+  List<Widget> _more() => [
+    const _SubLabel('Daqiqa tuzatish (masjid jadvaliga moslash)'),
+    for (final k in PrayerKind.values)
+      _DropRow<int>(
+        label: k.label,
+        value: _place.tune[k] ?? 0,
+        items: {for (final v in _tuneOptions) v: _tune(v)},
+        onChanged: (v) => _place.setTune(k, v),
+      ),
+    if (_notify.enabled) ...[
+      const SizedBox(height: AppSpacing.s3),
+      const _SubLabel('Xabar beriladigan vaqtlar'),
       Wrap(
         spacing: AppSpacing.s2,
         runSpacing: AppSpacing.s2,
         children: [
-          for (final m in NotifySettings.leadPresets)
+          for (final k in PrayerKind.values)
             _ChoiceChip(
-              label: m == 0 ? 'Yo\'q' : '$m daq',
-              selected: _notify.leadMinutes == m,
-              onTap: () => _notify.setLead(m),
-            ),
-          if (!NotifySettings.leadPresets.contains(_notify.leadMinutes))
-            _ChoiceChip(
-              label: '${_notify.leadMinutes} daq',
-              selected: true,
-              onTap: () {},
+              label: k.shortLabel,
+              selected: _notify.isOn(k),
+              onTap: () => _notify.setKind(k, !_notify.isOn(k)),
             ),
         ],
       ),
-      const SizedBox(height: AppSpacing.s4),
-      const FieldLabel('Ovoz'),
-      const SizedBox(height: AppSpacing.s2),
-      SegmentedChoice<NotifySound>(
-        options: const {
-          NotifySound.adhan: 'Azon',
-          NotifySound.system: 'Odatiy',
-          NotifySound.alarm: 'Signal',
-          NotifySound.silent: 'Ovozsiz',
-        },
-        value: _notify.sound,
-        onChanged: _notify.setSound,
-      ),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: TextButton.icon(
-          onPressed: () async {
-            await NotificationService.instance.requestPermissions();
-            await NotificationService.instance.sendTest();
-          },
-          icon: const Icon(Icons.notifications_active_outlined, size: 20),
-          label: const Text('Sinab ko\'rish'),
-        ),
-      ),
-    ];
-  }
-
-  List<Widget> _advanced(BuildContext context) {
-    final s = _place;
-    return [
-      const FieldLabel('Hisoblash usuli'),
-      const SizedBox(height: AppSpacing.s2),
-      _MethodRow(
-        label:
-            'Avtomatik \u2014 ${PlaceSettings.methodNames[s.autoMethod] ?? s.autoMethod.name}',
-        selected: s.methodOverride == null,
-        onTap: () => s.setMethod(null),
-      ),
-      for (final m in PlaceSettings.methodNames.entries)
-        _MethodRow(
-          label: m.value,
-          selected: s.methodOverride == m.key,
-          onTap: () => s.setMethod(m.key),
-        ),
-      const SizedBox(height: AppSpacing.s4),
-      const FieldLabel('Asr vaqti'),
-      const SizedBox(height: AppSpacing.s2),
-      SegmentedChoice<Madhab?>(
-        options: const {
-          null: 'Avto',
-          Madhab.hanafi: 'Hanafiy',
-          Madhab.shafi: 'Standart',
-        },
-        value: s.madhabOverride,
-        onChanged: s.setMadhab,
-      ),
-      Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.s2),
-        child: Text(
-          'Hanafiy: 2 soya (O\'zbekiston, Pokiston). Standart: 1 soya '
-          '(Turkiya Diyonat, Arabiston va boshqalar).',
-          style: AppTypography.bodySm,
-        ),
-      ),
-      const SizedBox(height: AppSpacing.s5),
-      const FieldLabel('Daqiqa tuzatish'),
-      Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.s1),
-        child: Text(
-          'Mahalliy masjid jadvali bilan farq bo\'lsa, har bir vaqtni '
-          'daqiqalarda suring.',
-          style: AppTypography.bodySm,
-        ),
-      ),
-      for (final k in PrayerKind.values)
-        _StepperRow(
-          label: k.label,
-          value: s.tune[k] ?? 0,
-          min: -30,
-          max: 30,
-          format: (v) => v == 0 ? 'Yo\'q' : '${v > 0 ? '+' : ''}$v daq',
-          onChanged: (v) => s.setTune(k, v),
-        ),
-      if (_notify.enabled) ...[
-        const SizedBox(height: AppSpacing.s5),
-        const FieldLabel('Eslatma vaqti'),
-        _StepperRow(
-          label: 'Necha daqiqa oldin',
-          value: _notify.leadMinutes,
-          min: 0,
-          max: NotifySettings.maxLead,
-          format: (v) => v == 0 ? 'Yo\'q' : '$v daq',
-          onChanged: _notify.setLead,
-        ),
-        const SizedBox(height: AppSpacing.s4),
-        const FieldLabel('Qaysi vaqtlar uchun xabar'),
-        for (final k in PrayerKind.values)
-          _SwitchRow(
-            title: k.label,
-            value: _notify.isOn(k),
-            onChanged: (v) => _notify.setKind(k, v),
-          ),
-        Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.s3),
-          child: Text(
-            'Xabar kelmasa: telefon sozlamalarida HIDAYAT uchun batareya '
-            'tejashni o\'chiring (Xiaomi, Samsung, Huawei, Oppo telefonlarida '
-            'ayniqsa muhim) va "Avtomatik ishga tushish"ga ruxsat bering.',
-            style: AppTypography.bodySm,
-          ),
-        ),
-      ],
-    ];
-  }
+    ],
+    const SizedBox(height: AppSpacing.s3),
+    Text(
+      'Xabar kelmasa: telefon sozlamalarida HIDAYAT uchun batareya '
+      'tejashni o\'chiring.',
+      style: AppTypography.bodySm,
+    ),
+  ];
 }
 
-/// Tanlangan joy uchun amalda ishlatilayotgan usul.
-class _CalcSummary extends StatelessWidget {
-  const _CalcSummary({required this.place});
-  final PlaceSettings place;
+class _Gap extends StatelessWidget {
+  const _Gap();
+  @override
+  Widget build(BuildContext context) => const Divider(height: AppSpacing.s6);
+}
+
+class _SubLabel extends StatelessWidget {
+  const _SubLabel(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.s1),
+    child: Text(text, style: AppTypography.bodySm),
+  );
+}
+
+bool _big(BuildContext c) => MediaQuery.textScalerOf(c).scale(16) > 21;
+
+/// Qator: chapda nom, o'ngda joriy qiymat. Katta shriftda nom tepada.
+class _RowShell extends StatelessWidget {
+  const _RowShell({
+    required this.label,
+    required this.value,
+    required this.trailing,
+    this.leading,
+  });
+  final String label;
+  final String value;
+  final IconData trailing;
+  final IconData? leading;
 
   @override
   Widget build(BuildContext context) {
-    final auto = place.methodOverride == null;
-    final name = PlaceSettings.methodNames[place.method] ?? place.method.name;
-    final asr = place.madhab == Madhab.hanafi ? 'hanafiy' : 'standart';
-    return AppCard(
-      color: AppColors.surfaceAlt,
-      radius: AppRadius.md,
-      shadow: const [],
-      semanticLabel: '$name, Asr $asr',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final valueText = Text(
+      value,
+      textAlign: _big(context) ? TextAlign.start : TextAlign.end,
+      style: AppTypography.bodySm.copyWith(
+        color: AppColors.primary800,
+        fontWeight: FontWeight.w600,
+        fontVariations: const [FontVariation('wght', 600)],
+      ),
+    );
+    final labelText = Text(label, style: AppTypography.body);
+    return Container(
+      constraints: const BoxConstraints(minHeight: 52),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s2),
+      child: Row(
         children: [
-          Text(name, style: AppTypography.h3.copyWith(fontSize: 16)),
-          const SizedBox(height: AppSpacing.s1),
-          Text(
-            '${auto ? 'Mamlakat bo\'yicha avtomatik' : 'Qo\'lda tanlangan'}'
-            ' \u00b7 Asr: $asr',
-            style: AppTypography.bodySm,
+          if (leading != null) ...[
+            Icon(leading, color: AppColors.primary700),
+            const SizedBox(width: AppSpacing.s3),
+          ],
+          Expanded(
+            child: _big(context)
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [labelText, valueText],
+                  )
+                : Row(
+                    children: [
+                      Expanded(flex: 4, child: labelText),
+                      const SizedBox(width: AppSpacing.s2),
+                      Expanded(flex: 5, child: valueText),
+                    ],
+                  ),
           ),
+          const SizedBox(width: AppSpacing.s1),
+          Icon(trailing, color: AppColors.ink400),
         ],
+      ),
+    );
+  }
+}
+
+/// Bosilganda boshqa oyna ochadigan qator.
+class _Tap extends StatelessWidget {
+  const _Tap({
+    required this.label,
+    required this.value,
+    required this.onTap,
+    this.icon,
+  });
+  final String label;
+  final String value;
+  final IconData? icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: '$label: $value',
+    excludeSemantics: true,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppRadius.sm),
+      child: _RowShell(
+        label: label,
+        value: value,
+        leading: icon,
+        trailing: Icons.chevron_right,
+      ),
+    ),
+  );
+}
+
+/// Ochiladigan ro'yxat (dropdown): tanlov shu yerning o'zida.
+class _DropRow<T> extends StatelessWidget {
+  const _DropRow({
+    required this.label,
+    required this.value,
+    required this.items,
+    required this.onChanged,
+    this.display,
+  });
+  final String label;
+  final T value;
+  final Map<T, String> items;
+  final ValueChanged<T> onChanged;
+
+  /// Qiymatdan boshqacha ko'rsatiladigan matn (masalan "Avto · Diyonat").
+  final String? display;
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = display ?? items[value] ?? '';
+    return PopupMenuButton<T>(
+      tooltip: label,
+      initialValue: value,
+      position: PopupMenuPosition.under,
+      constraints: const BoxConstraints(minWidth: 220, maxWidth: 320),
+      onSelected: onChanged,
+      itemBuilder: (_) => [
+        for (final e in items.entries)
+          PopupMenuItem<T>(
+            value: e.key,
+            height: 48,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    e.value,
+                    style: e.key == value
+                        ? AppTypography.body.copyWith(
+                            color: AppColors.primary800,
+                            fontWeight: FontWeight.w600,
+                          )
+                        : AppTypography.body,
+                  ),
+                ),
+                if (e.key == value)
+                  const Icon(Icons.check, color: AppColors.primary700),
+              ],
+            ),
+          ),
+      ],
+      child: Semantics(
+        label: '$label: $shown',
+        excludeSemantics: true,
+        child: _RowShell(
+          label: label,
+          value: shown,
+          trailing: Icons.arrow_drop_down,
+        ),
       ),
     );
   }
@@ -344,9 +438,10 @@ class _SwitchRow extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.sm),
       child: Container(
         constraints: const BoxConstraints(minHeight: 52),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s1),
         child: Row(
           children: [
+            const Icon(Icons.notifications_none, color: AppColors.primary700),
+            const SizedBox(width: AppSpacing.s3),
             Expanded(child: Text(title, style: AppTypography.body)),
             Switch(value: value, onChanged: onChanged),
           ],
@@ -402,73 +497,6 @@ class _ChoiceChip extends StatelessWidget {
   );
 }
 
-class _StepperRow extends StatelessWidget {
-  const _StepperRow({
-    required this.label,
-    required this.value,
-    required this.min,
-    required this.max,
-    required this.format,
-    required this.onChanged,
-  });
-  final String label;
-  final int value;
-  final int min;
-  final int max;
-  final String Function(int) format;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final big = MediaQuery.textScalerOf(context).scale(16) > 21;
-    final controls = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          tooltip: '$label: kamaytirish',
-          onPressed: value > min ? () => onChanged(value - 1) : null,
-          icon: const Icon(Icons.remove_circle_outline),
-        ),
-        ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 64),
-          child: Text(
-            format(value),
-            textAlign: TextAlign.center,
-            style: AppTypography.bodySm.copyWith(
-              color: AppColors.ink900,
-              fontWeight: FontWeight.w600,
-              fontVariations: const [FontVariation('wght', 600)],
-            ),
-          ),
-        ),
-        IconButton(
-          tooltip: '$label: ko\'paytirish',
-          onPressed: value < max ? () => onChanged(value + 1) : null,
-          icon: const Icon(Icons.add_circle_outline),
-        ),
-      ],
-    );
-    return Container(
-      constraints: const BoxConstraints(minHeight: 52),
-      padding: big ? const EdgeInsets.only(top: AppSpacing.s2) : null,
-      child: big
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: AppTypography.body),
-                controls,
-              ],
-            )
-          : Row(
-              children: [
-                Expanded(child: Text(label, style: AppTypography.body)),
-                controls,
-              ],
-            ),
-    );
-  }
-}
-
 class _Notice extends StatelessWidget {
   const _Notice({required this.text, required this.action, this.onAction});
   final String text;
@@ -476,69 +504,17 @@ class _Notice extends StatelessWidget {
   final VoidCallback? onAction;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: AppSpacing.s2),
-    child: Semantics(
-      liveRegion: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            text,
-            style: AppTypography.bodySm.copyWith(color: AppColors.warning),
-          ),
-          TextButton(onPressed: onAction, child: Text(action)),
-        ],
-      ),
-    ),
-  );
-}
-
-class _MethodRow extends StatelessWidget {
-  const _MethodRow({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
   Widget build(BuildContext context) => Semantics(
-    button: true,
-    inMutuallyExclusiveGroup: true,
-    checked: selected,
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.sm),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 52),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.s3,
-          vertical: AppSpacing.s2,
+    liveRegion: true,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          text,
+          style: AppTypography.bodySm.copyWith(color: AppColors.warning),
         ),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.primary50 : null,
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                label,
-                style: selected
-                    ? AppTypography.h3.copyWith(
-                        fontSize: 16,
-                        color: AppColors.primary800,
-                      )
-                    : AppTypography.body,
-              ),
-            ),
-            if (selected) const Icon(Icons.check, color: AppColors.primary700),
-          ],
-        ),
-      ),
+        TextButton(onPressed: onAction, child: Text(action)),
+      ],
     ),
   );
 }
