@@ -78,3 +78,14 @@ flutter test
 - Lotincha o'qilishi (transcription): Açık Kuran, `assets/data/quran_translit.json` (6236 oyat). Tarjima (meal) ishlatilmaydi.
 - Duolar: faqat Qur'ondagi duolar (arabcha matn Qur'on ma'lumotidan sura:oyat bo'yicha olinadi).
 - **Ulamo tekshiruvi kutilmoqda:** Asmaul Husna ma'nolari, namoz va tahorat yo'riqnomalari.
+
+## Namoz vaqtlari: dunyo bo'ylab
+
+- Joy: GPS (vaqt zonasi va mamlakat avtomatik) yoki dunyodagi istalgan shaharni qidirish
+  (Open-Meteo geokodlash). Vaqt zonasi IANA bazasidan: yozgi/qishki vaqt avtomatik.
+- Usul mamlakat bo'yicha avtomatik (`lib/core/services/prayer_rules.dart`): Turkiya = Diyonat
+  (Aladhan method 13 bilan Ankara uchun daqiqasigacha mos), Saudiya = Umm al-Qura va h.k.
+  Qo'lda o'zgartirish va har bir vaqtga daqiqa tuzatish mumkin.
+- Bildirishnoma: vaqt kirganda ovozli xabar + oldindan eslatma (0-60 daqiqa). Android'da aniq
+  signal (`SCHEDULE_EXACT_ALARM`) va telefon qayta yoqilganda tiklash. Ro'yxat ilova ochilganda
+  yangilanadi (keyingi ~6 kun oldindan rejalashtiriladi).

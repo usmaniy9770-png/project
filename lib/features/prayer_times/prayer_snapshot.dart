@@ -28,7 +28,13 @@ class PrayerSnapshot {
       return PrayerSnapshot._(
         now: now,
         today: today,
-        entries: PrayerService.forDay(s.place, today, s.method, s.madhab),
+        entries: PrayerService.forDay(
+          s.place,
+          today,
+          s.method,
+          s.madhab,
+          tune: s.tune,
+        ),
         next: next,
         nextIsTomorrow: PrayerService.placeToday(
           s.place,

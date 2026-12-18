@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hidayat/core/services/location_settings.dart';
+import 'package:hidayat/core/services/notify_settings.dart';
 import 'package:hidayat/core/data/quran_repository.dart';
 import 'package:hidayat/core/util/app_clock.dart';
 import 'package:hidayat/features/home/home_screen.dart';
@@ -22,6 +24,19 @@ Future<void> _tab(WidgetTester t, String label) =>
 /// Katta shriftda yorliq ko'rinmaydi, semantikada qoladi.
 Future<void> _prayer(WidgetTester t) => _tab(t, 'Namoz');
 Future<void> _more(WidgetTester t) => _tab(t, 'Ko\'proq');
+
+/// Bildirishnoma yoqilgan, joy — Ankara; test tugagach asl holatga qaytadi.
+Future<void> _ankaraWithNotify(WidgetTester t) async {
+  await t.runAsync(() async {
+    await PlaceSettings.instance.setPlace('ankara');
+    await NotifySettings.instance.setEnabled(true);
+  });
+  addTearDown(() async {
+    await PlaceSettings.instance.setPlace('toshkent');
+    await NotifySettings.instance.setEnabled(false);
+  });
+  await t.pump();
+}
 
 void main() {
   testWidgets('home', (t) => shot(t, 'home', _shell));
@@ -199,6 +214,46 @@ void main() {
         size: s,
         textScale: x,
         act: (t) => t.tap(find.byTooltip('Vaqt sozlamalari')),
+      ),
+    );
+  }
+
+  for (final (n, s, x) in [
+    ('', phone, 1.0),
+    ('_320_x2', small, 2.0),
+  ]) {
+    testWidgets(
+      'prayer settings notify$n',
+      (t) => shot(
+        t,
+        'prayer_settings_notify$n',
+        const PrayerTimesScreen(),
+        size: s,
+        textScale: x,
+        act: (t) async {
+          await _ankaraWithNotify(t);
+          await t.tap(find.byTooltip('Vaqt sozlamalari'));
+        },
+      ),
+    );
+    testWidgets(
+      'prayer settings advanced$n',
+      (t) => shot(
+        t,
+        'prayer_settings_advanced$n',
+        const PrayerTimesScreen(),
+        size: s,
+        textScale: x,
+        act: (t) async {
+          await _ankaraWithNotify(t);
+          await t.tap(find.byTooltip('Vaqt sozlamalari'));
+          await settle(t);
+          await t.ensureVisible(find.text('Qo\'shimcha sozlamalar'));
+          await t.tap(find.text('Qo\'shimcha sozlamalar'));
+          await settle(t);
+          await t.ensureVisible(find.text('DAQIQA TUZATISH'));
+          await settle(t);
+        },
       ),
     );
   }

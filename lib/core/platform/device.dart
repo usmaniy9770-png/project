@@ -42,9 +42,10 @@ abstract final class Device {
   }
 
   /// Magnitometr aniqligi: 0 ishonchsiz, 1 past, 2 o'rta, 3 yuqori.
-  static Stream<int> get magnetAccuracy => const EventChannel(
-    'uz.hidayat/magnet_accuracy',
-  ).receiveBroadcastStream().map((v) => v as int);
+  static Stream<int> get magnetAccuracy =>
+      const EventChannel('uz.hidayat/magnet_accuracy')
+          .receiveBroadcastStream()
+          .map((v) => v as int);
 
   /// Matnni almashish buferiga nusxalash.
   static Future<void> copy(String text) =>

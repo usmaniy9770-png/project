@@ -321,9 +321,7 @@ class _DayCell extends StatelessWidget {
         : friday
         ? AppColors.primary700
         : AppColors.ink900;
-    final sub = isToday
-        ? AppColors.primary100
-        : AppColors.ink500;
+    final sub = isToday ? AppColors.primary100 : AppColors.ink500;
     return Semantics(
       button: true,
       selected: isSelected,
@@ -579,7 +577,11 @@ class _MonthPickerState extends State<_MonthPicker> {
                   ],
                 )
               : Row(
-                  children: [...back, Expanded(child: year), ...forward],
+                  children: [
+                    ...back,
+                    Expanded(child: year),
+                    ...forward,
+                  ],
                 ),
         ),
         const SizedBox(height: AppSpacing.s4),
