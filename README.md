@@ -89,3 +89,6 @@ flutter test
 - Bildirishnoma: vaqt kirganda ovozli xabar + oldindan eslatma (0-60 daqiqa). Android'da aniq
   signal (`SCHEDULE_EXACT_ALARM`) va telefon qayta yoqilganda tiklash. Ro'yxat ilova ochilganda
   yangilanadi (keyingi ~6 kun oldindan rejalashtiriladi).
+- Azon ovozi: `android/app/src/main/res/raw/adhan.mp3` — "The Adhan" (Aaqib Azeez), Wikimedia
+  Commons, **CC0**; manba `android/app/ADHAN-SOURCE.txt`. Faqat namoz vaqti kirganda; oldindan
+  eslatmada qisqa odatiy ovoz. (iOS uchun alohida ≤30 soniyalik fayl kerak, hali qo'shilmagan.)

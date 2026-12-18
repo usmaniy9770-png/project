@@ -5,6 +5,9 @@ import 'prayer_kind.dart';
 
 /// Bildirishnoma ovozi.
 enum NotifySound {
+  /// Azon yozuvi (Android: faqat namoz vaqti kirganda; eslatmada odatiy ovoz).
+  adhan,
+
   /// Telefonning odatiy bildirishnoma ovozi.
   system,
 
@@ -41,7 +44,7 @@ class NotifySettings extends ChangeNotifier {
   bool _loaded = false;
   bool _enabled = false;
   int _lead = 10;
-  NotifySound _sound = NotifySound.system;
+  NotifySound _sound = NotifySound.adhan;
   Set<PrayerKind> _kinds = defaultKinds;
 
   bool get enabled => _enabled;
@@ -60,7 +63,7 @@ class NotifySettings extends ChangeNotifier {
     final s = p.getString(_kSound);
     _sound = NotifySound.values.firstWhere(
       (e) => e.name == s,
-      orElse: () => NotifySound.system,
+      orElse: () => NotifySound.adhan,
     );
     final k = p.getStringList(_kKinds);
     if (k != null) {

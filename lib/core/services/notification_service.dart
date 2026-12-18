@@ -77,6 +77,7 @@ class NotificationService {
       AndroidNotificationChannel(
         _channelId(s),
         switch (s) {
+          NotifySound.adhan => 'Namoz vaqti (azon)',
           NotifySound.system => 'Namoz vaqti',
           NotifySound.alarm => 'Namoz vaqti (signal ovozi)',
           NotifySound.silent => 'Namoz vaqti (ovozsiz)',
@@ -84,6 +85,9 @@ class NotificationService {
         description: 'Namoz vaqti kirganda va oldindan eslatma',
         importance: Importance.high,
         playSound: s != NotifySound.silent,
+        sound: s == NotifySound.adhan
+            ? const RawResourceAndroidNotificationSound('adhan')
+            : null,
         enableVibration: true,
         audioAttributesUsage: s == NotifySound.alarm
             ? AudioAttributesUsage.alarm
@@ -98,6 +102,9 @@ class NotificationService {
       importance: Importance.high,
       priority: Priority.high,
       playSound: s != NotifySound.silent,
+      sound: s == NotifySound.adhan
+          ? const RawResourceAndroidNotificationSound('adhan')
+          : null,
       audioAttributesUsage: s == NotifySound.alarm
           ? AudioAttributesUsage.alarm
           : AudioAttributesUsage.notification,
@@ -181,7 +188,11 @@ class NotificationService {
     final mode = exact
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
-    final details = _details(n.sound);
+    final atTime = _details(n.sound);
+    // Oldindan eslatmada to'liq azon emas, qisqa odatiy ovoz.
+    final reminder = _details(
+      n.sound == NotifySound.adhan ? NotifySound.system : n.sound,
+    );
     for (var i = 0; i < plan.length; i++) {
       final item = plan[i];
       await _plugin.zonedSchedule(
@@ -189,7 +200,7 @@ class NotificationService {
         title: item.title,
         body: item.body,
         scheduledDate: tz.TZDateTime.from(item.at, tz.UTC),
-        notificationDetails: details,
+        notificationDetails: item.isReminder ? reminder : atTime,
         androidScheduleMode: mode,
       );
     }
@@ -251,6 +262,7 @@ class NotificationService {
                 at,
                 '${e.kind.dative} ${ns.leadMinutes} daqiqa qoldi',
                 '${e.clock} \u00b7 $where',
+                isReminder: true,
               ),
             );
           }
@@ -263,8 +275,16 @@ class NotificationService {
 }
 
 class PlannedNotification {
-  const PlannedNotification(this.at, this.title, this.body);
+  const PlannedNotification(
+    this.at,
+    this.title,
+    this.body, {
+    this.isReminder = false,
+  });
   final DateTime at;
   final String title;
   final String body;
+
+  /// Oldindan eslatma (vaqt kirganda emas).
+  final bool isReminder;
 }

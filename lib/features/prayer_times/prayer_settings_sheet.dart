@@ -185,6 +185,7 @@ class _PrayerSettingsState extends State<_PrayerSettings> {
       const SizedBox(height: AppSpacing.s2),
       SegmentedChoice<NotifySound>(
         options: const {
+          NotifySound.adhan: 'Azon',
           NotifySound.system: 'Odatiy',
           NotifySound.alarm: 'Signal',
           NotifySound.silent: 'Ovozsiz',

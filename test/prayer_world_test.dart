@@ -112,6 +112,8 @@ void main() {
       final plan = NotificationService.buildPlan(s, n, now);
       expect(plan.first.title, 'Bomdodga 10 daqiqa qoldi');
       expect(plan[1].title, 'Bomdod vaqti kirdi');
+      expect(plan[0].isReminder, true);
+      expect(plan[1].isReminder, false);
       // Bomdod 06:27 (UTC+3) = 03:27 UTC; eslatma 03:17 UTC.
       expect(plan[0].at, DateTime.utc(2026, 12, 18, 3, 17));
       expect(plan[1].at, DateTime.utc(2026, 12, 18, 3, 27));
