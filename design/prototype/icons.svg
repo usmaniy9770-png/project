@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+  <clipPath id="tileclip"><rect x="2" y="2" width="60" height="60" rx="17"/></clipPath>
+
+  <!-- TILE GRADIENTS — har bir modul o'z rang oilasiga ega -->
+  <linearGradient id="t-home" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#34C892"/><stop offset=".52" stop-color="#0F8C63"/><stop offset="1" stop-color="#065640"/></linearGradient>
+  <linearGradient id="t-prayer" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#53D9C6"/><stop offset=".52" stop-color="#149A96"/><stop offset="1" stop-color="#0A5F66"/></linearGradient>
+  <linearGradient id="t-qibla" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7AA4F7"/><stop offset=".52" stop-color="#3A5FC9"/><stop offset="1" stop-color="#1E3287"/></linearGradient>
+  <linearGradient id="t-zikr" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#BE93EA"/><stop offset=".52" stop-color="#7D52C6"/><stop offset="1" stop-color="#4A2983"/></linearGradient>
+  <linearGradient id="t-cal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFA587"/><stop offset=".52" stop-color="#E4604A"/><stop offset="1" stop-color="#A0302A"/></linearGradient>
+  <linearGradient id="t-asma" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8D578"/><stop offset=".52" stop-color="#DBA62E"/><stop offset="1" stop-color="#946A0F"/></linearGradient>
+  <linearGradient id="t-quran" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#45CE98"/><stop offset=".52" stop-color="#0F7A57"/><stop offset="1" stop-color="#064632"/></linearGradient>
+  <linearGradient id="t-dua" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#86D8F8"/><stop offset=".52" stop-color="#2F9AD6"/><stop offset="1" stop-color="#145889"/></linearGradient>
+  <linearGradient id="t-salah" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#66C684"/><stop offset=".52" stop-color="#218A4C"/><stop offset="1" stop-color="#0C4E27"/></linearGradient>
+  <linearGradient id="t-wudu" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#74E3DC"/><stop offset=".52" stop-color="#1FA8B1"/><stop offset="1" stop-color="#0A6271"/></linearGradient>
+
+  <!-- MATERIAL GRADIENTS -->
+  <linearGradient id="m-cream" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFDF4"/><stop offset="1" stop-color="#E4DAC0"/></linearGradient>
+  <linearGradient id="m-gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFEDB4"/><stop offset=".45" stop-color="#E9BF52"/><stop offset="1" stop-color="#A67814"/></linearGradient>
+  <linearGradient id="m-white" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D8E7E0"/></linearGradient>
+  <linearGradient id="m-water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E2FAFF"/><stop offset="1" stop-color="#63C2DE"/></linearGradient>
+  <linearGradient id="m-ink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2C4A3E"/><stop offset="1" stop-color="#0C2A1E"/></linearGradient>
+
+  <!-- Yagona yorug'lik: yuqori-chap 135° -->
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="shade" cx=".72" cy=".82" r=".75">
+    <stop offset="0" stop-color="#000" stop-opacity=".26"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+
+<!-- ========== 01 BOSH SAHIFA — 8 qirrali islomiy yulduz ========== -->
+<symbol id="ic-home" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-home)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <g>
+    <rect x="21" y="22" width="22" height="22" rx="3" fill="url(#m-cream)" opacity=".95"/>
+    <rect x="21" y="22" width="22" height="22" rx="3" fill="url(#m-cream)" transform="rotate(45 32 33)"/>
+    <circle cx="32" cy="33" r="5.5" fill="url(#m-gold)"/>
+  </g>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 02 NAMOZ VAQTLARI — mehrob + quyosh ========== -->
+<symbol id="ic-prayer" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-prayer)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <path d="M19 47V31a13 13 0 0 1 26 0v16z" fill="url(#m-cream)"/>
+  <circle cx="32" cy="31" r="6.5" fill="url(#m-gold)"/>
+  <rect x="17" y="46" width="30" height="4" rx="2" fill="url(#m-gold)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 03 QIBLA — kompas + Ka'ba ========== -->
+<symbol id="ic-qibla" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-qibla)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <circle cx="32" cy="33" r="19" fill="url(#m-white)"/>
+  <circle cx="32" cy="33" r="15" fill="none" stroke="#3A5FC9" stroke-opacity=".3" stroke-width="1.5"/>
+  <path d="M32 18l6 17-6-4-6 4z" fill="url(#m-gold)"/>
+  <path d="M32 48l-5-13 5 3 5-3z" fill="#3A5FC9" opacity=".65"/>
+  <rect x="28.5" y="29.5" width="7" height="7" rx="1" fill="url(#m-ink)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 04 ZIKR — tasbeh donalari ========== -->
+<symbol id="ic-zikr" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-zikr)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <circle cx="32" cy="33" r="14" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="32" cy="19" r="5" fill="url(#m-gold)"/>
+  <circle cx="42" cy="23" r="4" fill="url(#m-cream)"/>
+  <circle cx="46" cy="33" r="4" fill="url(#m-cream)"/>
+  <circle cx="42" cy="43" r="4" fill="url(#m-cream)"/>
+  <circle cx="32" cy="47" r="4" fill="url(#m-cream)"/>
+  <circle cx="22" cy="43" r="4" fill="url(#m-cream)"/>
+  <circle cx="18" cy="33" r="4" fill="url(#m-cream)"/>
+  <circle cx="22" cy="23" r="4" fill="url(#m-cream)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 05 KALENDAR — varaq + hilol ========== -->
+<symbol id="ic-cal" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-cal)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <rect x="15" y="18" width="34" height="30" rx="5" fill="url(#m-cream)"/>
+  <path d="M15 23a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v4H15z" fill="#A0302A"/>
+  <rect x="22" y="13" width="4" height="9" rx="2" fill="url(#m-cream)"/>
+  <rect x="38" y="13" width="4" height="9" rx="2" fill="url(#m-cream)"/>
+  <path d="M38 37a7.5 7.5 0 1 1-6.6-7.45A8.6 8.6 0 0 0 38 37z" fill="url(#m-gold)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 06 ASMAUL HUSNA — medalyon rozetka ========== -->
+<symbol id="ic-asma" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-asma)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <g fill="url(#m-cream)">
+    <ellipse cx="32" cy="19" rx="5" ry="9"/>
+    <ellipse cx="32" cy="47" rx="5" ry="9"/>
+    <ellipse cx="18" cy="33" rx="9" ry="5"/>
+    <ellipse cx="46" cy="33" rx="9" ry="5"/>
+    <ellipse cx="22" cy="23" rx="5" ry="9" transform="rotate(45 22 23)"/>
+    <ellipse cx="42" cy="43" rx="5" ry="9" transform="rotate(45 42 43)"/>
+    <ellipse cx="42" cy="23" rx="9" ry="5" transform="rotate(45 42 23)"/>
+    <ellipse cx="22" cy="43" rx="9" ry="5" transform="rotate(45 22 43)"/>
+  </g>
+  <circle cx="32" cy="33" r="8" fill="#946A0F"/>
+  <circle cx="32" cy="33" r="5" fill="url(#m-gold)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 07 QUR'ON — ochiq kitob + nur ========== -->
+<symbol id="ic-quran" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-quran)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <path d="M32 24l6-3 6 2 6-2v22l-6 2-6-2-6 3z" fill="url(#m-cream)"/>
+  <path d="M32 24l-6-3-6 2-6-2v22l6 2 6-2 6 3z" fill="url(#m-white)"/>
+  <rect x="30.5" y="23" width="3" height="24" rx="1.5" fill="url(#m-gold)"/>
+  <g stroke="#9AA89F" stroke-width="1.4" stroke-linecap="round" opacity=".55">
+    <path d="M23 30h8M23 34h8M23 38h6M36 30h8M36 34h8M36 38h6"/>
+  </g>
+  <path d="M32 9l1.6 4.2L38 15l-4.4 1.8L32 21l-1.6-4.2L26 15l4.4-1.8z" fill="url(#m-gold)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 08 DUOLAR — abstrakt nur kosasi (anatomiyasiz) ========== -->
+<symbol id="ic-dua" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-dua)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <g stroke="url(#m-gold)" stroke-width="2.6" stroke-linecap="round" opacity=".9">
+    <path d="M32 12v7M22 15l3 6M42 15l-3 6"/>
+  </g>
+  <circle cx="32" cy="29" r="6" fill="url(#m-gold)"/>
+  <path d="M16 36h32a16 16 0 0 1-32 0z" fill="url(#m-cream)"/>
+  <rect x="14" y="33" width="36" height="4" rx="2" fill="url(#m-white)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 09 NAMOZ O'RGATISH — namozlik (sajdagoh) ========== -->
+<symbol id="ic-salah" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-salah)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <path d="M20 50V28a12 12 0 0 1 24 0v22z" fill="url(#m-cream)"/>
+  <path d="M26 50V30a6 6 0 0 1 12 0v20z" fill="none" stroke="#218A4C" stroke-opacity=".45" stroke-width="2"/>
+  <circle cx="32" cy="32" r="3" fill="url(#m-gold)"/>
+  <rect x="17" y="49" width="30" height="5" rx="2.5" fill="url(#m-gold)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== 10 TAHORAT — ko'za (ibriq) + tomchi ========== -->
+<symbol id="ic-wudu" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-wudu)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <path d="M26 20h12l3 6a13 13 0 1 1-18 0z" fill="url(#m-cream)"/>
+  <path d="M38 24c7 0 10 4 10 8s-3 6-6 6" fill="none" stroke="url(#m-gold)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="25" y="16" width="14" height="5" rx="2.5" fill="url(#m-gold)"/>
+  <path d="M32 36c3 3.4 4.5 5.6 4.5 7.5a4.5 4.5 0 1 1-9 0c0-1.9 1.5-4.1 4.5-7.5z" fill="url(#m-water)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+
+<!-- ========== "KO'PROQ" — modullar gridi ========== -->
+<symbol id="ic-more" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-home)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <g fill="url(#m-cream)">
+    <rect x="17" y="18" width="12" height="12" rx="3.5"/>
+    <rect x="35" y="18" width="12" height="12" rx="3.5"/>
+    <rect x="17" y="36" width="12" height="12" rx="3.5"/>
+  </g>
+  <rect x="35" y="36" width="12" height="12" rx="3.5" fill="url(#m-gold)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+</symbol>
+</svg>

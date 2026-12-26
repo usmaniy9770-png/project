@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs>
+  <clipPath id="tileclip"><rect x="2" y="2" width="60" height="60" rx="17"/></clipPath>
+
+  <!-- TILE GRADIENTS — har bir modul o'z rang oilasiga ega -->
+  <linearGradient id="t-home" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#34C892"/><stop offset=".52" stop-color="#0F8C63"/><stop offset="1" stop-color="#065640"/></linearGradient>
+  <linearGradient id="t-prayer" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#53D9C6"/><stop offset=".52" stop-color="#149A96"/><stop offset="1" stop-color="#0A5F66"/></linearGradient>
+  <linearGradient id="t-qibla" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7AA4F7"/><stop offset=".52" stop-color="#3A5FC9"/><stop offset="1" stop-color="#1E3287"/></linearGradient>
+  <linearGradient id="t-zikr" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#BE93EA"/><stop offset=".52" stop-color="#7D52C6"/><stop offset="1" stop-color="#4A2983"/></linearGradient>
+  <linearGradient id="t-cal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFA587"/><stop offset=".52" stop-color="#E4604A"/><stop offset="1" stop-color="#A0302A"/></linearGradient>
+  <linearGradient id="t-asma" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8D578"/><stop offset=".52" stop-color="#DBA62E"/><stop offset="1" stop-color="#946A0F"/></linearGradient>
+  <linearGradient id="t-quran" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#45CE98"/><stop offset=".52" stop-color="#0F7A57"/><stop offset="1" stop-color="#064632"/></linearGradient>
+  <linearGradient id="t-dua" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#86D8F8"/><stop offset=".52" stop-color="#2F9AD6"/><stop offset="1" stop-color="#145889"/></linearGradient>
+  <linearGradient id="t-salah" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#66C684"/><stop offset=".52" stop-color="#218A4C"/><stop offset="1" stop-color="#0C4E27"/></linearGradient>
+  <linearGradient id="t-wudu" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#74E3DC"/><stop offset=".52" stop-color="#1FA8B1"/><stop offset="1" stop-color="#0A6271"/></linearGradient>
+
+  <!-- MATERIAL GRADIENTS -->
+  <linearGradient id="m-cream" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFDF4"/><stop offset="1" stop-color="#E4DAC0"/></linearGradient>
+  <linearGradient id="m-gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFEDB4"/><stop offset=".45" stop-color="#E9BF52"/><stop offset="1" stop-color="#A67814"/></linearGradient>
+  <linearGradient id="m-white" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D8E7E0"/></linearGradient>
+  <linearGradient id="m-water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E2FAFF"/><stop offset="1" stop-color="#63C2DE"/></linearGradient>
+  <linearGradient id="m-ink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2C4A3E"/><stop offset="1" stop-color="#0C2A1E"/></linearGradient>
+
+  <!-- Yagona yorug'lik: yuqori-chap 135° -->
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="shade" cx=".72" cy=".82" r=".75">
+    <stop offset="0" stop-color="#000" stop-opacity=".26"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#t-quran)"/>
+  <g clip-path="url(#tileclip)">
+    <ellipse cx="18" cy="6" rx="34" ry="22" fill="url(#gloss)"/>
+    <rect x="2" y="2" width="60" height="60" fill="url(#shade)"/>
+  </g>
+  <path d="M32 24l6-3 6 2 6-2v22l-6 2-6-2-6 3z" fill="url(#m-cream)"/>
+  <path d="M32 24l-6-3-6 2-6-2v22l6 2 6-2 6 3z" fill="url(#m-white)"/>
+  <rect x="30.5" y="23" width="3" height="24" rx="1.5" fill="url(#m-gold)"/>
+  <g stroke="#9AA89F" stroke-width="1.4" stroke-linecap="round" opacity=".55">
+    <path d="M23 30h8M23 34h8M23 38h6M36 30h8M36 34h8M36 38h6"/>
+  </g>
+  <path d="M32 9l1.6 4.2L38 15l-4.4 1.8L32 21l-1.6-4.2L26 15l4.4-1.8z" fill="url(#m-gold)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.6" fill="none" stroke="#fff" stroke-opacity=".26"/>
+
+</svg>
