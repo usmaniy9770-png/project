@@ -183,3 +183,8 @@ Eng muhimlari birinchi:
 5. **E1–E8** — dizayn parametrlari
 6. **D1–D10** — funksiya chegaralari
 7. **B1** — texnologiya
+
+## Yangilanish: D1/D2 (foydalanuvchi qarori)
+- **D1 Namoz vaqtida xabar berish:** qo'shildi (Vaqt sozlamalari → Eslatma; standart o'chiq; 5 namoz alohida tanlanadi). Mahalliy bildirishnoma, internet kerak emas.
+- **Ovozlar:** Tizim ovozi, 6 ta sintez qilingan ohang (`tools/sounds/make_tones.py`), Ovozsiz. Har birini eshitib ko'rish mumkin.
+- **D2 Azon:** foydalanuvchi yuborgan yozuv (4:50) bildirishnoma uchun uzun (iOS 30 s gacha). **30 soniyadan qisqa, to'liq azon fayllari** kelgach ro'yxatga qo'shiladi.

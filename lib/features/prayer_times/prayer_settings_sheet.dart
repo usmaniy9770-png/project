@@ -2,6 +2,8 @@ import 'package:adhan/adhan.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/location_settings.dart';
+import '../../core/services/prayer_reminders.dart';
+import '../../core/services/prayer_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
@@ -86,6 +88,104 @@ class _PrayerSettings extends StatelessWidget {
               selected: m.key == s.method,
               onTap: () => s.setMethod(m.key),
             ),
+          const SizedBox(height: AppSpacing.s5),
+          const _ReminderSection(),
+        ],
+      ),
+    );
+  }
+}
+
+/// Namoz vaqti kirganda bildirishnoma. Ruxsat shu yerda so'raladi.
+class _ReminderSection extends StatefulWidget {
+  const _ReminderSection();
+
+  @override
+  State<_ReminderSection> createState() => _ReminderSectionState();
+}
+
+class _ReminderSectionState extends State<_ReminderSection> {
+  bool _denied = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ReminderSettings.instance.ensureLoaded();
+  }
+
+  Future<void> _toggle(bool on) async {
+    final r = ReminderSettings.instance;
+    if (on) {
+      final ok = await PrayerReminders.instance.requestPermission();
+      if (!mounted) return;
+      setState(() => _denied = !ok);
+      if (!ok) return;
+    } else {
+      setState(() => _denied = false);
+    }
+    await r.setEnabled(on);
+  }
+
+  Future<void> _preview(ReminderSound sound) async {
+    final ok = await PrayerReminders.instance.preview(sound);
+    if (mounted) setState(() => _denied = !ok);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = ReminderSettings.instance;
+    return ListenableBuilder(
+      listenable: r,
+      builder: (context, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const FieldLabel('Eslatma'),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Namoz vaqtida xabar berish'),
+            subtitle: const Text('Bildirishnoma, internet kerak emas'),
+            value: r.enabled,
+            onChanged: _toggle,
+          ),
+          if (_denied)
+            const Padding(
+              padding: EdgeInsets.only(bottom: AppSpacing.s2),
+              child: Text(
+                'Bildirishnoma ruxsati berilmadi. Telefon sozlamalaridan yoqing.',
+              ),
+            ),
+          if (r.enabled)
+            for (final k in ReminderSettings.selectable)
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(k.label),
+                value: r.kinds.contains(k),
+                onChanged: (v) => r.setKind(k, v ?? false),
+              ),
+          if (r.enabled) ...[
+            const SizedBox(height: AppSpacing.s3),
+            const FieldLabel('Ovoz'),
+            for (final snd in ReminderSound.values)
+              Row(
+                children: [
+                  Expanded(
+                    child: _MethodRow(
+                      label: snd.label,
+                      selected: r.sound == snd,
+                      onTap: () => r.setSound(snd),
+                    ),
+                  ),
+                  if (snd != ReminderSound.silent)
+                    IconButton(
+                      tooltip: '${snd.label}: eshitib ko\'rish',
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      onPressed: () => _preview(snd),
+                    )
+                  else
+                    const SizedBox(width: 48),
+                ],
+              ),
+          ],
         ],
       ),
     );
