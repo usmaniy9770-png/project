@@ -140,9 +140,9 @@ class _DuaPage extends StatelessWidget {
 
   /// Oyat "Rabbana"/"Robbi" bilan boshlanmasa, unda duodan boshqa so'zlar ham
   /// bor. Qur'on matni qirqilmaydi, shuning uchun bu ochiq aytiladi.
-  bool get _hasContext => !withoutHarakat(
-    repo.verseText(dua.refs.first),
-  ).startsWith('\u0631\u0628');
+  bool get _hasContext =>
+      !withoutHarakat(repo.verseText(dua.refs.first))
+          .startsWith('\u0631\u0628');
 
   /// Nusxalash uchun: matn va manbasi.
   String get _shareText =>

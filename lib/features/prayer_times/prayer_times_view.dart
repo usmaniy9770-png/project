@@ -4,6 +4,7 @@ import 'package:adhan/adhan.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/location_settings.dart';
+import '../../core/services/notify_settings.dart';
 import '../../core/services/prayer_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -26,6 +27,7 @@ class PrayerTimesView extends StatefulWidget {
 class _PrayerTimesViewState extends State<PrayerTimesView>
     with MinuteTicker, AutomaticKeepAliveClientMixin {
   final _settings = PlaceSettings.instance;
+  final _notify = NotifySettings.instance;
   int _shift = 0;
   bool _ready = false;
 
@@ -48,7 +50,7 @@ class _PrayerTimesViewState extends State<PrayerTimesView>
 
   Future<void> _load() async {
     try {
-      await _settings.ensureLoaded();
+      await Future.wait([_settings.ensureLoaded(), _notify.ensureLoaded()]);
     } on Object catch (_) {}
     if (mounted) setState(() => _ready = true);
   }
@@ -60,6 +62,7 @@ class _PrayerTimesViewState extends State<PrayerTimesView>
         date,
         _settings.method,
         _settings.madhab,
+        tune: _settings.tune,
       );
     } on Object {
       return null;
@@ -71,7 +74,7 @@ class _PrayerTimesViewState extends State<PrayerTimesView>
     super.build(context);
     if (!_ready) return const SkeletonList(rows: 6);
     return ListenableBuilder(
-      listenable: _settings,
+      listenable: Listenable.merge([_settings, _notify]),
       builder: (context, _) {
         final snap = PrayerSnapshot.tryCompute(_settings, now);
         final today = PrayerService.placeToday(_settings.place, now: now);
@@ -124,6 +127,28 @@ class _PrayerTimesViewState extends State<PrayerTimesView>
                 AppSpacing.s6 + MediaQuery.paddingOf(context).bottom,
               ),
               children: [
+                if (!_settings.hasChosenPlace)
+                  _SetupCard(
+                    icon: Icons.location_on_outlined,
+                    title: 'Joylashuvingizni tanlang',
+                    message:
+                        'Vaqtlar aniq bo\'lishi uchun GPS yoki shaharni '
+                        'tanlang. Hozir ${_settings.place.name} ko\'rsatilmoqda.',
+                    action: 'Joyni tanlash',
+                    onTap: () => showLocationSheet(context),
+                  )
+                else if (!_notify.enabled)
+                  _SetupCard(
+                    icon: Icons.notifications_active_outlined,
+                    title: 'Namoz vaqti kirganda xabar oling',
+                    message:
+                        'Ovozli bildirishnoma va oldindan eslatma (5, 10 '
+                        'daqiqa yoki o\'zingiz xohlagancha).',
+                    action: 'Yoqish',
+                    onTap: () => showPrayerSettings(context),
+                  ),
+                if (!_settings.hasChosenPlace || !_notify.enabled)
+                  const SizedBox(height: AppSpacing.s3),
                 if (wide)
                   IntrinsicHeight(
                     child: Row(
@@ -501,7 +526,7 @@ class _CalculationCard extends StatelessWidget {
     final line = [
       settings.place.name,
       PlaceSettings.methodNames[settings.method] ?? settings.method.name,
-      'Asr: ${settings.madhab == Madhab.hanafi ? 'hanafiy' : 'shofe\'iy'}',
+      'Asr: ${settings.madhab == Madhab.hanafi ? 'hanafiy' : 'standart'}',
     ].join(' \u00b7 ');
     return AppCard(
       semanticLabel: '$line. Sozlamalarni ochish',
@@ -536,4 +561,47 @@ class _CalculationCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Joy yoki bildirishnoma hali sozlanmaganini eslatuvchi karta.
+class _SetupCard extends StatelessWidget {
+  const _SetupCard({
+    required this.icon,
+    required this.title,
+    required this.message,
+    required this.action,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String title;
+  final String message;
+  final String action;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    color: AppColors.primary50,
+    shadow: const [],
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(icon, color: AppColors.primary700),
+            const SizedBox(width: AppSpacing.s3),
+            Expanded(
+              child: Text(
+                title,
+                style: AppTypography.h3.copyWith(fontSize: 16),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.s2),
+        Text(message, style: AppTypography.bodySm),
+        const SizedBox(height: AppSpacing.s2),
+        FilledButton(onPressed: onTap, child: Text(action)),
+      ],
+    ),
+  );
 }

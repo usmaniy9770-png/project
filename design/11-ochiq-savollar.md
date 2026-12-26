@@ -184,7 +184,7 @@ Eng muhimlari birinchi:
 6. **D1–D10** — funksiya chegaralari
 7. **B1** — texnologiya
 
-## Yangilanish: D1/D2 (foydalanuvchi qarori)
-- **D1 Namoz vaqtida xabar berish:** qo'shildi (Vaqt sozlamalari → Eslatma; standart o'chiq; 5 namoz alohida tanlanadi). Mahalliy bildirishnoma, internet kerak emas.
-- **Ovozlar:** Tizim ovozi, 6 ta sintez qilingan ohang (`tools/sounds/make_tones.py`), Ovozsiz. Har birini eshitib ko'rish mumkin.
-- **D2 Azon:** foydalanuvchi yuborgan yozuv (4:50) bildirishnoma uchun uzun (iOS 30 s gacha). **30 soniyadan qisqa, to'liq azon fayllari** kelgach ro'yxatga qo'shiladi.
+## Yangilanish: bildirishnoma ovozlari
+- Vaqt kirganda va oldindan eslatma uchun alohida ovoz tanlanadi: Azon (faqat vaqt kirganda; CC0, `android/app/ADHAN-SOURCE.txt`), Odatiy, Signal, Ovozsiz va 6 ta sintez ohang (`tools/sounds/make_tones.py`).
+- iOS'da azon fayli yo'q (30 s chegarasi): tizim ovozi chalinadi.
+- Qo'shimcha azon yozuvlari faqat manba va litsenziyasi tasdiqlangandan keyin qo'shiladi.

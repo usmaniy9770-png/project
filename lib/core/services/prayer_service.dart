@@ -4,34 +4,9 @@ import '../util/app_clock.dart';
 import '../util/dates.dart';
 import 'location_settings.dart';
 import 'place.dart';
+import 'prayer_kind.dart';
 
-enum PrayerKind { fajr, sunrise, dhuhr, asr, maghrib, isha }
-
-extension PrayerKindX on PrayerKind {
-  String get label => switch (this) {
-    PrayerKind.fajr => 'Bomdod',
-    PrayerKind.sunrise => 'Quyosh chiqishi',
-    PrayerKind.dhuhr => 'Peshin',
-    PrayerKind.asr => 'Asr',
-    PrayerKind.maghrib => 'Shom',
-    PrayerKind.isha => 'Xufton',
-  };
-
-  /// Tor joylar uchun (bosh sahifadagi 6 ustun).
-  String get shortLabel => this == PrayerKind.sunrise ? 'Quyosh' : label;
-
-  String get arabic => switch (this) {
-    PrayerKind.fajr => 'الفجر',
-    PrayerKind.sunrise => 'الشروق',
-    PrayerKind.dhuhr => 'الظهر',
-    PrayerKind.asr => 'العصر',
-    PrayerKind.maghrib => 'المغرب',
-    PrayerKind.isha => 'العشاء',
-  };
-
-  /// Quyosh chiqishi namoz emas.
-  bool get isPrayer => this != PrayerKind.sunrise;
-}
+export 'prayer_kind.dart';
 
 class PrayerEntry {
   const PrayerEntry(this.kind, this.instant, this.clock);
@@ -50,14 +25,23 @@ class PrayerService {
     Place place,
     DateTime date,
     CalculationMethod method,
-    Madhab madhab,
-  ) {
+    Madhab madhab, {
+    Map<PrayerKind, int> tune = const {},
+  }) {
     final params = method.getParameters()..madhab = madhab;
+    // Foydalanuvchining qo'lda tuzatishi (daqiqa): mahalliy masjid jadvaliga moslash.
+    params.adjustments
+      ..fajr += tune[PrayerKind.fajr] ?? 0
+      ..sunrise += tune[PrayerKind.sunrise] ?? 0
+      ..dhuhr += tune[PrayerKind.dhuhr] ?? 0
+      ..asr += tune[PrayerKind.asr] ?? 0
+      ..maghrib += tune[PrayerKind.maghrib] ?? 0
+      ..isha += tune[PrayerKind.isha] ?? 0;
     // Umm al-Qura: Xufton Shomdan 90 daqiqa, Ramazonda 120 daqiqa keyin.
     if (method == CalculationMethod.umm_al_qura && _isRamadan(date)) {
-      params.adjustments.isha = 30;
+      params.adjustments.isha += 30;
     }
-    final offset = place.utcOffset;
+    final offset = place.offsetOnDate(date.year, date.month, date.day);
     final times = PrayerTimes(
       Coordinates(place.lat, place.lon),
       DateComponents(date.year, date.month, date.day),
@@ -94,25 +78,26 @@ class PrayerService {
 
   /// Hozirdan keyingi vaqt (quyosh chiqishi ham hisobga olinadi).
   static PrayerEntry next(PlaceSettings s, {DateTime? now}) =>
-      nextFor(s.place, s.method, s.madhab, now ?? AppClock.now());
+      nextFor(s.place, s.method, s.madhab, now ?? AppClock.now(), tune: s.tune);
 
   static PrayerEntry nextFor(
     Place place,
     CalculationMethod method,
     Madhab madhab,
-    DateTime now,
-  ) {
+    DateTime now, {
+    Map<PrayerKind, int> tune = const {},
+  }) {
     final today = _placeToday(place, now);
     // Kechadan boshlanadi: shimoliy joylarda yozda Xufton yarim tundan keyin
     // kiradi, 00:10 da kechagi Xufton hali oldinda bo'ladi.
     for (var d = -1; d < 1; d++) {
       final day = DateTime(today.year, today.month, today.day + d);
-      for (final e in forDay(place, day, method, madhab)) {
+      for (final e in forDay(place, day, method, madhab, tune: tune)) {
         if (e.instant.isAfter(now)) return e;
       }
     }
     final tomorrow = DateTime(today.year, today.month, today.day + 1);
-    return forDay(place, tomorrow, method, madhab).first;
+    return forDay(place, tomorrow, method, madhab, tune: tune).first;
   }
 
   /// Oldingi vaqtdan keyingisigacha o'tgan ulush (0..1).
@@ -122,7 +107,7 @@ class PrayerService {
     final upcoming = next(s, now: n);
     DateTime? prev;
     for (final d in [DateTime(today.year, today.month, today.day - 1), today]) {
-      for (final e in forDay(s.place, d, s.method, s.madhab)) {
+      for (final e in forDay(s.place, d, s.method, s.madhab, tune: s.tune)) {
         if (!e.instant.isAfter(n)) prev = e.instant;
       }
     }
@@ -137,7 +122,7 @@ class PrayerService {
       _placeToday(place, now ?? AppClock.now());
 
   static DateTime _placeToday(Place place, DateTime now) {
-    final off = place.utcOffset;
+    final off = place.offsetAt(now);
     final t = off == null ? now : now.toUtc().add(off);
     return DateTime(t.year, t.month, t.day);
   }
